@@ -1,0 +1,48 @@
+---
+import SystemLayout from '../../compartido/layouts/SystemLayout.astro';
+import './historial-expediente.css';
+import modelosInterfaz from './modelos_historial_expediente.js?raw';
+import backendInterfaz from './backend_historial_expediente.js?raw';
+import mecanicasInterfaz from './mecanicas_historial_expediente.js?raw';
+const codigoInterfaz = `${modelosInterfaz}\n${backendInterfaz}\n${mecanicasInterfaz}`;
+---
+
+<SystemLayout
+  title="Historial del Expediente - CECARD"
+  description="Historial seguro de seguimiento de un expediente CECARD."
+>
+<section class="min-h-[70vh] bg-[#F6F4FA] px-4 py-10 text-[#1E1B3A]">
+ <div class="mx-auto max-w-7xl">
+  <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+   <div>
+    <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#C0006F]">Consulta segura</p>
+    <h1 class="mt-2 text-3xl font-extrabold text-[#3B2E6D]">Seguimiento de Expedientes</h1>
+   </div>
+   <button class="rounded-md bg-[#C0006F] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#A52A5A]" id="btnCerrarSesion" type="button">Cerrar sesión</button>
+  </div>
+
+  <div class="hidden space-y-6" id="historialContenido">
+   <div class="overflow-hidden rounded-xl bg-white shadow-md">
+    <div class="bg-[#29204D] px-6 py-4">
+     <h2 class="text-xl font-semibold uppercase tracking-wide text-white">Información del expediente</h2>
+    </div>
+    <div class="info-expediente-grid" id="infoExpediente"></div>
+   </div>
+
+   <div class="overflow-hidden rounded-xl bg-white shadow-md">
+    <div class="bg-[#29204D] px-6 py-4">
+     <h2 class="text-xl font-semibold uppercase tracking-wide text-white">Historial de documentos presentados</h2>
+    </div>
+    <div class="historial-layout">
+     <nav id="botonesHistorial" class="botones-historial" aria-label="Secciones del historial"></nav>
+     <section class="historial-panel" aria-live="polite">
+      <div id="mensajeHistorial" class="hidden mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"></div>
+      <div id="historial"></div>
+     </section>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<script is:inline set:html={codigoInterfaz}></script>
+</SystemLayout>

@@ -1,0 +1,71 @@
+---
+import Header from '../componentes/sitio/Header.astro';
+import Navigation from '../componentes/sitio/Navigation.astro';
+import Footer from '../componentes/sitio/Footer.astro';
+import FloatingWhatsApp from '../componentes/sitio/FloatingWhatsApp.astro';
+import '../estilos/global.css';
+import mecanicasSitio from '../scripts/mecanicas_sitio.js?raw';
+import backendConfig from '../scripts/backend_config.js?raw';
+import backendApi from '../scripts/backend_api.js?raw';
+
+interface Props {
+  title: string;
+  description?: string;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = 'Centro de Conciliación, Arbitraje y Resolución de Disputas CECARD.',
+  bodyClass = 'bg-white text-gray-900',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <link rel="icon" type="image/webp" href="/img/Cecard-icono.webp" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#1E1B3A',
+              secondary: '#A52A5A',
+              accent: '#EC4899',
+              dark: '#1e293b',
+              light: '#f8fafc',
+            },
+            boxShadow: {
+              custom: '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+            },
+          },
+        },
+      };
+    </script>
+    <script is:inline src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script is:inline set:html={backendConfig}></script>
+    <script is:inline set:html={backendApi}></script>
+  </head>
+  <body class={bodyClass}>
+    <Header />
+    <Navigation />
+
+    <main>
+      <slot />
+    </main>
+
+    <Footer />
+    <FloatingWhatsApp />
+    <script is:inline type="module" set:html={mecanicasSitio}></script>
+  </body>
+</html>

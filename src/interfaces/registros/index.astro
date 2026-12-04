@@ -1,0 +1,21 @@
+---
+import SystemLayout from '../../compartido/layouts/SystemLayout.astro';
+import './registros.css';
+
+import backendSistema    from '../../compartido/scripts/backend_sistema.js?raw';
+import backendInterfaz   from './backend_registros.js?raw';
+import mecanicasDocumentos     from '../registros-documentos/mecanicas_documentos.js?raw';
+import mecanicasAudiencias     from '../registros-audiencias/mecanicas_audiencias.js?raw';
+import mecanicasNotificaciones from '../registros-notificaciones/mecanicas_notificaciones.js?raw';
+import mecanicasOrdenes        from '../registros-ordenes/mecanicas_ordenes.js?raw';
+import mecanicasDecisiones     from '../registros-decisiones/mecanicas_decisiones.js?raw';
+import mecanicasHub            from './mecanicas_registros.js?raw';
+
+const codigoInterfaz = [backendInterfaz, mecanicasDocumentos, mecanicasAudiencias, mecanicasNotificaciones, mecanicasOrdenes, mecanicasDecisiones, mecanicasHub].join('\n');
+---
+
+<SystemLayout title="Gestión — CECARD">
+  <div id="app" class="min-h-[60vh]"></div>
+  <script is:inline set:html={backendSistema}></script>
+  <script is:inline set:html={codigoInterfaz}></script>
+</SystemLayout>

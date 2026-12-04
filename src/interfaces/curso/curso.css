@@ -1,0 +1,825 @@
+/* curso.css — Aula Virtual Independiente CECARD */
+.aula-root {
+  --aula-purple: #292044;
+  --aula-plum: #3b2e6d;
+  --aula-pink: #bb1e6a;
+  --aula-bg: #f8f7fc;
+  --aula-border: #e2dce9;
+  --aula-text: #1f2937;
+  --aula-muted: #645b75;
+  min-height: 75vh;
+  background: var(--aula-bg);
+  padding: 2rem 1rem 4.5rem;
+  color: var(--aula-text);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.aula-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.aula-loading,
+.aula-empty-card {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid var(--aula-border);
+  border-radius: 18px;
+  color: var(--aula-muted);
+}
+
+.aula-empty-card h2 {
+  color: var(--aula-plum);
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.aula-empty-card p {
+  margin-bottom: 1.5rem;
+}
+
+/* Barra superior */
+.aula-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.aula-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--aula-plum);
+  text-decoration: none;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--aula-border);
+  transition: background 0.15s ease;
+}
+
+.aula-back-link:hover {
+  background: #f2eef9;
+}
+
+.aula-badge-inst {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--aula-plum);
+  background: #ede8f7;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+}
+
+.aula-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: #ffffff;
+  border: 1px solid var(--aula-border);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+
+.aula-link-btn {
+  border: 0;
+  background: none;
+  color: var(--aula-pink);
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.aula-eyebrow {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--aula-pink);
+  margin-bottom: 0.35rem;
+}
+
+/* Pantalla 1 del curso: Identificación con DNI */
+.aula-gate-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .aula-gate-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aula-course-summary,
+.aula-dni-card,
+.aula-header-card,
+.aula-panel {
+  background: #ffffff;
+  border: 1px solid var(--aula-border);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 10px 28px -10px rgba(41, 32, 68, 0.07);
+}
+
+.aula-course-summary h1 {
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 800;
+  color: var(--aula-purple);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+}
+
+.aula-course-desc {
+  color: var(--aula-muted);
+  line-height: 1.65;
+  white-space: pre-line;
+  margin-bottom: 1.5rem;
+}
+
+.aula-summary-counts {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--aula-border);
+  border-bottom: 1px solid var(--aula-border);
+  margin-bottom: 1.5rem;
+}
+
+.aula-summary-counts > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.aula-summary-counts strong {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--aula-plum);
+}
+
+.aula-summary-counts span {
+  font-size: 0.88rem;
+  color: var(--aula-muted);
+}
+
+.aula-teacher-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.15rem;
+  border-radius: 14px;
+  background: var(--aula-bg);
+}
+
+.aula-teacher-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--aula-plum);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.aula-teacher-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aula-teacher-info h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--aula-purple);
+  margin: 0 0 0.25rem;
+}
+
+.aula-teacher-info p {
+  font-size: 0.86rem;
+  color: var(--aula-muted);
+  margin: 0;
+}
+
+.aula-dni-card {
+  text-align: center;
+}
+
+.aula-dni-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 1rem;
+  border-radius: 16px;
+  background: #fce7f3;
+  color: var(--aula-pink);
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+}
+
+.aula-dni-card h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--aula-purple);
+  margin: 0 0 0.5rem;
+}
+
+.aula-dni-card > p {
+  font-size: 0.9rem;
+  color: var(--aula-muted);
+  margin-bottom: 1.5rem;
+}
+
+.aula-dni-form {
+  text-align: left;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.aula-dni-form label {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--aula-purple);
+}
+
+.aula-dni-form input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--aula-border);
+  font-size: 1rem;
+  background: #fafafa;
+}
+
+.aula-dni-form input:focus {
+  outline: none;
+  border-color: var(--aula-pink);
+  background: #ffffff;
+}
+
+/* Botones */
+.aula-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.aula-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.aula-btn-primary {
+  background: var(--aula-pink);
+  color: #ffffff;
+}
+
+.aula-btn-primary:hover:not(:disabled) {
+  background: #9c1657;
+}
+
+.aula-btn-outline {
+  background: #ffffff;
+  border-color: var(--aula-border);
+  color: var(--aula-plum);
+}
+
+.aula-btn-outline:hover:not(:disabled) {
+  background: #f3effa;
+}
+
+.aula-btn-full {
+  width: 100%;
+}
+
+.aula-alert-error {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* Pantalla 2: Contenido del Curso */
+.aula-header-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.aula-header-card h1 {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 800;
+  color: var(--aula-purple);
+  margin: 0 0 0.4rem;
+}
+
+.aula-header-card p {
+  color: var(--aula-muted);
+  font-size: 0.93rem;
+  margin: 0;
+  max-width: 680px;
+}
+
+.aula-header-teacher {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 12px;
+  background: var(--aula-bg);
+}
+
+.aula-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .aula-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aula-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--aula-border);
+}
+
+.aula-panel-head h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--aula-purple);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.aula-count {
+  background: #ede8f7;
+  color: var(--aula-plum);
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.aula-empty-text {
+  color: var(--aula-muted);
+  font-size: 0.9rem;
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+.aula-resources-list,
+.aula-evals-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.aula-resource-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--aula-border);
+  background: #fafafa;
+}
+
+.aula-video-thumb {
+  position: relative;
+  width: 110px;
+  height: 66px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1e1b3a;
+  flex-shrink: 0;
+  display: block;
+}
+
+.aula-video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aula-video-fallback,
+.aula-video-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+}
+
+.aula-resource-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #ede8f7;
+  color: var(--aula-plum);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.aula-resource-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.aula-resource-body h3 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--aula-purple);
+  margin: 0;
+}
+
+.aula-resource-body p {
+  font-size: 0.83rem;
+  color: var(--aula-muted);
+  margin: 0.2rem 0 0;
+}
+
+/* Tarjetas de evaluación */
+.aula-eval-card {
+  padding: 1.25rem;
+  border-radius: 14px;
+  border: 1px solid var(--aula-border);
+  background: #fafafa;
+  display: grid;
+  gap: 1rem;
+}
+
+.aula-eval-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.aula-eval-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  margin-bottom: 0.4rem;
+}
+
+.aula-eval-tag--test { background: #e0f2fe; color: #0369a1; }
+.aula-eval-tag--examen { background: #fce7f3; color: #be185d; }
+.aula-eval-tag--simulacro { background: #fef3c7; color: #b45309; }
+
+.aula-eval-card h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--aula-purple);
+  margin: 0 0 0.25rem;
+}
+
+.aula-eval-card p {
+  font-size: 0.86rem;
+  color: var(--aula-muted);
+  margin: 0 0 0.35rem;
+}
+
+.aula-eval-meta {
+  font-size: 0.78rem;
+  color: var(--aula-muted);
+}
+
+.aula-grade-box {
+  text-align: right;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--aula-border);
+  flex-shrink: 0;
+}
+
+.aula-grade-box > span {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--aula-muted);
+}
+
+.aula-grade-box > strong {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--aula-pink);
+}
+
+.aula-grade-box--pending > strong {
+  font-size: 0.88rem;
+  color: var(--aula-muted);
+}
+
+.aula-eval-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--aula-border);
+}
+
+.aula-eval-closed {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--aula-muted);
+}
+
+/* ── PANTALLA COMPLETA DE EVALUACIÓN (SIN VENTANAS PEQUEÑAS) ── */
+.aula-no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.aula-allow-select {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.aula-exam-screen {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.aula-exam-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  background: #ffffff;
+  border: 1px solid var(--aula-border);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.aula-exam-header h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--aula-purple);
+  margin: 0;
+}
+
+.aula-exam-header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.aula-exam-progress {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-size: 0.84rem;
+  color: var(--aula-muted);
+}
+
+.aula-exam-sheets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.aula-sheet-tab {
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  border: 1px solid var(--aula-border);
+  background: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--aula-plum);
+  cursor: pointer;
+}
+
+.aula-sheet-tab.is-active {
+  background: var(--aula-plum);
+  color: #ffffff;
+  border-color: var(--aula-plum);
+}
+
+.aula-questions-container {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.aula-question-card {
+  background: #ffffff;
+  border: 1px solid var(--aula-border);
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+}
+
+.aula-question-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.aula-question-number {
+  background: #ede8f7;
+  color: var(--aula-plum);
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 0.28rem 0.8rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.aula-question-meta {
+  font-size: 0.82rem;
+  color: var(--aula-muted);
+}
+
+.aula-question-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--aula-purple);
+  line-height: 1.5;
+  margin: 0 0 1.25rem;
+  white-space: pre-line;
+}
+
+.aula-options-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.aula-option-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--aula-border);
+  background: #fafafa;
+  cursor: pointer;
+  font-size: 0.96rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.aula-option-item:hover {
+  border-color: var(--aula-plum);
+  background: #ffffff;
+}
+
+.aula-option-item.is-selected {
+  border-color: var(--aula-pink);
+  background: #fdf2f8;
+}
+
+.aula-option-item input {
+  margin-top: 0.22rem;
+  accent-color: var(--aula-pink);
+  transform: scale(1.15);
+}
+
+.aula-exam-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: #ffffff;
+  border: 1px solid var(--aula-border);
+  border-radius: 16px;
+  padding: 1.25rem 2rem;
+}
+
+.aula-sheet-nav-btns {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.aula-btn-submit {
+  padding: 0.85rem 1.75rem;
+  font-size: 0.96rem;
+}
+
+/* Resultado final a pantalla completa */
+.aula-exam-result-card {
+  background: #ffffff;
+  border: 1px solid var(--aula-border);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.aula-exam-result-card h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--aula-purple);
+  margin: 0 0 1.5rem;
+}
+
+.aula-result-score-big {
+  max-width: 280px;
+  margin: 0 auto 2rem;
+  padding: 1.75rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--aula-plum), var(--aula-pink));
+  color: #ffffff;
+}
+
+.aula-result-score-big span {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  opacity: 0.9;
+  margin-bottom: 0.35rem;
+}
+
+.aula-result-score-big strong {
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.aula-result-score-big strong small {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.aula-result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 640px;
+  margin: 0 auto 2rem;
+}
+
+@media (max-width: 640px) {
+  .aula-result-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aula-result-grid > div {
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--aula-bg);
+}
+
+.aula-result-grid span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--aula-muted);
+}
+
+.aula-result-grid strong {
+  font-size: 1.1rem;
+  color: var(--aula-purple);
+}

@@ -1,0 +1,427 @@
+@startuml clases
+' ============================================================
+' CECARD - Diagrama de Clases (Backend Google Apps Script)
+' Version: 2.5.0
+' Fecha: 2026-09-28
+' ============================================================
+
+!define table(x) class x << (T,#FFAAAA) >>
+!define primary_key(x) <b><u>x</u></b>
+!define foreign_key(x) <i>x</i>
+hide stereotypes
+
+skinparam classBackgroundColor #E8F5E9
+skinparam classBorderColor #78909C
+skinparam classHeaderBackgroundColor #C8E6C9
+skinparam ArrowColor #37474F
+skinparam linetype ortho
+
+' ─────────────────────────────────────────
+' ENTIDADES DE DOMINIO
+' ─────────────────────────────────────────
+
+class Contacto {
+  + idContacto : String
+  + fecha : DateTime
+  + nombre : String
+  + email : String
+  + telefono : String
+  + mensaje : String
+}
+
+class Solicitud {
+  + idSolicitud : String
+  + fecha : DateTime
+  + codigo : String
+  + nombre : String
+  + tipoDoc : String
+  + numDoc : String
+  + email : String
+  + telefono : String
+  + destinatario : String
+  + asunto : String
+  + pdf : String
+  + pdfId : String
+  + estado : String
+  + revisadoPorId : String
+  + revisadoPor : String
+  + fechaRevision : DateTime
+  + observaciones : String
+}
+
+class Oficina {
+  + oficina : String
+  + sigla : String
+}
+
+class Expediente {
+  + idExpediente : String
+  + nroExpediente : String
+  + anio : Integer
+  + tipo : String
+  + demandante : String
+  + demandado : String
+  + password : String
+  + estado : String
+  + tribunal : String
+  + correoDemandante : String
+  + correoDemandado : String
+}
+
+class Registro {
+  + idRegistro : String
+  + fechaEnvio : DateTime
+  + idExpediente : String
+  + nroExpediente : String
+  + anio : Integer
+  + tipo : String
+  + emisor : String
+  + receptor : String
+  + materia : String
+  + sumilla : String
+  + pdf : String
+  + word : String
+  + anexo : String
+  + codigo : String
+  + estado : String
+  + responsableRevisionId : String
+  + responsableRevision : String
+  + fechaRevision : DateTime
+}
+
+class Notificacion {
+  + idNotificacion : String
+  + fecha : DateTime
+  + idExpediente : String
+  + idRegistro : String
+  + destinatario : String
+  + asunto : String
+  + mensaje : String
+  + documento : String
+  + documentoId : String
+  + creadorId : String
+  + creador : String
+  + estado : String
+  + fechaLectura : DateTime
+  + correoDemandanteUsado : String
+  + correoDemandadoUsado : String
+  + cantidadArchivos : Integer
+  + detalleEnvioCorreo : String
+  + leidaDemandante : Boolean
+  + fechaLecturaDemandante : DateTime
+  + leidaDemandado : Boolean
+  + fechaLecturaDemandado : DateTime
+}
+
+class NotificacionArchivo {
+  + idArchivoNotificacion : String
+  + idNotificacion : String
+  + idRegistro : String
+  + tipoArchivo : String
+  + nombre : String
+  + url : String
+  + orden : Integer
+}
+
+class Decision {
+  + idDecision : String
+  + fecha : DateTime
+  + idExpediente : String
+  + nroExpediente : String
+  + anio : Integer
+  + tipo : String
+  + asunto : String
+  + mensaje : String
+  + arbitroUsuarioId : String
+  + arbitro : String
+  + estado : String
+  + fechaCreacion : DateTime
+}
+
+class DecisionArchivo {
+  + idArchivoDecision : String
+  + idDecision : String
+  + idRegistro : String
+  + tipoArchivo : String
+  + nombre : String
+  + url : String
+  + archivoId : String
+  + orden : Integer
+}
+
+class Arbitro {
+  + idArbitro : String
+  + nombre : String
+  + profesion : String
+  + especialidad : String
+  + email : String
+  + administrativo : Boolean
+  + contrataciones : Boolean
+  + arbitraje : Boolean
+  + puedePresidente : Boolean
+  + activo : Boolean
+  + fechaCreacion : DateTime
+  + fechaEdicion : DateTime
+}
+
+class Sorteo {
+  + idSorteo : String
+  + fechaSorteo : DateTime
+  + especialidad : String
+  + arbitro1 : String
+  + arbitro2 : String
+  + arbitro3 : String
+  + idArbitro1 : String
+  + idArbitro2 : String
+  + idArbitro3 : String
+  + creador : String
+  + correoDestino : String
+  + correoEnviado : Boolean
+  + fechaEnvio : DateTime
+  + observaciones : String
+}
+
+class Laudo {
+  + idLaudo : String
+  + anio : Integer
+  + orden : Integer
+  + nombre : String
+  + tipo : String
+  + descripcion : String
+  + pdf : String
+  + pdfId : String
+  + publico : Boolean
+  + creador : String
+  + fechaCreacion : DateTime
+  + fechaEdicion : DateTime
+}
+
+class Capacitacion {
+  + idCapacitacion : String
+  + tipo : String
+  + titulo : String
+  + fecha : DateTime
+  + anio : Integer
+  + descripcion : String
+  + img : String
+  + imgId : String
+  + pdf : String
+  + pdfId : String
+  + estado : String
+  + publico : Boolean
+  + creador : String
+  + fechaCreacion : DateTime
+  + fechaEdicion : DateTime
+}
+
+class Docente {
+  + Id : String
+  + nombre : String
+  + cargo : String
+  + bio : String
+  + especialidades : String
+  + fotoUrl : String
+  + fotoId : String
+  + publicado : Boolean
+  + creadoPor : String
+  + fechaCreacion : DateTime
+  + fechaEdicion : DateTime
+}
+
+class Reglamento {
+  + Id : String
+  + nombre : String
+  + anio : Integer
+  + descripcion : String
+  + pdfUrl : String
+  + pdfId : String
+  + publicado : Boolean
+  + creadoPor : String
+  + fechaCreacion : DateTime
+  + fechaEdicion : DateTime
+}
+
+class Usuario {
+  + id : String
+  + nombre : String
+  + oficina : String
+  + user : String
+  + password : String
+  + rol : String
+  + estado : String
+}
+
+class Historial {
+  + idHistorial : String
+  + fechaHora : DateTime
+  + usuarioId : String
+  + responsable : String
+  + interfaz : String
+  + funcion : String
+  + accion : String
+  + entidad : String
+  + entidadId : String
+  + detalle : String
+  + resultado : String
+}
+
+class Seguridad {
+  + clave : String
+  + valor : String
+  + descripcion : String
+  + actualizadoPorId : String
+  + actualizadoPor : String
+  + fechaEdicion : DateTime
+}
+
+class ApiSolicitud {
+  + clave : String
+  + inicio : DateTime
+  + estado : String
+  + respuesta : String
+  + fin : DateTime
+}
+
+' ─────────────────────────────────────────
+' SERVICIOS DE BACKEND (Google Apps Script)
+' ─────────────────────────────────────────
+
+class ContactanosService {
+  + submitContacto(nombre, email, telefono, mensaje) : Result
+}
+
+class SolicitudesService {
+  + getOficinas() : Oficina[]
+  + submitSolicitud(datos, pdfBase64) : Result
+  + verificarCorreo(email, codigo) : Result
+  + getSelloCorreo(email) : Result
+}
+
+class MesaPartesService {
+  + loginExpediente(nro, anio, tipo, password) : Expediente
+  + submitRegistro(idExpediente, datos, archivos) : Result
+}
+
+class SeguimientoService {
+  + getSeguimiento(idExpediente) : SeguimientoData
+}
+
+class PanelRegistrosService {
+  + getRegistros(filtros) : Registro[]
+  + revisarRegistro(idRegistro, estado, observaciones) : Result
+  + crearNotificacion(datos) : Result
+}
+
+class PanelExpedientesService {
+  + getExpedientes(filtros) : Expediente[]
+  + crearExpediente(datos) : Result
+  + actualizarExpediente(idExpediente, datos) : Result
+}
+
+class PanelUsuariosService {
+  + getUsuarios() : Usuario[]
+  + crearUsuario(datos) : Result
+  + actualizarUsuario(id, datos) : Result
+  + cambiarPassword(id, password) : Result
+  + cambiarRol(id, rol) : Result
+}
+
+class PanelArbitrosService {
+  + getArbitros() : Arbitro[]
+  + crearArbitro(datos) : Result
+  + actualizarArbitro(id, datos) : Result
+  + realizarSorteo(especialidad, correoDestino) : Sorteo
+}
+
+class PanelLaudosService {
+  + getLaudos(filtros) : Laudo[]
+  + crearLaudo(datos, pdfBase64) : Result
+  + actualizarLaudo(id, datos) : Result
+  + eliminarLaudo(id) : Result
+  + togglePublico(id, publico) : Result
+}
+
+class PanelCapacitacionesService {
+  + getCapacitaciones(filtros) : Capacitacion[]
+  + crearCapacitacion(datos, archivos) : Result
+  + actualizarCapacitacion(id, datos) : Result
+  + togglePublico(id, publico) : Result
+}
+
+class PanelContactosService {
+  + getContactos(filtros) : Contacto[]
+}
+
+class PanelSeguridadService {
+  + getSeguridad() : Seguridad[]
+  + actualizarSeguridad(clave, valor) : Result
+}
+
+class PanelDocentesReglamentosService {
+  + getDocentes() : Docente[]
+  + crearDocente(datos, foto) : Result
+  + actualizarDocente(id, datos) : Result
+  + getReglamentos() : Reglamento[]
+  + crearReglamento(datos, pdf) : Result
+}
+
+class DecisionesTribunalService {
+  + loginArbitro(token) : Arbitro
+  + getDecisiones(idExpediente) : Decision[]
+  + crearDecision(datos, archivos) : Result
+}
+
+class ConfiguracionLoginService {
+  + login(user, password) : Session
+  + logout() : Result
+}
+
+class HistorialService {
+  + registrarAccion(usuarioId, interfaz, funcion, accion, entidad, entidadId, detalle) : Result
+}
+
+' ─────────────────────────────────────────
+' RELACIONES ENTIDADES
+' ─────────────────────────────────────────
+
+Expediente "1" *-- "0..*" Registro : contiene
+Expediente "1" *-- "0..*" Notificacion : tiene
+Expediente "1" *-- "0..*" Decision : tiene
+Registro "1" *-- "0..*" NotificacionArchivo : archivos
+Notificacion "1" *-- "0..*" NotificacionArchivo : adjunta
+Decision "1" *-- "0..*" DecisionArchivo : adjunta
+Registro "1" -- "0..*" DecisionArchivo : fuente
+Solicitud "0..*" --> "1" Oficina : destino
+Sorteo "0..*" --> "3" Arbitro : sorteados
+Usuario "1" -- "0..*" Historial : genera
+Usuario "1" -- "0..*" Seguridad : actualiza
+
+' ─────────────────────────────────────────
+' RELACIONES SERVICIOS -> ENTIDADES
+' ─────────────────────────────────────────
+
+ContactanosService ..> Contacto : gestiona
+SolicitudesService ..> Solicitud : gestiona
+SolicitudesService ..> Oficina : consulta
+MesaPartesService ..> Expediente : autentica
+MesaPartesService ..> Registro : crea
+SeguimientoService ..> Expediente : consulta
+SeguimientoService ..> Notificacion : consulta
+PanelRegistrosService ..> Registro : gestiona
+PanelRegistrosService ..> Notificacion : crea
+PanelExpedientesService ..> Expediente : gestiona
+PanelUsuariosService ..> Usuario : gestiona
+PanelArbitrosService ..> Arbitro : gestiona
+PanelArbitrosService ..> Sorteo : realiza
+PanelLaudosService ..> Laudo : gestiona
+PanelCapacitacionesService ..> Capacitacion : gestiona
+PanelContactosService ..> Contacto : consulta
+PanelSeguridadService ..> Seguridad : gestiona
+PanelDocentesReglamentosService ..> Docente : gestiona
+PanelDocentesReglamentosService ..> Reglamento : gestiona
+DecisionesTribunalService ..> Decision : gestiona
+DecisionesTribunalService ..> DecisionArchivo : gestiona
+ConfiguracionLoginService ..> Usuario : autentica
+HistorialService ..> Historial : registra
+
+@enduml

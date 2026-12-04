@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CECARD - Seguimiento del proyecto</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 16px;
+    font-family: Arial, sans-serif;
+    background: #f3f4f8;
+    color: #202b45;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #737b8e;
+    margin-bottom: 35px;
+}
+
+.section {
+    margin-bottom: 28px;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.node {
+    background: white;
+    border: 1px solid #dce1eb;
+    border-radius: 12px;
+    padding: 17px;
+    margin: auto;
+    max-width: 600px;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.node.done {
+    border-left: 5px solid #16a36a;
+}
+
+.node.pending {
+    border-left: 5px solid #e5a12b;
+}
+
+.node.meeting {
+    border-left: 5px solid #7662c9;
+    background: #f8f6ff;
+}
+
+.node strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.node small {
+    color: #737b8e;
+    line-height: 1.5;
+}
+
+.status {
+    float: right;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+.done .status {
+    background: #e0f7eb;
+    color: #168653;
+}
+
+.pending .status {
+    background: #fff2d7;
+    color: #a36a08;
+}
+
+.meeting .status {
+    background: #eae5ff;
+    color: #6551b5;
+}
+
+.connector {
+    height: 24px;
+    width: 2px;
+    background: #c5ccda;
+    margin: auto;
+}
+
+.arrow {
+    text-align: center;
+    color: #929bad;
+    font-size: 19px;
+    line-height: 22px;
+}
+
+.subtasks {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.subtask {
+    background: white;
+    border: 1px solid #e1e5ed;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.subtask::before {
+    content: "○ ";
+    color: #d99a24;
+    font-weight: bold;
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    font-size: 12px;
+    color: #697387;
+}
+
+@media(max-width: 550px) {
+    .subtasks {
+        grid-template-columns: 1fr;
+    }
+
+    .status {
+        float: none;
+        display: inline-block;
+        margin-top: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>CECARD</h1>
+    <p class="subtitle">
+        Desarrollo del módulo de capacitaciones y asesoría legal
+    </p>
+
+    <!-- IMPLEMENTADO -->
+    <div class="section">
+        <div class="section-title">01 · Desarrollo implementado</div>
+
+        <div class="node done">
+            <strong>Crear base de datos</strong>
+            <span class="status">COMPLETADO</span>
+            <small>
+                Estructura de cursos, recursos, evaluaciones
+                e intentos de evaluación.
+            </small>
+        </div>
+
+        <div class="connector"></div>
+
+        <div class="node done">
+            <strong>Crear herramienta en panel interno</strong>
+            <span class="status">COMPLETADO</span>
+            <small>
+                Gestión administrativa de los programas
+                de capacitación.
+            </small>
+        </div>
+
+        <div class="connector"></div>
+
+        <div class="node done">
+            <strong>Crear entorno del curso para el usuario</strong>
+            <span class="status">COMPLETADO</span>
+            <small>
+                Interfaz pública para consultar cursos,
+                docentes, recursos y evaluaciones.
+            </small>
+        </div>
+    </div>
+
+    <!-- PENDIENTES -->
+    <div class="section">
+        <div class="section-title">02 · Mejoras pendientes</div>
+
+        <div class="node pending">
+            <strong>Facilitar la creación de evaluaciones</strong>
+            <span class="status">PENDIENTE</span>
+            <small>
+                Mejorar el editor de etiquetas y simplificar
+                la elaboración de preguntas.
+            </small>
+        </div>
+
+        <div class="connector"></div>
+
+        <div class="node pending">
+            <strong>Compartir enlaces de evaluaciones</strong>
+            <span class="status">PENDIENTE</span>
+            <small>
+                Generar enlaces directos para que los
+                participantes puedan acceder a sus evaluaciones.
+            </small>
+        </div>
+
+        <div class="connector"></div>
+
+        <div class="node pending">
+            <strong>Modificar sistema de puntuación</strong>
+            <span class="status">PENDIENTE</span>
+            <small>
+                Cambiar la calificación máxima de 100 puntos
+                al estándar de 20 puntos.
+            </small>
+        </div>
+    </div>
+
+    <!-- REUNIÓN -->
+    <div class="section">
+        <div class="section-title">03 · Coordinación y siguientes pasos</div>
+
+        <div class="node meeting">
+            <strong>Reunión de revisión del proyecto</strong>
+            <span class="status">REALIZADO</span>
+            <small>
+                Presentar los avances, revisar el funcionamiento
+                y definir las prioridades de desarrollo.
+            </small>
+        </div>
+
+        <div class="connector"></div>
+
+        <div class="node pending">
+            <strong>Tareas pendientes y acuerdos</strong>
+            <span class="status">POR DEFINIR</span>
+            <small>
+                Registrar observaciones, nuevas solicitudes,
+                responsables y fechas de entrega.
+            </small>
+            <div class="subtasks">
+                <div class="subtask">Observaciones del equipo</div>
+                <div class="subtask">Nuevas funcionalidades</div>
+                <div class="subtask">Responsables asignados</div>
+                <div class="subtask">Próximas fechas de entrega</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="legend">
+        <span>🟢 Implementado</span>
+        <span>🟡 Pendiente</span>
+        <span>🟣 Coordinación</span>
+    </div>
+
+</div>
+</body>
+</html>

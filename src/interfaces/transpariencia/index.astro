@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../compartido/layouts/BaseLayout.astro';
+import './transpariencia.css';
+---
+
+<BaseLayout
+  title="Transparencia - CECARD"
+  description="Información institucional de CECARD: reglamento interno vigente y acceso al canal confidencial de denuncias."
+>
+  <section class="mx-auto mt-6 max-w-7xl px-4">
+    <div class="relative overflow-hidden rounded-lg">
+      <img
+        alt="Manos de personas firmando un documento"
+        class="h-48 w-full rounded-lg object-cover"
+        height="150"
+        src="/img/local/10.jpg"
+        width="1200"
+      />
+    </div>
+  </section>
+
+  <section class="mx-auto mb-20 mt-10 max-w-5xl px-4">
+    <h1 class="mb-4 text-center text-[32px] font-extrabold text-[#1a2a5a] md:text-[40px]">
+      Transparencia
+    </h1>
+
+    <p class="mb-10 text-[16px] leading-relaxed text-[#3a4a7a]">
+      Esta sección encontrará información relacionada con nuestro compromiso institucional con la ética y la integridad. Por ello, ponemos a disposición de nuestros usuarios el Reglamento Interno bajo el cual se rige la conducta de nuestros miembros y colaboradores, así como un canal de denuncias confidencial para reportar cualquier acto que vulnere nuestros principios.
+    </p>
+
+    <section id="reglamento-interno" class="scroll-mt-8 rounded-md bg-white p-4 shadow-md">
+      <h2 class="mb-3 text-lg font-bold text-[#4B3B6C]">Reglamento Interno</h2>
+
+      <article class="mb-3 flex flex-col gap-4 rounded-md border border-gray-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex min-w-0 items-center space-x-3 text-base text-gray-700">
+          <i class="far fa-file-alt shrink-0 text-xl text-[#3a2e6e]"></i>
+          <span class="break-words">Reglamento-Interno-Version 2-CECARD.pdf</span>
+        </div>
+
+        <a
+          href="/documentos/transparencia/Reglamento Interno - Version 2- CECARD.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex shrink-0 items-center justify-center rounded bg-gradient-to-r from-[#4b3b8a] to-[#b31257] px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+        >
+          <i class="fas fa-download mr-1"></i>
+          Descargar
+        </a>
+      </article>
+
+      <article class="flex flex-col gap-4 rounded-md border border-gray-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex min-w-0 items-center space-x-3 text-base text-gray-700">
+          <i class="far fa-file-alt shrink-0 text-xl text-[#3a2e6e]"></i>
+          <span class="break-words">Reglamento-Interno-CECARD.pdf</span>
+        </div>
+
+        <a
+          href="/documentos/transparencia/Reglamento Interno CECARD.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex shrink-0 items-center justify-center rounded bg-gradient-to-r from-[#4b3b8a] to-[#b31257] px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+        >
+          <i class="fas fa-download mr-1"></i>
+          Descargar
+        </a>
+      </article>
+    </section>
+
+    <section id="canal-denuncias" class="mt-6 scroll-mt-8 rounded-md bg-white p-4 shadow-md">
+      <h2 class="mb-3 text-lg font-bold text-[#4B3B6C]">Canal de Denuncias</h2>
+
+      <article class="flex flex-col gap-4 rounded-md border border-gray-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex min-w-0 items-center space-x-3 text-base text-gray-700">
+          <i class="fas fa-bullhorn shrink-0 text-xl text-[#3a2e6e]"></i>
+          <span>Accede al canal de denuncias de CECARD</span>
+        </div>
+
+        <a
+          href="/canal-denuncia.html"
+          class="inline-flex shrink-0 items-center justify-center rounded bg-gradient-to-r from-[#4b3b8a] to-[#b31257] px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+        >
+          <i class="fas fa-arrow-right mr-1"></i>
+          Ir al Canal
+        </a>
+      </article>
+    </section>
+  </section>
+</BaseLayout>

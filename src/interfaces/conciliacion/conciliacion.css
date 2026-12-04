@@ -1,0 +1,37 @@
+.sidebar-btn.active {
+  background-color: #4b3b8a;
+  color: #ffffff;
+}
+
+.service-card {
+  border-radius: 0.375rem;
+  background: #ffffff;
+  padding: 1rem;
+  box-shadow: 0 4px 10px rgb(15 23 42 / 8%);
+}
+
+.service-card h2,
+.service-card h3 {
+  color: #4b3b6c;
+}
+
+.service-card ul {
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+
+.service-card li + li {
+  margin-top: 0.25rem;
+}
+
+.year-title {
+  background: linear-gradient(90deg, #3b2e6d 0%, #c02c6c 100%);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}

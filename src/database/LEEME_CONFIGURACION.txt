@@ -1,0 +1,71 @@
+BACKEND CECARD 2.5 - EXPEDIENTES, NOTIFICACIONES Y DECISIONES
+
+1. Copie todos los archivos .gs al MISMO proyecto de Apps Script.
+2. No copie archivos del backend antiguo. main.gs es el unico router.
+3. Si Apps Script esta vinculado al Sheet nuevo, no necesita indicar el ID.
+4. Si es independiente, abra Configuracion del proyecto > Propiedades del script y cree:
+   SPREADSHEET_ID = ID del documento centralizado
+   DRIVE_ROOT_ID = ID de la carpeta raiz de documentos (opcional si conserva el valor de configuracion-general.gs)
+5. Ejecute verificarServicios_ desde el editor para comprobar acceso a Sheets y Drive. health_ solo comprueba el router.
+6. Abra Implementar > Administrar implementaciones y EDITE la implementacion web
+   existente. Asi conserva la URL /exec que ya esta configurada en Astro.
+7. Conserve la identidad de ejecución y el acceso de su implementación. Compruebe que la cuenta ejecutora puede acceder a Sheets y Drive; no cambie la audiencia sin revisar el modelo de acceso.
+8. Centralice la URL /exec en scripts/backend_config.js y cargue ese archivo antes de backend_api.js y backend_sistema.js.
+
+NULLS Y MIGRACION
+- Se aceptan celdas vacias, null, "null", undefined y "undefined".
+- Las filas migradas sin ID se pueden listar.
+- Al editar una fila sin ID, el backend genera y guarda el ID antes de modificarla.
+- Las cabeceras se buscan por nombre normalizado, no por posicion.
+
+ARCHIVOS POR PANTALLA
+- interfaz-inicio-contactanos.gs: formulario Contactanos.
+- interfaz-panel-contactos.gs: consulta interna de mensajes recibidos.
+- interfaz-presentacion-solicitudes.gs: formulario inicial y hoja mesa.
+- interfaz-mesa-partes.gs: ingreso del expediente y presentacion de documentos.
+- interfaz-seguimiento.gs: historial y notificaciones del expediente.
+- interfaz-panel-registros.gs: revision, estados y notificaciones.
+- interfaz-panel-expedientes.gs: administracion de expedientes.
+- interfaz-panel-usuarios.gs: trabajadores y accesos.
+- interfaz-panel-capacitaciones.gs: web publica y panel.
+- interfaz-panel-laudos.gs: web publica y panel.
+- interfaz-panel-arbitros-y-sorteos.gs: nomina y sorteos.
+- interfaz-panel-seguridad.gs: interruptores operativos y auditoria del sistema.
+- interfaz-decisiones-tribunal.gs: acceso de arbitros y decisiones del tribunal.
+
+HOJA SEGURIDAD
+- El backend crea automaticamente la hoja seguridad si no existe.
+- Cabeceras: clave | valor | descripcion | actualizadoPorId | actualizadoPor | fechaEdicion
+- Crea inicialmente estas opciones en NO:
+  enviarCorreosInformativos | NO
+  confirmarCorreoSolicitud | NO
+  verificarCorreoSolicitantes | NO
+  antiSpamContactanos | NO
+  permitirMarcarNotificacionesLeidas | NO
+- Los interruptores se administran desde control-seguridad.html.
+
+CORREOS Y ANTISPAM
+- Al activar enviarCorreosInformativos, cada nueva solicitud o documento de Mesa de Partes genera un aviso a informes@cecard.org.
+- El correo informativo conserva el formato del backend anterior: asunto "Nuevo envío", detalle del formulario y enlaces de archivos.
+- Si el correo informativo falla, el formulario permanece registrado y el fallo queda anotado en el historial.
+- Al activar confirmarCorreoSolicitud se envia al solicitante un correo con su codigo.
+- Al activar verificarCorreoSolicitantes se exige un codigo de seis digitos que vence en un minuto.
+- Al activar antiSpamContactanos se limita a un envio por minuto para el mismo correo y telefono.
+- Los mensajes de Contactanos se consultan desde control-contactos.html.
+
+NOTIFICACIONES, DECISIONES Y EXPEDIENTES LEGADOS
+- ARB y JPRD se identifican por numero + anio + tipo, aunque compartan un idExpediente antiguo.
+- La hoja notificaciones conserva sus datos actuales y recibe idNotificacion y fecha si faltan.
+- Una notificacion puede relacionar varios enlaces mediante notificacion_archivos.
+- El destinatario controla el envio del correo; la publicacion siempre es visible para ambas partes.
+- Las decisiones y sus archivos se guardan en decisiones y decision_archivos.
+- Las notificaciones antiguas se separan por su idRegistro; no necesita borrar ni migrar filas manualmente.
+- El panel Registros muestra cuantas notificaciones se publicaron, su fecha, destinatario y resultado.
+- permitirMarcarNotificacionesLeidas controla si las partes ven o no el boton Marcar como leida.
+
+ESTABILIDAD DE RED Y SESIONES
+- Las operaciones POST usan requestId y un registro persistente en _api_solicitudes; el transporte nuevo no reenvía automáticamente los POST.
+- Ante una respuesta perdida se consulta el resultado original dentro del plazo total. Si no se confirma, actualice la lista antes de repetir manualmente. No borre _api_solicitudes durante operaciones pendientes.
+- Las hojas y carpetas se reutilizan dentro de cada solicitud, las filas se actualizan en lote y el historial ya no relee toda su hoja para agregar una accion.
+- El seguimiento carga documentos y notificaciones en una sola llamada.
+- Los tokens se conservan con vencimiento real en Propiedades del script y usan Cache solo como acelerador.

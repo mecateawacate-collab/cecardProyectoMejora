@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../compartido/layouts/BaseLayout.astro';
+import ServiceHero from '../../compartido/componentes/servicios/ServiceHero.astro';
+import './capacitaciones.css';
+import modelosInterfaz from './modelos_capacitaciones.js?raw';
+import backendInterfaz from './backend_capacitaciones.js?raw';
+import mecanicasInterfaz from './mecanicas_capacitaciones.js?raw';
+const codigoInterfaz = `${modelosInterfaz}\n${backendInterfaz}\n${mecanicasInterfaz}`;
+---
+
+<BaseLayout
+  title="CENTRO DE FORMACIÓN ESPECIALIZADA CECARD"
+  description="CENTRO DE FORMACIÓN ESPECIALIZADA CECARD sobre arbitraje, conciliación y juntas de prevención y resolución de disputas."
+>
+  <ServiceHero
+    title="CENTRO DE FORMACIÓN ESPECIALIZADA CECARD"
+    image="/img/servicios/capacitaciones.webp"
+    alt="Banner de capacitaciones CECARD"
+    descriptions={[
+      'El Centro de Formación Especializada del Centro de Conciliación, Arbitraje y Resolución de Disputas – CECARD constituye el órgano académico encargado de promover la formación continua, la investigación, la difusión del conocimiento y la cooperación académica e institucional, mediante el desarrollo de actividades orientadas al fortalecimiento de las capacidades profesionales y al intercambio de experiencias en materia de conciliación, arbitraje, juntas de prevención y resolución de disputas, contrataciones públicas y demás disciplinas afines.',
+    ]}
+  />
+
+  <section class="cecard-campus" id="cecardCampus" aria-label="Capacitaciones CECARD">
+    <div class="cc-navigation">
+      <div class="cc-tabs" role="tablist" aria-label="Contenido de capacitaciones">
+        <button type="button" role="tab" id="ccTabEventos" data-tab="eventos" aria-selected="true" aria-controls="ccPanelEventos">Publicaciones y eventos <span data-event-count>0</span></button>
+        <button type="button" role="tab" id="ccTabDocentes" data-tab="docentes" aria-selected="false" aria-controls="ccPanelDocentes" tabindex="-1">Nuestros docentes <span data-teacher-count>0</span></button>
+        <button type="button" role="tab" id="ccTabReglamentos" data-tab="reglamentos" aria-selected="false" aria-controls="ccPanelReglamentos" tabindex="-1">Reglamentos <span data-regulation-count>0</span></button>
+        <button type="button" role="tab" id="ccTabConvenios" data-tab="convenios" aria-selected="false" aria-controls="ccPanelConvenios" tabindex="-1">Convenios <span data-agreement-count>0</span></button>
+        <button type="button" role="tab" id="ccTabVideos" data-tab="videos" aria-selected="false" aria-controls="ccPanelVideos" tabindex="-1">Videos <span data-video-count>0</span></button>
+        <button type="button" role="tab" id="ccTabCursos" data-tab="cursos" aria-selected="false" aria-controls="ccPanelCursos" tabindex="-1">Cursos <span data-course-count>0</span></button>
+      </div>
+    </div>
+
+    <div id="ccPanelEventos" role="tabpanel" aria-labelledby="ccTabEventos" data-panel="eventos" tabindex="0">
+      <div data-eventos class="cc-events"><div class="cc-empty" role="status">Cargando publicaciones y eventos…</div></div>
+    </div>
+    
+    <div id="ccPanelDocentes" role="tabpanel" aria-labelledby="ccTabDocentes" data-panel="docentes" tabindex="0" hidden>
+      <div data-docentes class="cc-teachers"></div>
+    </div>
+    
+    <div id="ccPanelReglamentos" role="tabpanel" aria-labelledby="ccTabReglamentos" data-panel="reglamentos" tabindex="0" hidden>
+      <div data-reglamentos></div>
+    </div>
+
+    <div id="ccPanelConvenios" role="tabpanel" aria-labelledby="ccTabConvenios" data-panel="convenios" tabindex="0" hidden>
+      <div data-convenios></div>
+    </div>
+
+    <div id="ccPanelVideos" role="tabpanel" aria-labelledby="ccTabVideos" data-panel="videos" tabindex="0" hidden>
+      <div data-videos></div>
+    </div>
+
+    <div id="ccPanelCursos" role="tabpanel" aria-labelledby="ccTabCursos" data-panel="cursos" tabindex="0" hidden>
+      <div data-cursos></div>
+    </div>
+
+    <p class="cc-sr-only" data-announcement role="status" aria-live="polite"></p>
+
+    <dialog class="cc-dialog" data-dialog aria-labelledby="ccDialogTitle">
+      <div class="cc-dialog-toolbar"><p class="cc-eyebrow">CECARD</p><button type="button" data-close-dialog aria-label="Cerrar ventana" autofocus>✕</button></div>
+      <div data-dialog-content></div>
+    </dialog>
+  </section>
+
+  <script is:inline type="module" set:html={codigoInterfaz}></script>
+</BaseLayout>

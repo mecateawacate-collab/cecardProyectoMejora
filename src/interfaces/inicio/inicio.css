@@ -1,0 +1,188 @@
+/* Imagen de la sección Nosotros */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 0.375rem;
+}
+
+.carousel-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 4s ease;
+}
+
+.carousel-container:hover img {
+  transform: scale(1.05);
+}
+
+/* Convenios - Carrusel infinito estilo Laravel */
+.convenios-marquee-viewport {
+  --marquee-gap: 4.8rem;
+  --marquee-duration: 32.5s;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .convenios-marquee-viewport {
+    --marquee-gap: 7.2rem;
+  }
+}
+
+@supports (not (mask-image: linear-gradient(to right, black, transparent))) and
+  (not (-webkit-mask-image: linear-gradient(to right, black, transparent))) {
+  .convenios-marquee-viewport::before,
+  .convenios-marquee-viewport::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 12%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .convenios-marquee-viewport::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+  }
+
+  .convenios-marquee-viewport::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+  }
+}
+
+.convenios-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: conveniosMarqueeScroll var(--marquee-duration, 32.5s) linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 88s;
+  }
+}
+
+.convenios-marquee-viewport:hover .convenios-marquee-track,
+.convenios-marquee-viewport:focus-within .convenios-marquee-track,
+.convenios-marquee-viewport[data-paused='true'] .convenios-marquee-track {
+  animation-play-state: paused;
+}
+
+.convenios-marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--marquee-gap);
+  padding-right: var(--marquee-gap);
+}
+
+.convenio-logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0.6rem 1.2rem;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.convenio-logo-item:hover {
+  transform: scale(1.06);
+}
+
+.convenio-logo-img {
+  height: 5.4rem;
+  width: auto;
+  max-width: 252px;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (min-width: 640px) {
+  .convenio-logo-img {
+    height: 6.6rem;
+    max-width: 300px;
+  }
+}
+
+@keyframes conveniosMarqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.map-iframe {
+  border: 0;
+}
+
+/* Modal Comunicado Inicio */
+#modalComunicadoInicio {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: min(540px, 92vw);
+  max-height: 90vh;
+  width: 100%;
+  margin: auto;
+  overflow: visible;
+}
+
+#modalComunicadoInicio::backdrop {
+  background-color: rgba(17, 24, 39, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+#modalComunicadoInicio[open] {
+  animation: modalComunicadoFadeIn 0.22s ease-out;
+}
+
+@keyframes modalComunicadoFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-comunicado-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-comunicado-scroll::-webkit-scrollbar-track {
+  background: #f1ecfa;
+  border-radius: 999px;
+}
+
+.modal-comunicado-scroll::-webkit-scrollbar-thumb {
+  background: #c4b5fd;
+  border-radius: 999px;
+}
+
+.modal-comunicado-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3b2e6d;
+}
+

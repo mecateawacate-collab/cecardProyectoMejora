@@ -1,0 +1,262 @@
+@startuml casos_uso
+' ============================================================
+' CECARD - Diagrama de Casos de Uso
+' Version: 2.5.0
+' Fecha: 2026-09-28
+' ============================================================
+
+skinparam actorBackgroundColor #E3F2FD
+skinparam actorBorderColor #1565C0
+skinparam usecaseBackgroundColor #FFFDE7
+skinparam usecaseBorderColor #F57F17
+skinparam packageBackgroundColor #FAFAFA
+skinparam packageBorderColor #90A4AE
+skinparam ArrowColor #455A64
+skinparam defaultFontName Arial
+
+' ─────────────────────────────────────────
+' ACTORES
+' ─────────────────────────────────────────
+
+actor "Usuario Publico" as Publico
+actor "Parte del Expediente\n(Demandante / Demandado)" as Parte
+actor "Trabajador / Admin" as Admin
+actor "Arbitro" as Arbitro
+actor "Sistema\n(Google Apps Script)" as Sistema
+
+' ─────────────────────────────────────────
+' CASOS DE USO: USUARIO PUBLICO
+' ─────────────────────────────────────────
+
+package "Acceso Publico" {
+  usecase "Enviar formulario\nContactanos" as UC_Contacto
+  usecase "Consultar paginas\ninformativas" as UC_InfoPublica
+  usecase "Consultar laudos\npublicados" as UC_Laudos
+  usecase "Consultar capacitaciones\npublicadas" as UC_Capacitaciones
+  usecase "Consultar docentes\npublicados" as UC_Docentes
+  usecase "Consultar reglamentos\npublicados" as UC_Reglamentos
+}
+
+' ─────────────────────────────────────────
+' CASOS DE USO: PRESENTACION DE SOLICITUDES
+' ─────────────────────────────────────────
+
+package "Presentacion de Solicitudes" {
+  usecase "Seleccionar oficina\ndestinataria" as UC_GetOficinas
+  usecase "Enviar solicitud\ncon PDF" as UC_SubmitSolicitud
+  usecase "Verificar correo\nelectronico" as UC_VerificarCorreo
+  usecase "Obtener sello\nde correo" as UC_GetSello
+}
+
+' ─────────────────────────────────────────
+' CASOS DE USO: PARTE DEL EXPEDIENTE
+' ─────────────────────────────────────────
+
+package "Mesa de Partes" {
+  usecase "Autenticarse en\nel expediente" as UC_LoginExpediente
+  usecase "Presentar documento\n(registro)" as UC_SubmitRegistro
+  usecase "Consultar seguimiento\ndel expediente" as UC_Seguimiento
+  usecase "Ver historial de\ndocumentos" as UC_HistorialExp
+  usecase "Ver notificaciones\ndel expediente" as UC_VerNotificaciones
+  usecase "Marcar notificacion\ncomo leida" as UC_MarcarLeida
+}
+
+' ─────────────────────────────────────────
+' CASOS DE USO: PANEL TRABAJADOR / ADMIN
+' ─────────────────────────────────────────
+
+package "Panel de Control" {
+
+  package "Gestion de Acceso" {
+    usecase "Iniciar sesion\nen el panel" as UC_Login
+    usecase "Cerrar sesion" as UC_Logout
+  }
+
+  package "Gestion de Expedientes" {
+    usecase "Listar expedientes" as UC_GetExpedientes
+    usecase "Crear expediente" as UC_CrearExpediente
+    usecase "Actualizar expediente" as UC_ActualizarExpediente
+  }
+
+  package "Gestion de Registros" {
+    usecase "Listar registros\npor expediente" as UC_GetRegistros
+    usecase "Revisar registro\n(aprobar / observar)" as UC_RevisarRegistro
+    usecase "Crear notificacion\npara las partes" as UC_CrearNotificacion
+  }
+
+  package "Gestion de Usuarios" {
+    usecase "Listar usuarios" as UC_GetUsuarios
+    usecase "Crear usuario" as UC_CrearUsuario
+    usecase "Actualizar usuario" as UC_ActualizarUsuario
+    usecase "Cambiar contrasena\nde usuario" as UC_CambiarPassword
+    usecase "Cambiar rol\nde usuario" as UC_CambiarRol
+  }
+
+  package "Gestion de Arbitros y Sorteos" {
+    usecase "Listar arbitros" as UC_GetArbitros
+    usecase "Crear arbitro" as UC_CrearArbitro
+    usecase "Actualizar arbitro" as UC_ActualizarArbitro
+    usecase "Realizar sorteo\nde tribunal" as UC_RealizarSorteo
+  }
+
+  package "Gestion de Laudos" {
+    usecase "Listar laudos" as UC_GetLaudos
+    usecase "Crear laudo" as UC_CrearLaudo
+    usecase "Actualizar laudo" as UC_ActualizarLaudo
+    usecase "Eliminar laudo" as UC_EliminarLaudo
+    usecase "Publicar / Despublicar\nlaudo" as UC_ToggleLaudo
+  }
+
+  package "Gestion de Capacitaciones" {
+    usecase "Listar capacitaciones" as UC_GetCapacitaciones
+    usecase "Crear capacitacion" as UC_CrearCapacitacion
+    usecase "Actualizar capacitacion" as UC_ActualizarCapacitacion
+    usecase "Publicar / Despublicar\ncapacitacion" as UC_ToggleCapacitacion
+  }
+
+  package "Gestion de Docentes" {
+    usecase "Listar docentes" as UC_GetDocentes
+    usecase "Crear docente" as UC_CrearDocente
+    usecase "Actualizar docente" as UC_ActualizarDocente
+  }
+
+  package "Gestion de Reglamentos" {
+    usecase "Listar reglamentos" as UC_GetReglamentos
+    usecase "Crear reglamento" as UC_CrearReglamento
+  }
+
+  package "Gestion de Contactos" {
+    usecase "Listar mensajes\nde contacto" as UC_GetContactos
+  }
+
+  package "Seguridad y Configuracion" {
+    usecase "Ver configuracion\nde seguridad" as UC_GetSeguridad
+    usecase "Actualizar parametro\nde seguridad" as UC_ActualizarSeguridad
+  }
+}
+
+' ─────────────────────────────────────────
+' CASOS DE USO: ARBITRO - TRIBUNAL
+' ─────────────────────────────────────────
+
+package "Panel de Decisiones del Tribunal" {
+  usecase "Autenticarse con\ntoken de arbitro" as UC_LoginArbitro
+  usecase "Ver decisiones\ndel expediente" as UC_GetDecisiones
+  usecase "Registrar decision\ndel tribunal" as UC_CrearDecision
+}
+
+' ─────────────────────────────────────────
+' CASOS DE USO: SISTEMA
+' ─────────────────────────────────────────
+
+package "Acciones Automaticas del Sistema" {
+  usecase "Enviar correo\nde confirmacion\nde solicitud" as UC_CorreoSolicitud
+  usecase "Enviar correo\ninformativo a CECARD" as UC_CorreoInformativo
+  usecase "Notificar a las partes\npor correo electronico" as UC_CorreoNotificacion
+  usecase "Registrar accion\nen historial" as UC_RegistrarHistorial
+  usecase "Control anti-spam\nde contactanos" as UC_AntiSpam
+}
+
+' ─────────────────────────────────────────
+' ASOCIACIONES: USUARIO PUBLICO
+' ─────────────────────────────────────────
+
+Publico --> UC_Contacto
+Publico --> UC_InfoPublica
+Publico --> UC_Laudos
+Publico --> UC_Capacitaciones
+Publico --> UC_Docentes
+Publico --> UC_Reglamentos
+Publico --> UC_GetOficinas
+Publico --> UC_SubmitSolicitud
+Publico --> UC_VerificarCorreo
+Publico --> UC_GetSello
+
+' ─────────────────────────────────────────
+' ASOCIACIONES: PARTE DEL EXPEDIENTE
+' ─────────────────────────────────────────
+
+Parte --> UC_LoginExpediente
+Parte --> UC_SubmitRegistro
+Parte --> UC_Seguimiento
+Parte --> UC_HistorialExp
+Parte --> UC_VerNotificaciones
+Parte --> UC_MarcarLeida
+
+' ─────────────────────────────────────────
+' ASOCIACIONES: TRABAJADOR / ADMIN
+' ─────────────────────────────────────────
+
+Admin --> UC_Login
+Admin --> UC_Logout
+Admin --> UC_GetExpedientes
+Admin --> UC_CrearExpediente
+Admin --> UC_ActualizarExpediente
+Admin --> UC_GetRegistros
+Admin --> UC_RevisarRegistro
+Admin --> UC_CrearNotificacion
+Admin --> UC_GetArbitros
+Admin --> UC_CrearArbitro
+Admin --> UC_ActualizarArbitro
+Admin --> UC_RealizarSorteo
+Admin --> UC_GetLaudos
+Admin --> UC_CrearLaudo
+Admin --> UC_ActualizarLaudo
+Admin --> UC_EliminarLaudo
+Admin --> UC_ToggleLaudo
+Admin --> UC_GetCapacitaciones
+Admin --> UC_CrearCapacitacion
+Admin --> UC_ActualizarCapacitacion
+Admin --> UC_ToggleCapacitacion
+Admin --> UC_GetDocentes
+Admin --> UC_CrearDocente
+Admin --> UC_ActualizarDocente
+Admin --> UC_GetReglamentos
+Admin --> UC_CrearReglamento
+Admin --> UC_GetContactos
+Admin --> UC_GetSeguridad
+Admin --> UC_ActualizarSeguridad
+Admin --> UC_GetUsuarios
+Admin --> UC_CrearUsuario
+Admin --> UC_ActualizarUsuario
+Admin --> UC_CambiarPassword
+Admin --> UC_CambiarRol
+
+' ─────────────────────────────────────────
+' ASOCIACIONES: ARBITRO
+' ─────────────────────────────────────────
+
+Arbitro --> UC_LoginArbitro
+Arbitro --> UC_GetDecisiones
+Arbitro --> UC_CrearDecision
+
+' ─────────────────────────────────────────
+' ASOCIACIONES: SISTEMA (automatico)
+' ─────────────────────────────────────────
+
+Sistema --> UC_CorreoSolicitud
+Sistema --> UC_CorreoInformativo
+Sistema --> UC_CorreoNotificacion
+Sistema --> UC_RegistrarHistorial
+Sistema --> UC_AntiSpam
+
+' ─────────────────────────────────────────
+' RELACIONES include / extend
+' ─────────────────────────────────────────
+
+UC_SubmitSolicitud ..> UC_CorreoSolicitud : <<include>>
+UC_SubmitSolicitud ..> UC_CorreoInformativo : <<include>>
+UC_SubmitRegistro ..> UC_CorreoInformativo : <<include>>
+UC_CrearNotificacion ..> UC_CorreoNotificacion : <<include>>
+UC_VerificarCorreo ..> UC_GetSello : <<include>>
+
+UC_Login ..> UC_RegistrarHistorial : <<include>>
+UC_CrearExpediente ..> UC_RegistrarHistorial : <<include>>
+UC_RevisarRegistro ..> UC_RegistrarHistorial : <<include>>
+UC_CrearNotificacion ..> UC_RegistrarHistorial : <<include>>
+UC_CrearDecision ..> UC_RegistrarHistorial : <<include>>
+
+UC_Contacto ..> UC_AntiSpam : <<extend>>
+UC_MarcarLeida ..> UC_VerNotificaciones : <<extend>>
+
+@enduml

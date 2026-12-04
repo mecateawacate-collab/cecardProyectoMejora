@@ -1,0 +1,15 @@
+---
+import SystemLayout from '../../compartido/layouts/SystemLayout.astro';
+import './control-sorteo.css';
+import backendSistema from '../../compartido/scripts/backend_sistema.js?raw';
+import modelosInterfaz from './modelos_control_sorteo.js?raw';
+import backendInterfaz from './backend_control_sorteo.js?raw';
+import mecanicasInterfaz from './mecanicas_control_sorteo.js?raw';
+const codigoInterfaz = `${modelosInterfaz}\n${backendInterfaz}\n${mecanicasInterfaz}`;
+---
+
+<SystemLayout title="Sorteo CECARD">
+  <div id="app" class="min-h-[60vh]"></div>
+  <script is:inline set:html={backendSistema}></script>
+  <script is:inline set:html={codigoInterfaz}></script>
+</SystemLayout>

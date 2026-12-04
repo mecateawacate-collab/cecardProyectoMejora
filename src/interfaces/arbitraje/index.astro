@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../compartido/layouts/BaseLayout.astro';
+import ServiceHero from '../../compartido/componentes/servicios/ServiceHero.astro';
+import ServiceDocumentShell from '../../compartido/componentes/servicios/ServiceDocumentShell.astro';
+import DocumentRow from '../../compartido/componentes/servicios/DocumentRow.astro';
+import './arbitraje.css';
+const tabs = [
+  { id: 'documentos', label: 'Reglamentos' },
+  { id: 'codigo-etica', label: 'Código de Ética' },
+  { id: 'clausula', label: 'Cláusula' },
+  { id: 'tarifario', label: 'Tarifario' },
+  { id: 'arbitros', label: 'Árbitros' },
+  { id: 'formatos', label: 'Formatos' },
+  { id: 'legislacion', label: 'Legislación' },
+];
+
+const calculatorUrl = 'https://calculadora-honorarios-arbitral-git-9cee84-cecard-gits-projects.vercel.app/';
+import modelosInterfaz from './modelos_arbitraje.js?raw';
+import backendInterfaz from './backend_arbitraje.js?raw';
+import mecanicasInterfaz from './mecanicas_arbitraje.js?raw';
+const codigoInterfaz = `${modelosInterfaz}\n${backendInterfaz}\n${mecanicasInterfaz}`;
+---
+
+<BaseLayout
+  title="Arbitraje - CECARD"
+  description="Servicio de arbitraje de CECARD: reglamentos, código de ética, cláusula arbitral, tarifarios, nómina de árbitros y formatos."
+>
+  <ServiceHero
+    title="Arbitraje"
+    image="/img/servicios/arbitraje.webp"
+    alt="Documentación utilizada en un procedimiento arbitral"
+    descriptions={[
+      'El arbitraje es un mecanismo alternativo de solución de conflictos mediante el cual las partes someten su controversia a uno o más árbitros, quienes emiten una decisión definitiva y de obligatorio cumplimiento. CECARD administra este proceso garantizando imparcialidad, confidencialidad y celeridad, conforme a su reglamento y la normativa vigente.',
+    ]}
+  />
+
+  <ServiceDocumentShell tabs={tabs}>
+    <section id="documentos" class="content-card">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Reglamentos</h2>
+        <DocumentRow name="REGLAMENTO DE ARBITRAJE CECARD - VIGENTE.pdf" href="https://drive.google.com/file/d/1Wt4YyXadPFV1OjrLTnpEvSd4115ZoTSj/view?usp=sharing" />
+        <DocumentRow name="REGLAMENTO DE ARBITRAJE CECARD - NO VIGENTE.pdf" href="https://drive.google.com/file/d/1yhBUsT1GNgD7GrWNbRjJ1O7doTGux4aR/view?usp=sharing" />
+      </div>
+    </section>
+
+    <section id="codigo-etica" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Código de Ética</h2>
+        <DocumentRow name="CÓDIGO DE ÉTICA ARBITRAJE CECARD.pdf" href="/documentos/arbitraje/codigo-etica-arbitraje-cecard.pdf" />
+        <DocumentRow name="CÓDIGO DE ÉTICA ARBITRAJE NO VIGENTE.pdf" href="https://drive.google.com/file/d/13hYhDOoL0oOF4_xtakehIOZEwmkYLbsB/view?usp=sharing" />
+      </div>
+    </section>
+
+    <section id="clausula" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Cláusula</h2>
+        <DocumentRow name="CLÁUSULA-ARBITRAL.pdf" href="https://drive.google.com/file/d/1exkOnRKzbr09oibWCJp8tsRi-iKICJPX/view?usp=sharing" />
+      </div>
+    </section>
+
+    <section id="tarifario" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Tarifario</h2>
+        <DocumentRow name="TARIFARIO-VIGENTE-DESDE-13.01.2025.pdf" href="https://drive.google.com/file/d/10TRH5rTMNtHrrmq1kORKXntDkl9wm7yL/view?usp=sharing" />
+        <DocumentRow name="TARIFARIO-CUANTIAS INDETERMINADAS - NO VIGENTE.pdf" href="https://drive.google.com/file/d/1P1KcUgPhJReXsS_q8N1Xns4Lg5pUViXp/view?usp=sharing" />
+        <DocumentRow name="TARIFARIO DE ARANCELES - NO VIGENTE.pdf" href="https://drive.google.com/file/d/1WZt6G9K00I8QAjAqqD5bTJyAQy0FBD92/view?usp=sharing" />
+        <div class="mt-4 flex justify-center">
+          <a href={calculatorUrl} target="_blank" rel="noopener noreferrer" class="rounded-lg bg-gradient-to-r from-[#4b3b8a] to-[#b31257] px-6 py-3 text-sm font-semibold text-white shadow transition hover:opacity-90">
+            <i class="fas fa-calculator mr-2"></i>
+            Calculadora de Honorarios
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="arbitros" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Árbitros</h2>
+        <DocumentRow name="NÓMINA DE ÁRBITROS ESPECIALISTAS EN CONTRATACIONES PÚBLICAS - CECARD.pdf" href="/documentos/nomina-arbitros-contrataciones-publicas-cecard.pdf" />
+        <DocumentRow name="NÓMINA DE ÁRBITROS ESPECIALISTAS EN CIVIL Y COMERCIAL - CECARD CECARD.pdf" href="/documentos/nomina-arbitros-civil-comercial-cecard.pdf" />
+      </div>
+    </section>
+
+    <section id="formatos" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Formatos</h2>
+        <DocumentRow name="1. REQUISITOS PARA LA INCORPORACION A LA NÓMINA DE ÁRBITROS CECARD.pdf" href="https://drive.google.com/file/d/1jkxEpE04-IWNN5cAEBoEh24l-3mDU7Ua/view?usp=sharing" />
+      </div>
+    </section>
+
+    <section id="legislacion" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Legislación</h2>
+        <p class="text-sm leading-relaxed text-gray-700">Aquí va la información sobre la legislación aplicable al arbitraje.</p>
+      </div>
+    </section>
+  </ServiceDocumentShell>
+
+  <a
+    href={calculatorUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Calcular honorarios arbitrales"
+    title="Calcula tus honorarios arbitrales"
+    class="fixed bottom-24 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg transition hover:bg-blue-700 sm:bottom-28 sm:right-6 sm:h-14 sm:w-14"
+  >
+    <i class="fas fa-calculator"></i>
+  </a>
+
+  <script is:inline type="module" set:html={codigoInterfaz}></script>
+</BaseLayout>

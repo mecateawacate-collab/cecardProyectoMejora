@@ -1,0 +1,214 @@
+---
+import SystemLayout from '../../compartido/layouts/SystemLayout.astro';
+import './panel.css';
+import modelosInterfaz from './modelos_panel.js?raw';
+import backendInterfaz from './backend_panel.js?raw';
+import mecanicasInterfaz from './mecanicas_panel.js?raw';
+const codigoInterfaz = `${modelosInterfaz}\n${backendInterfaz}\n${mecanicasInterfaz}`;
+---
+
+<SystemLayout
+  title="Mesa de Partes Virtual del Expediente - CECARD"
+  description="Presentación segura de escritos y documentos dentro de un expediente CECARD."
+>
+<section class="min-h-[70vh] bg-[#F6F4FA] px-4 py-10 text-[#1E1B3A]">
+ <div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" id="modalCarga">
+  <div class="w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl">
+   <div class="text-center">
+    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F6F4FA] text-[#3B2E6D]">
+     <i class="fas fa-file-upload text-2xl">
+     </i>
+    </div>
+    <h3 class="mt-4 text-lg font-bold text-[#3B2E6D]">
+     Enviando documento
+    </h3>
+    <p class="mt-2 text-sm text-gray-600">
+     Por favor no cierre esta ventana.
+    </p>
+   </div>
+   <div class="mt-6 h-3 overflow-hidden rounded-full bg-gray-200">
+    <div class="h-full rounded-full bg-[#C0006F] transition-all duration-300" id="barraProgreso" style="width:0%">
+    </div>
+   </div>
+   <p class="mt-3 text-center text-sm font-bold text-[#3B2E6D]" id="textoProgreso">
+    0%
+   </p>
+  </div>
+ </div>
+ <div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" id="modalConfirmacion">
+  <div class="relative w-full max-w-2xl rounded-3xl bg-white px-6 py-8 text-center shadow-2xl md:px-10">
+   <button aria-label="Cerrar modal" class="absolute right-5 top-4 text-3xl font-light leading-none text-gray-400 transition hover:text-gray-700" id="btnCerrarModal" type="button">
+    ×
+   </button>
+   <h2 class="text-3xl font-extrabold text-[#1F2937] md:text-4xl">
+    Documento enviado
+   </h2>
+   <p class="mt-5 text-lg text-gray-600 md:text-xl">
+    Su documento fue enviado correctamente.
+   </p>
+   <p class="mt-4 text-xl font-medium text-gray-700 md:text-2xl">
+    Código:
+    <span class="font-extrabold text-[#334155]" id="codigoModal">
+    </span>
+   </p>
+   <div class="mt-8 flex flex-col justify-center gap-4 md:flex-row">
+    <button class="rounded-full bg-[#5145E5] px-8 py-4 text-sm font-extrabold text-white transition hover:bg-[#4338CA]" id="btnDescargarPdf" type="button">
+     Descargar constancia de envío
+    </button>
+    <button class="rounded-full bg-[#059669] px-8 py-4 text-sm font-extrabold text-white transition hover:bg-[#047857]" id="btnOtroFormulario" type="button">
+     Presentar otro documento
+    </button>
+   </div>
+  </div>
+ </div>
+ <div class="mx-auto max-w-5xl">
+  <div class="mb-8 flex justify-end">
+   <button class="rounded-md bg-[#C0006F] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#A52A5A]" id="btnCerrarSesion" type="button">
+    Cerrar sesión
+   </button>
+  </div>
+  <div class="hidden" id="panelContenido">
+   <div class="overflow-hidden rounded-xl bg-white shadow-md">
+    <div class="bg-[#29204D] px-6 py-4">
+     <h2 class="text-xl font-semibold uppercase tracking-wide text-white">
+      Información de expediente
+     </h2>
+    </div>
+    <div class="space-y-5 px-8 py-7 text-sm md:text-base" id="infoExpediente">
+    </div>
+   </div>
+   <form class="mt-8 space-y-8" id="formDocumento">
+    <div class="overflow-hidden rounded-xl bg-white shadow-md">
+     <div class="bg-[#29204D] px-6 py-4">
+      <h2 class="text-xl font-semibold uppercase tracking-wide text-white">
+       Información del documento
+      </h2>
+     </div>
+     <div class="space-y-5 px-8 py-7">
+      <div>
+       <label class="mb-2 block text-sm font-bold">
+        Parte que presenta el documento
+        <span class="text-[#C0006F]">
+         *
+        </span>
+       </label>
+       <select class="w-full rounded-md border border-gray-300 px-4 py-3 outline-none focus:border-[#3B2E6D] disabled:cursor-not-allowed disabled:bg-gray-100" id="parte" name="parte" required="">
+       </select>
+      </div>
+      <div>
+       <label class="mb-2 block text-sm font-bold">
+        Indique a quién va dirigido su escrito
+        <span class="text-[#C0006F]">
+         *
+        </span>
+       </label>
+       <select class="w-full rounded-md border border-gray-300 px-4 py-3 outline-none focus:border-[#3B2E6D] disabled:cursor-not-allowed disabled:bg-gray-100" id="destinatario" name="destinatario" required="">
+       </select>
+      </div>
+      <div>
+       <label class="mb-2 block text-sm font-bold">
+        Seleccione la materia de su escrito
+        <span class="text-[#C0006F]">
+         *
+        </span>
+       </label>
+       <select class="w-full rounded-md border border-gray-300 px-4 py-3 outline-none focus:border-[#3B2E6D] disabled:cursor-not-allowed disabled:bg-gray-100" disabled="" id="materia" name="materia" required="">
+        <option value="">
+         Primero selecciona el destinatario
+        </option>
+       </select>
+      </div>
+      <div>
+       <label class="mb-2 block text-sm font-bold">
+        Sumilla del escrito máx. 80 caracteres
+        <span class="text-[#C0006F]">
+         *
+        </span>
+       </label>
+       <textarea class="w-full resize-none rounded-md border border-gray-300 px-4 py-3 outline-none focus:border-[#3B2E6D] disabled:cursor-not-allowed disabled:bg-gray-100" id="sumilla" maxlength="80" name="sumilla" placeholder="Ejem. Cumple mandato" required="" rows="2"></textarea>
+       <p class="mt-2 text-sm text-gray-500" id="contadorSumilla">
+        0/80
+       </p>
+      </div>
+     </div>
+    </div>
+    <div class="overflow-hidden rounded-xl bg-white shadow-md">
+     <div class="bg-[#29204D] px-6 py-4">
+      <h2 class="text-xl font-semibold uppercase tracking-wide text-white">
+       Adjuntar documento
+      </h2>
+     </div>
+     <div class="space-y-6 px-8 py-7">
+      <div>
+       <label class="mb-2 block text-sm font-bold">
+        Documento principal PDF
+        <span class="text-[#C0006F]">
+         *
+        </span>
+        :
+       </label>
+       <input accept="application/pdf" class="block w-full text-sm file:mr-4 file:rounded-md file:border-0 file:bg-[#5B3A92] file:px-4 file:py-3 file:font-bold file:text-white hover:file:bg-[#3B2E6D] disabled:cursor-not-allowed disabled:opacity-60" id="inputPdf" type="file"/>
+       <p class="mt-2 text-sm italic text-gray-600" id="nombrePdf">
+        No se ha seleccionado ningún archivo
+       </p>
+       <button class="hidden mt-2 rounded-md bg-red-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60" id="btnEliminarPdf" type="button">
+        Eliminar archivo seleccionado
+       </button>
+       <p class="mt-4 text-sm text-gray-600">
+        Si pesa más de 20 MB, suba el documento a la nube y especifique el enlace:
+       </p>
+       <input class="mt-3 w-full rounded-md border border-gray-300 px-4 py-3 outline-none focus:border-[#3B2E6D] disabled:cursor-not-allowed disabled:bg-gray-100" id="linkPdf" name="linkPdf" placeholder="Enlace en la nube" type="text"/>
+      </div>
+      <div>
+       <label class="mb-2 block text-sm font-bold">
+        Documento principal Word
+        <span class="text-[#C0006F]">
+         *
+        </span>
+        :
+       </label>
+       <input accept=".doc,.docx" class="block w-full text-sm file:mr-4 file:rounded-md file:border-0 file:bg-[#5B3A92] file:px-4 file:py-3 file:font-bold file:text-white hover:file:bg-[#3B2E6D] disabled:cursor-not-allowed disabled:opacity-60" id="inputWord" type="file"/>
+       <p class="mt-2 text-sm italic text-gray-600" id="nombreWord">
+        No se ha seleccionado ningún archivo
+       </p>
+       <button class="hidden mt-2 rounded-md bg-red-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60" id="btnEliminarWord" type="button">
+        Eliminar archivo seleccionado
+       </button>
+       <p class="mt-4 text-sm text-gray-600">
+        Si pesa más de 20 MB, suba el documento a la nube y especifique el enlace:
+       </p>
+       <input class="mt-3 w-full rounded-md border border-gray-300 px-4 py-3 outline-none focus:border-[#3B2E6D] disabled:cursor-not-allowed disabled:bg-gray-100" id="linkWord" name="linkWord" placeholder="Enlace en la nube" type="text"/>
+      </div>
+      <div>
+       <label class="mb-2 block text-sm font-bold">
+        Anexos:
+       </label>
+       <input class="block w-full text-sm file:mr-4 file:rounded-md file:border-0 file:bg-[#5B3A92] file:px-4 file:py-3 file:font-bold file:text-white hover:file:bg-[#3B2E6D] disabled:cursor-not-allowed disabled:opacity-60" id="inputAnexos" multiple="" type="file"/>
+       <p class="mt-2 text-sm italic text-gray-600" id="nombreAnexos">
+        No se ha seleccionado ningún archivo
+       </p>
+       <button class="hidden mt-2 rounded-md bg-red-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60" id="btnEliminarAnexos" type="button">
+        Eliminar archivo seleccionado
+       </button>
+       <p class="mt-4 text-sm text-gray-600">
+        Si pesa más de 20 MB, suba el documento a la nube y especifique el enlace:
+       </p>
+       <input class="mt-3 w-full rounded-md border border-gray-300 px-4 py-3 outline-none focus:border-[#3B2E6D] disabled:cursor-not-allowed disabled:bg-gray-100" id="linkAnexos" name="linkAnexos" placeholder="Enlace en la nube" type="text"/>
+      </div>
+      <button class="w-full rounded-md bg-[#C0006F] px-6 py-4 font-bold text-white transition hover:bg-[#A52A5A] disabled:cursor-not-allowed disabled:opacity-60" id="btnEnviar" type="submit">
+       Enviar formulario
+      </button>
+      <div class="hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" id="errorPanel">
+      </div>
+      <div class="hidden rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-700" id="mensajePanel">
+      </div>
+     </div>
+    </div>
+   </form>
+  </div>
+ </div>
+</section>
+
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script is:inline set:html={codigoInterfaz}></script>
+</SystemLayout>

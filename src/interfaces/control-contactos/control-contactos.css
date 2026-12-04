@@ -1,0 +1,2 @@
+/* Estilos exclusivos de la interfaz control-contactos. */
+#tablaContactos>div{max-height:68vh;overflow:auto}#tablaContactos table{min-width:850px}#tablaContactos thead th{position:sticky;top:0;z-index:2;background:#f8f6fc}.contacto-fecha{white-space:nowrap}.contacto-mensaje{min-width:22rem;max-width:42rem;white-space:pre-wrap;overflow-wrap:anywhere}#tablaContactos a{color:#5b4b97;font-weight:800;text-decoration:none}#tablaContactos a:hover{color:#db2777;text-decoration:underline}

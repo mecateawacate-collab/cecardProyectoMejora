@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../compartido/layouts/BaseLayout.astro';
+import './curso.css';
+import modelosInterfaz from './modelos_curso.js?raw';
+import backendInterfaz from './backend_curso.js?raw';
+import mecanicasInterfaz from './mecanicas_curso.js?raw';
+const codigoInterfaz = `${modelosInterfaz}\n${backendInterfaz}\n${mecanicasInterfaz}`;
+---
+
+<BaseLayout
+  title="Curso de Capacitación — CECARD"
+  description="Programa de capacitación, materiales y evaluaciones CECARD."
+>
+  <section class="aula-root" id="aulaCecard">
+    <div class="aula-container" data-aula-app>
+      <div class="aula-loading">Cargando información del curso…</div>
+    </div>
+  </section>
+
+  <script is:inline type="module" set:html={codigoInterfaz}></script>
+</BaseLayout>

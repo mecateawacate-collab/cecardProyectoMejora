@@ -1,0 +1,50 @@
+---
+import SystemLayout from '../../compartido/layouts/SystemLayout.astro';
+import './mesa-partes.css';
+import modelosInterfaz from './modelos_mesa_partes.js?raw';
+import backendInterfaz from './backend_mesa_partes.js?raw';
+import mecanicasInterfaz from './mecanicas_mesa_partes.js?raw';
+const codigoInterfaz = `${modelosInterfaz}\n${backendInterfaz}\n${mecanicasInterfaz}`;
+---
+
+<SystemLayout
+  title="Mesa de Partes Virtual - CECARD"
+  description="Acceso seguro para presentar escritos y documentos dentro de un expediente CECARD."
+>
+<section class="min-h-[70vh] bg-[#F6F4FA] px-4 py-12 text-[#1E1B3A]">
+ <div class="mx-auto max-w-xl rounded-2xl border border-[#E5DFF0] bg-white p-8 shadow-xl md:p-10">
+  <div class="mb-8 text-center">
+   <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F1ECFA] text-[#3B2E6D]">
+    <i class="fas fa-inbox text-2xl"></i>
+   </div>
+   <h1 class="mt-5 text-3xl font-extrabold text-[#3B2E6D]">Mesa de Partes Virtual</h1>
+   <p class="mt-3 text-sm leading-6 text-[#26324A]">
+    Ingrese con los datos de su expediente para presentar escritos y documentos en un proceso en curso.
+   </p>
+  </div>
+  <form class="space-y-6" id="formAccesoExpediente" data-destino="/panel.html">
+   <div>
+    <label class="mb-2 block text-sm font-bold text-[#1E1B3A]" for="numeroExpediente">Número de expediente:</label>
+    <input autocomplete="off" class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-[#1E1B3A] shadow-sm outline-none transition-all duration-300 focus:border-[#5E4CA9] focus:ring-4 focus:ring-[#5E4CA9]/10 disabled:cursor-not-allowed disabled:bg-gray-100" id="numeroExpediente" name="numeroExpediente" type="text"/>
+   </div>
+   <div>
+    <label class="mb-2 block text-sm font-bold text-[#1E1B3A]" for="anio">Año:</label>
+    <input autocomplete="off" class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-[#1E1B3A] shadow-sm outline-none transition-all duration-300 focus:border-[#5E4CA9] focus:ring-4 focus:ring-[#5E4CA9]/10 disabled:cursor-not-allowed disabled:bg-gray-100" id="anio" name="anio" inputmode="numeric" type="text"/>
+   </div>
+   <div>
+    <label class="mb-2 block text-sm font-bold text-[#1E1B3A]" for="tipo">Tipo:</label>
+    <select class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-[#1E1B3A] shadow-sm outline-none transition-all duration-300 focus:border-[#5E4CA9] focus:ring-4 focus:ring-[#5E4CA9]/10 disabled:cursor-not-allowed disabled:bg-gray-100" id="tipo" name="tipo">
+     <option value="">Cargando tipos...</option>
+    </select>
+   </div>
+   <div>
+    <label class="mb-2 block text-sm font-bold text-[#1E1B3A]" for="password">Contraseña:</label>
+    <input autocomplete="current-password" class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-[#1E1B3A] shadow-sm outline-none transition-all duration-300 focus:border-[#5E4CA9] focus:ring-4 focus:ring-[#5E4CA9]/10 disabled:cursor-not-allowed disabled:bg-gray-100" id="password" name="password" type="password"/>
+   </div>
+   <p class="hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" id="errorLogin"></p>
+   <button class="mt-4 w-full rounded-lg bg-[#3B2E6D] px-6 py-3 font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[#A52A5A] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0" id="btnIngresar" type="submit">Ingresar a Mesa de Partes Virtual</button>
+  </form>
+ </div>
+</section>
+<script is:inline set:html={codigoInterfaz}></script>
+</SystemLayout>

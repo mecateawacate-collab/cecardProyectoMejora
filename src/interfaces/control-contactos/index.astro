@@ -1,0 +1,14 @@
+---
+import SystemLayout from '../../compartido/layouts/SystemLayout.astro';
+import './control-contactos.css';
+import backendSistema from '../../compartido/scripts/backend_sistema.js?raw';
+import modelosInterfaz from './modelos_control_contactos.js?raw';
+import backendInterfaz from './backend_control_contactos.js?raw';
+import mecanicasInterfaz from './mecanicas_control_contactos.js?raw';
+const codigoInterfaz = `${modelosInterfaz}\n${backendInterfaz}\n${mecanicasInterfaz}`;
+---
+<SystemLayout title="Mensajes recibidos - Panel interno CECARD">
+  <div id="app" class="min-h-[60vh]"></div>
+  <script is:inline set:html={backendSistema}></script>
+  <script is:inline set:html={codigoInterfaz}></script>
+</SystemLayout>

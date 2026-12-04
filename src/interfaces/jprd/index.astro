@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../compartido/layouts/BaseLayout.astro';
+import ServiceHero from '../../compartido/componentes/servicios/ServiceHero.astro';
+import ServiceDocumentShell from '../../compartido/componentes/servicios/ServiceDocumentShell.astro';
+import DocumentRow from '../../compartido/componentes/servicios/DocumentRow.astro';
+import './jprd.css';
+const tabs = [
+  { id: 'documentos', label: 'Reglamentos' },
+  { id: 'codigo-etica', label: 'Código de Ética' },
+  { id: 'clausula', label: 'Cláusula' },
+  { id: 'tarifario', label: 'Tarifario' },
+  { id: 'adjudicadores', label: 'Adjudicadores' },
+  { id: 'formato', label: 'Formato' },
+  { id: 'legislacion', label: 'Legislación' },
+];
+import modelosInterfaz from './modelos_jprd.js?raw';
+import backendInterfaz from './backend_jprd.js?raw';
+import mecanicasInterfaz from './mecanicas_jprd.js?raw';
+const codigoInterfaz = `${modelosInterfaz}\n${backendInterfaz}\n${mecanicasInterfaz}`;
+---
+
+<BaseLayout
+  title="Junta de Prevención y Resolución de Disputas - CECARD"
+  description="Servicio JPRD de CECARD: reglamentos, código de ética, cláusula, tarifario, adjudicadores, formatos y legislación."
+>
+  <ServiceHero
+    title="Junta de Prevención y Resolución de Disputas"
+    image="/img/servicios/jrd.webp"
+    alt="Profesionales revisando documentación de una obra"
+    descriptions={[
+      'La Junta de Prevención y Resolución de Disputas (JPRD) es un medio de solución de controversias aplicable sólo a los contratos de ejecución de obras. Busca prevenir y/o resolver, de manera eficiente, las controversias que surjan desde el inicio del plazo de ejecución de la misma hasta su recepción total, fomentando que esta no se paralice y se logre su culminación.',
+      '¿Cómo funciona las JPRD?',
+      'Las JPRD ejercen sus funciones desde el inicio de la obra hasta su recepción total y participan como un tercero imparcial frente a los protagonistas de las obras (Propietario o Comitente, Supervisor y Contratista), ejerciendo una función consultiva y preventiva, evitando que surjan disputas ante eventuales desacuerdos de las partes a través de la emisión de recomendaciones; y, una función decisoria, resolviendo las disputas que pudieran afectar o paralizar las obras mediante la emisión de decisiones de obligatorio cumplimiento para ambas partes.',
+    ]}
+  />
+
+  <ServiceDocumentShell tabs={tabs}>
+    <section id="documentos" class="content-card">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Reglamentos</h2>
+        <DocumentRow name="REGLAMENTO-JPRD-CECARD.pdf" href="/documentos/jprd/1. REGLAMENTO JPRD.pdf" />
+      </div>
+    </section>
+
+    <section id="codigo-etica" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Código de Ética</h2>
+        <DocumentRow name="CÓDIGO DE ÉTICA JPRD - CECARD.pdf" href="/documentos/jprd/codigo-etica-jprd-cecard.pdf" />
+      </div>
+    </section>
+
+    <section id="clausula" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Cláusula</h2>
+        <DocumentRow name="CLAUSULA-JPRD-CECARD.pdf" href="https://drive.google.com/file/d/1AURTfgZpObuI1CjQ-LeZ_VNE5d94aeJ_/view?usp=sharing" />
+      </div>
+    </section>
+
+    <section id="tarifario" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Tarifario</h2>
+        <DocumentRow name="TARIFARIO-CECARD.pdf" href="https://drive.google.com/file/d/1xHhm_CTRGbNQddierD5B5RBWu7_xPL6I/view?usp=sharing" />
+      </div>
+    </section>
+
+    <section id="adjudicadores" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Adjudicadores</h2>
+        <DocumentRow name="NÓMINA DE ADJUDICADORES 2026 - CECARD.pdf" href="/documentos/NÓMINA DE ADJUDICADORES - CECARD.pdf" />
+      </div>
+    </section>
+
+    <section id="formato" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Formato</h2>
+        <DocumentRow name="1. REQUISITOS DE INCORPORACIÓN DE ADJUDICADORES -CECARD.pdf" href="https://drive.google.com/file/d/1Q9jxU1KiW1NKgq8R4jHErRUnGEuVAJwt/view?usp=sharing" />
+      </div>
+    </section>
+
+    <section id="legislacion" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Legislación</h2>
+        <DocumentRow name="DIRECTIVA Nro. 02-2025-OECE-JPRD.pdf" href="https://drive.google.com/file/d/1nZEewrfbWh1iJTRtn387SxyxnX5fEfC7/view?usp=sharing" />
+      </div>
+    </section>
+  </ServiceDocumentShell>
+
+  <script is:inline type="module" set:html={codigoInterfaz}></script>
+</BaseLayout>

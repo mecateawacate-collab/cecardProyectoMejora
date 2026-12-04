@@ -1,0 +1,19 @@
+/* Estilos exclusivos de la interfaz control-expedientes. */
+
+#tablaExpedientes table,#tablaSolicitudes table { border-collapse:collapse; font-size:13px; width:100%; }
+#tablaExpedientes th,#tablaExpedientes td,#tablaSolicitudes th,#tablaSolicitudes td { border:1px solid #c9c1db; padding:10px 12px; vertical-align:top; }
+#tablaExpedientes tbody tr:nth-child(odd),#tablaSolicitudes tbody tr:nth-child(odd) { background:#fff; }
+#tablaExpedientes tbody tr:nth-child(even),#tablaSolicitudes tbody tr:nth-child(even) { background:#f0edf7; }
+#tablaExpedientes tbody tr:hover,#tablaSolicitudes tbody tr:hover { background:#e8e1f4; }
+#tablaExpedientes small,#tablaSolicitudes small { font-size:12px; }
+#modalExpediente[hidden] { display:none!important; }
+#formExpediente { max-height:90vh; overflow-y:auto; }
+#formExpediente fieldset { border:1px solid #ddd6e9; border-radius:14px; margin-top:18px; padding:16px; min-width:0; }
+#formExpediente legend { color:#3b2e6d; font-weight:700; padding:0 7px; font-size:14px; }
+#formExpediente .exp-field { display:flex; flex-direction:column; gap:7px; min-width:0; }
+#formExpediente label { font-size:13px; font-weight:700; color:#3b2e6d; }
+#formExpediente .campo { width:100%; min-width:0; }
+#formExpediente .exp-help { color:#655b76; font-size:12px; margin-top:10px; }
+#formExpediente .exp-password { display:flex; gap:10px; }
+#formExpediente .exp-password button { flex-shrink:0; }
+@media(max-width:600px) { #formExpediente .exp-password { flex-direction:column; } }

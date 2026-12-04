@@ -1,0 +1,37 @@
+---
+interface Tab {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  tabs: Tab[];
+}
+
+const { tabs } = Astro.props;
+---
+
+<section class="mx-auto mb-16 mt-10 max-w-7xl px-4" data-service-tabs>
+  <div class="flex flex-col rounded-md bg-white p-6 shadow-sm md:flex-row md:space-x-6">
+    <aside class="mb-6 w-full md:mb-0 md:w-52" aria-label="Secciones del servicio">
+      {tabs.map((tab: Tab, index: number) => (
+        <button
+          type="button"
+          class:list={[
+            'sidebar-btn mb-2 w-full rounded-md bg-white px-3 py-2 text-left text-sm font-bold text-[#4B5873] shadow-md hover:bg-[#F9F9F9]',
+            index === 0 && 'active',
+          ]}
+          data-target={tab.id}
+          aria-controls={tab.id}
+          aria-selected={index === 0 ? 'true' : 'false'}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </aside>
+
+    <div class="min-w-0 flex-1 rounded-md bg-[#F0F0F0] p-4 md:p-6">
+      <slot />
+    </div>
+  </div>
+</section>

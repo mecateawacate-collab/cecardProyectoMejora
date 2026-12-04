@@ -1,0 +1,122 @@
+<nav class="bg-[#3B2E6D]">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-24 items-center justify-between md:h-28">
+      <div class="flex items-center">
+        <a class="flex items-center" href="/index.html">
+          <img
+            alt="Logo CECARD"
+            src="/img/CECARDLOGO2.webp"
+            class="logo-cecard object-contain"
+          />
+        </a>
+      </div>
+
+      <ul class="hidden space-x-6 text-base font-semibold text-white md:flex">
+        <li><a class="font-semibold hover:text-pink-600" href="/index.html">Inicio</a></li>
+
+        <li class="group relative">
+          <a href="/nosotros.html" class="flex items-center space-x-1 hover:text-pink-600">
+            <span>Nosotros</span>
+            <i class="fas fa-chevron-down text-xs"></i>
+          </a>
+          <ul class="invisible absolute left-0 z-20 mt-1 w-48 rounded bg-white text-gray-900 opacity-0 shadow-lg transition-all duration-300 ease-in-out group-hover:visible group-hover:opacity-100">
+            <li><a class="block px-4 py-2 text-sm hover:bg-pink-600 hover:text-white" href="/nosotros.html#presentacion">Presentación</a></li>
+            <li><a class="block px-4 py-2 text-sm hover:bg-pink-600 hover:text-white" href="/nosotros.html#mision-vision">Misión y Visión</a></li>
+            <li><a class="block px-4 py-2 text-sm hover:bg-pink-600 hover:text-white" href="/nosotros.html#nuestros-valores">Nuestros Valores</a></li>
+            <li><a class="block px-4 py-2 text-sm hover:bg-pink-600 hover:text-white" href="/nosotros.html#organizacion">Organización</a></li>
+          </ul>
+        </li>
+
+        <li class="group relative">
+          <button type="button" class="flex items-center space-x-1 hover:text-pink-600 focus:outline-none">
+            <span>Servicios</span>
+            <i class="fas fa-chevron-down text-xs"></i>
+          </button>
+          <ul class="invisible absolute left-0 z-20 mt-1 w-48 rounded bg-white text-gray-900 opacity-0 shadow-lg transition-all duration-300 ease-in-out group-hover:visible group-hover:opacity-100">
+            <li><a class="block px-4 py-2 text-sm hover:bg-pink-600 hover:text-white" href="/servicios/conciliacion.html">Conciliación</a></li>
+            <li><a class="block px-4 py-2 text-sm hover:bg-pink-600 hover:text-white" href="/servicios/arbitraje.html">Arbitraje</a></li>
+            <li><a class="block px-4 py-2 text-sm hover:bg-pink-600 hover:text-white" href="/servicios/jprd.html">JPRD</a></li>
+            <li><a class="block px-4 py-2 text-sm hover:bg-pink-600 hover:text-white" href="/servicios/capacitaciones.html">Centro de formación especializada</a></li>
+          </ul>
+        </li>
+
+        <li class="group relative">
+          <a href="/transpariencia.html" class="flex items-center space-x-1 hover:text-pink-600">
+            <span>Transparencia</span>
+            <i class="fas fa-chevron-down text-xs"></i>
+          </a>
+          <ul class="invisible absolute left-0 z-20 mt-1 w-52 rounded bg-white text-gray-900 opacity-0 shadow-lg transition-all duration-300 ease-in-out group-hover:visible group-hover:opacity-100">
+            <li><a class="block px-4 py-2 text-sm hover:bg-pink-600 hover:text-white" href="/transpariencia.html">Reglamento Interno</a></li>
+            <li><a class="block px-4 py-2 text-sm hover:bg-pink-600 hover:text-white" href="/laudos.html">Laudos Arbitrales</a></li>
+            <li><a class="block px-4 py-2 text-sm hover:bg-pink-600 hover:text-white" href="/decisiones.html">Decisiones en JPRD</a></li>
+            <li><a class="block px-4 py-2 text-sm hover:bg-pink-600 hover:text-white" href="/etica.html">Decisiones del Consejo de Ética</a></li>
+            <li><a class="block px-4 py-2 text-sm hover:bg-pink-600 hover:text-white" href="/canal-denuncia.html">Canal de denuncias</a></li>
+          </ul>
+        </li>
+
+        <li><a href="/comunicados.html" class="font-semibold hover:text-pink-600">Comunicados</a></li>
+      </ul>
+
+      <div class="hidden flex-col items-end gap-2 text-white md:flex">
+        <a href="/sistema.html" class="ml-4 rounded border border-white px-3 py-1 text-sm font-semibold text-white hover:border-pink-600 hover:bg-pink-600">
+          Sistema de Gestión Documental
+        </a>
+        <a href="/configuracion.html" class="ml-4 rounded border border-pink-300 px-3 py-1 text-xs font-semibold text-pink-200 hover:border-pink-600 hover:bg-pink-600 hover:text-white">
+          Acceso al personal CECARD
+        </a>
+      </div>
+
+      <div class="md:hidden">
+        <button id="menuBtn" type="button" class="text-white focus:outline-none" aria-controls="mobileMenu" aria-expanded="false">
+          <span class="sr-only">Abrir menú</span>
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden space-y-2 rounded bg-gray-800 p-4 text-white md:hidden">
+      <a href="/index.html" class="block rounded px-4 py-2 hover:bg-pink-600">Inicio</a>
+
+      <div>
+        <button type="button" class="accordion-btn flex w-full items-center justify-between rounded px-4 py-2 text-left hover:bg-pink-600 focus:outline-none" aria-expanded="false">
+          Nosotros <i class="fas fa-chevron-down text-xs"></i>
+        </button>
+        <div class="hidden space-y-1 pl-4 pt-1">
+          <a href="/nosotros.html#presentacion" class="block rounded px-4 py-2 text-sm hover:bg-pink-600">Presentación</a>
+          <a href="/nosotros.html#mision-vision" class="block rounded px-4 py-2 text-sm hover:bg-pink-600">Misión y Visión</a>
+          <a href="/nosotros.html#nuestros-valores" class="block rounded px-4 py-2 text-sm hover:bg-pink-600">Nuestros Valores</a>
+          <a href="/nosotros.html#organizacion" class="block rounded px-4 py-2 text-sm hover:bg-pink-600">Organización</a>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" class="accordion-btn flex w-full items-center justify-between rounded px-4 py-2 text-left hover:bg-pink-600 focus:outline-none" aria-expanded="false">
+          Servicios <i class="fas fa-chevron-down text-xs"></i>
+        </button>
+        <div class="hidden space-y-1 pl-4 pt-1">
+          <a href="/servicios/conciliacion.html" class="block rounded px-4 py-2 text-sm hover:bg-pink-600">Conciliación</a>
+          <a href="/servicios/arbitraje.html" class="block rounded px-4 py-2 text-sm hover:bg-pink-600">Arbitraje</a>
+          <a href="/servicios/jprd.html" class="block rounded px-4 py-2 text-sm hover:bg-pink-600">JPRD</a>
+          <a href="/servicios/capacitaciones.html" class="block rounded px-4 py-2 text-sm hover:bg-pink-600">Centro de formación especializada</a>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" class="accordion-btn flex w-full items-center justify-between rounded px-4 py-2 text-left hover:bg-pink-600 focus:outline-none" aria-expanded="false">
+          Transparencia <i class="fas fa-chevron-down text-xs"></i>
+        </button>
+        <div class="hidden space-y-1 pl-4 pt-1">
+          <a href="/transpariencia.html" class="block rounded px-4 py-2 text-sm hover:bg-pink-600">Reglamento Interno</a>
+          <a href="/laudos.html" class="block rounded px-4 py-2 text-sm hover:bg-pink-600">Laudos Arbitrales</a>
+          <a href="/decisiones.html" class="block rounded px-4 py-2 text-sm hover:bg-pink-600">Decisiones en JPRD</a>
+          <a href="/etica.html" class="block rounded px-4 py-2 text-sm hover:bg-pink-600">Decisiones del Consejo de Ética</a>
+          <a href="/canal-denuncia.html" class="block rounded px-4 py-2 text-sm hover:bg-pink-600">Canal de denuncias</a>
+        </div>
+      </div>
+
+      <a href="/comunicados.html" class="block rounded px-4 py-2 hover:bg-pink-600">Comunicados</a>
+      <a href="/sistema.html" class="block rounded px-4 py-2 hover:bg-pink-600">Sistema de Gestión Documental</a>
+      <a href="/configuracion.html" class="block rounded px-4 py-2 text-pink-200 hover:bg-pink-600">Acceso al personal CECARD</a>
+    </div>
+  </div>
+</nav>

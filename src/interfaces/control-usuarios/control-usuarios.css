@@ -1,0 +1,30 @@
+/* Estilos exclusivos de la interfaz control-usuarios. */
+
+.pass-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pass-wrapper .campo {
+  width: 100%;
+  padding-right: 2.75rem;
+}
+
+.pass-wrapper .toggle-pass {
+  position: absolute;
+  right: 0.6rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.pass-wrapper .toggle-pass:hover {
+  color: #3B2E6D;
+}

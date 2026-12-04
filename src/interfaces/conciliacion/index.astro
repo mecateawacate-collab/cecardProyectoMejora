@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../compartido/layouts/BaseLayout.astro';
+import ServiceHero from '../../compartido/componentes/servicios/ServiceHero.astro';
+import ServiceDocumentShell from '../../compartido/componentes/servicios/ServiceDocumentShell.astro';
+import DocumentRow from '../../compartido/componentes/servicios/DocumentRow.astro';
+import './conciliacion.css';
+const tabs = [
+  { id: 'documentos', label: 'Reglamentos' },
+  { id: 'materias', label: 'Materias Conciliables' },
+  { id: 'tabla-aranceles', label: 'Tabla de aranceles' },
+  { id: 'modelo-solicitud', label: 'Modelo de solicitud' },
+];
+import modelosInterfaz from './modelos_conciliacion.js?raw';
+import backendInterfaz from './backend_conciliacion.js?raw';
+import mecanicasInterfaz from './mecanicas_conciliacion.js?raw';
+const codigoInterfaz = `${modelosInterfaz}\n${backendInterfaz}\n${mecanicasInterfaz}`;
+---
+
+<BaseLayout
+  title="Conciliación - CECARD"
+  description="Servicio de conciliación extrajudicial de CECARD, materias conciliables, reglamentos, aranceles y modelos de solicitud."
+>
+  <ServiceHero
+    title="Conciliación"
+    image="/img/servicios/conciliacion.webp"
+    alt="Personas participando en una reunión de conciliación"
+    descriptions={[
+      'La conciliación es un medio alternativo de resolución de conflictos, que permite de manera rápida y económica resolver disputas con la ayuda de un tercero neutral, llamado conciliador. Mediante el diálogo, este facilita la comunicación entre las partes, permitiendo alcanzar acuerdos satisfactorios. Los acuerdos arribados se formalizan en un Acta de Conciliación que puede ser ejecutado por cualquiera de las partes en caso de incumplimiento.',
+    ]}
+  />
+
+  <ServiceDocumentShell tabs={tabs}>
+    <section id="documentos" class="content-card">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Reglamentos</h2>
+        <DocumentRow
+          name="REGLAMENTO-DE-CONCILIACION-CECARD.pdf"
+          href="https://drive.google.com/file/d/18v-xM_axRLGENZ5ses_zNOfeoyg4HGeb/view?usp=sharing"
+        />
+      </div>
+    </section>
+
+    <section id="materias" class="content-card hidden">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <article class="service-card text-sm leading-relaxed text-[#4B3B6C]">
+          <h2 class="mb-3 font-bold">Contrataciones con el Estado</h2>
+          <ul>
+            <li>Ampliación de plazo</li>
+            <li>Conformidad de obra o servicio</li>
+            <li>Liquidación Contrato</li>
+            <li>Pagos</li>
+            <li>Recepción y/o conformidad</li>
+            <li>Resolución de Contrato</li>
+            <li>Valorizaciones</li>
+            <li>Resarcimiento de daños y perjuicios</li>
+            <li>Defectos o vicios ocultos</li>
+          </ul>
+          <img src="/img/servicios/conciliacion/contrataciones.png" alt="Estrechada de manos" class="mt-4 w-full rounded-md" loading="lazy" />
+        </article>
+
+        <article class="service-card text-sm leading-relaxed text-[#4B3B6C]">
+          <h2 class="mb-3 font-bold">Civil</h2>
+          <ul>
+            <li>Convocatoria a Junta o Asamblea (*)</li>
+            <li>Desalojo</li>
+            <li>Resolución Contractual</li>
+            <li>División y Partición de Bienes</li>
+            <li>Incumplimiento de Contrato</li>
+            <li>Indemnización</li>
+            <li>Interdicto (Derechos Reales)</li>
+            <li>Oblig. de dar, Hacer, No Hacer (no incluye sumas de dinero)</li>
+            <li>Oblig. de dar Suma de Dinero</li>
+            <li>Otorgamiento de escritura Pública</li>
+            <li>Rectificación de Áreas</li>
+            <li>Reivindicación</li>
+            <li>Cobro de Mejoras y Otros Derechos</li>
+            <li>Disponibles</li>
+            <li>Ofrecimiento de Pago (alquileres y otras deudas dinerarias)</li>
+          </ul>
+          <img src="/img/servicios/conciliacion/civil.png" alt="Documento civil" class="mt-4 w-full rounded-md" loading="lazy" />
+        </article>
+
+        <article class="service-card text-sm leading-relaxed text-[#4B3B6C]">
+          <h2 class="mb-3 font-bold">Familia</h2>
+          <ul>
+            <li>Alimentos (Fijación de pensión, aumento, reducción, exoneración, prorrateo conciliatorio)</li>
+            <li>Régimen de Visitas</li>
+            <li>Variación de Régimen de Visitas</li>
+            <li>Tenencia</li>
+            <li>Alimentos, Régimen de Visitas, Tenencia</li>
+            <li>Gastos de Embarazo</li>
+            <li>Liquidación Soc. Gananciales (en matrimonio o unión de hecho)</li>
+          </ul>
+          <img src="/img/servicios/conciliacion/familia.png" alt="Familia" class="mt-4 w-full rounded-md" loading="lazy" />
+        </article>
+      </div>
+    </section>
+
+    <section id="tabla-aranceles" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Tabla de Aranceles</h2>
+        <DocumentRow
+          name="TABLA-DE-ARANCELES.pdf"
+          href="https://drive.google.com/file/d/1KKAK8viuSBBNsVRoYkKSk7XF-ooWErkZ/view?usp=sharing"
+        />
+      </div>
+    </section>
+
+    <section id="modelo-solicitud" class="content-card hidden">
+      <div class="service-card">
+        <h2 class="mb-3 font-bold">Modelo de Solicitud</h2>
+        <DocumentRow
+          name="MODELO-DE-SOLICITUD.pdf"
+          href="https://docs.google.com/document/d/1UDzoh-itF70n9CDsB-f18U_Qst3w5v3i/edit?usp=sharing&ouid=108788634470976370158&rtpof=true&sd=true"
+        />
+      </div>
+    </section>
+  </ServiceDocumentShell>
+
+  <script is:inline type="module" set:html={codigoInterfaz}></script>
+</BaseLayout>

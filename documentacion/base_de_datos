@@ -1,0 +1,358 @@
+@startuml base_de_datos
+' ============================================================
+' CECARD - Diagrama de Base de Datos (Google Sheets)
+' Version: 2.5.0
+' Fecha: 2026-09-28
+' ============================================================
+
+!define table(x) class x << (T,#FFAAAA) >>
+!define primary_key(x) <b><u>x</u></b>
+!define foreign_key(x) <i>x</i>
+hide methods
+hide stereotypes
+
+skinparam classBackgroundColor #FFFDE7
+skinparam classBorderColor #B0BEC5
+skinparam classHeaderBackgroundColor #FFAAAA
+skinparam ArrowColor #546E7A
+skinparam linetype ortho
+
+' ─────────────────────────────────────────
+' AUTOGESTION PUBLICA
+' ─────────────────────────────────────────
+
+table(contactanos) {
+  primary_key(idContacto) : String
+  fecha : DateTime
+  nombre : String
+  email : String
+  telefono : String
+  mensaje : String
+}
+
+table(oficinas) {
+  primary_key(oficina) : String
+  sigla : String
+}
+
+table(solicitudes) {
+  primary_key(idSolicitud) : String
+  fecha : DateTime
+  codigo : String
+  nombre : String
+  tipoDoc : String
+  numDoc : String
+  email : String
+  telefono : String
+  foreign_key(destinatario) : String
+  asunto : String
+  pdf : String
+  pdfId : String
+  estado : String
+  foreign_key(revisadoPorId) : String
+  revisadoPor : String
+  fechaRevision : DateTime
+  observaciones : String
+}
+
+' ─────────────────────────────────────────
+' NUCLEO: EXPEDIENTES
+' ─────────────────────────────────────────
+
+table(expedientes) {
+  primary_key(idExpediente) : String
+  nroExpediente : String
+  anio : Integer
+  tipo : String
+  demandante : String
+  demandado : String
+  password : String
+  estado : String
+  tribunal : String
+  correoDemandante : String
+  correoDemandado : String
+}
+
+table(registros) {
+  primary_key(idRegistro) : String
+  fechaEnvio : DateTime
+  foreign_key(idExpediente) : String
+  nroExpediente : String
+  anio : Integer
+  tipo : String
+  emisor : String
+  receptor : String
+  materia : String
+  sumilla : String
+  pdf : String
+  word : String
+  anexo : String
+  codigo : String
+  estado : String
+  foreign_key(responsableRevisionId) : String
+  responsableRevision : String
+  fechaRevision : DateTime
+}
+
+' ─────────────────────────────────────────
+' NOTIFICACIONES
+' ─────────────────────────────────────────
+
+table(notificaciones) {
+  primary_key(idNotificacion) : String
+  fecha : DateTime
+  foreign_key(idExpediente) : String
+  foreign_key(idRegistro) : String
+  destinatario : String
+  asunto : String
+  mensaje : String
+  documento : String
+  documentoId : String
+  foreign_key(creadorId) : String
+  creador : String
+  estado : String
+  fechaLectura : DateTime
+  correoDemandanteUsado : String
+  correoDemandadoUsado : String
+  cantidadArchivos : Integer
+  detalleEnvioCorreo : String
+  leidaDemandante : Boolean
+  fechaLecturaDemandante : DateTime
+  leidaDemandado : Boolean
+  fechaLecturaDemandado : DateTime
+}
+
+table(notificacion_archivos) {
+  primary_key(idArchivoNotificacion) : String
+  foreign_key(idNotificacion) : String
+  foreign_key(idRegistro) : String
+  tipoArchivo : String
+  nombre : String
+  url : String
+  orden : Integer
+}
+
+' ─────────────────────────────────────────
+' DECISIONES
+' ─────────────────────────────────────────
+
+table(decisiones) {
+  primary_key(idDecision) : String
+  fecha : DateTime
+  foreign_key(idExpediente) : String
+  nroExpediente : String
+  anio : Integer
+  tipo : String
+  asunto : String
+  mensaje : String
+  foreign_key(arbitroUsuarioId) : String
+  arbitro : String
+  estado : String
+  fechaCreacion : DateTime
+}
+
+table(decision_archivos) {
+  primary_key(idArchivoDecision) : String
+  foreign_key(idDecision) : String
+  foreign_key(idRegistro) : String
+  tipoArchivo : String
+  nombre : String
+  url : String
+  archivoId : String
+  orden : Integer
+}
+
+' ─────────────────────────────────────────
+' ARBITROS Y SORTEOS
+' ─────────────────────────────────────────
+
+table(arbitros) {
+  primary_key(idArbitro) : String
+  nombre : String
+  profesion : String
+  especialidad : String
+  email : String
+  administrativo : Boolean
+  contrataciones : Boolean
+  arbitraje : Boolean
+  puedePresidente : Boolean
+  activo : Boolean
+  fechaCreacion : DateTime
+  fechaEdicion : DateTime
+}
+
+table(sorteos) {
+  primary_key(idSorteo) : String
+  fechaSorteo : DateTime
+  especialidad : String
+  foreign_key(idArbitro1) : String
+  arbitro1 : String
+  foreign_key(idArbitro2) : String
+  arbitro2 : String
+  foreign_key(idArbitro3) : String
+  arbitro3 : String
+  creador : String
+  correoDestino : String
+  correoEnviado : Boolean
+  fechaEnvio : DateTime
+  observaciones : String
+}
+
+' ─────────────────────────────────────────
+' CONTENIDO PUBLICO
+' ─────────────────────────────────────────
+
+table(laudos) {
+  primary_key(idLaudo) : String
+  anio : Integer
+  orden : Integer
+  nombre : String
+  tipo : String
+  descripcion : String
+  pdf : String
+  pdfId : String
+  publico : Boolean
+  creador : String
+  fechaCreacion : DateTime
+  fechaEdicion : DateTime
+}
+
+table(capacitaciones) {
+  primary_key(idCapacitacion) : String
+  tipo : String
+  titulo : String
+  fecha : DateTime
+  anio : Integer
+  descripcion : String
+  img : String
+  imgId : String
+  pdf : String
+  pdfId : String
+  estado : String
+  publico : Boolean
+  creador : String
+  fechaCreacion : DateTime
+  fechaEdicion : DateTime
+}
+
+table(docentes) {
+  primary_key(Id) : String
+  nombre : String
+  cargo : String
+  bio : String
+  especialidades : String
+  fotoUrl : String
+  fotoId : String
+  publicado : Boolean
+  creadoPor : String
+  fechaCreacion : DateTime
+  fechaEdicion : DateTime
+}
+
+table(reglamentos) {
+  primary_key(Id) : String
+  nombre : String
+  anio : Integer
+  descripcion : String
+  pdfUrl : String
+  pdfId : String
+  publicado : Boolean
+  creadoPor : String
+  fechaCreacion : DateTime
+  fechaEdicion : DateTime
+}
+
+' ─────────────────────────────────────────
+' USUARIOS Y SISTEMA
+' ─────────────────────────────────────────
+
+table(usuarios) {
+  primary_key(id) : String
+  nombre : String
+  foreign_key(oficina) : String
+  user : String
+  password : String
+  rol : String
+  estado : String
+}
+
+table(historial) {
+  primary_key(idHistorial) : String
+  fechaHora : DateTime
+  foreign_key(usuarioId) : String
+  responsable : String
+  interfaz : String
+  funcion : String
+  accion : String
+  entidad : String
+  entidadId : String
+  detalle : String
+  resultado : String
+}
+
+table(seguridad) {
+  primary_key(clave) : String
+  valor : String
+  descripcion : String
+  foreign_key(actualizadoPorId) : String
+  actualizadoPor : String
+  fechaEdicion : DateTime
+}
+
+table(_api_solicitudes) {
+  primary_key(clave) : String
+  inicio : DateTime
+  estado : String
+  respuesta : String
+  fin : DateTime
+}
+
+' ─────────────────────────────────────────
+' RELACIONES
+' ─────────────────────────────────────────
+
+' Solicitudes -> Oficinas
+solicitudes "* destinatario" --> "1" oficinas : "enviada a"
+
+' Solicitudes -> Usuarios (revisada por)
+solicitudes "* revisadas" --> "0..1" usuarios : "revisadoPor"
+
+' Expedientes -> Registros
+expedientes "1" --> "0..*" registros : "tiene"
+
+' Registros -> Notificaciones
+registros "1" --> "0..*" notificaciones : "genera"
+
+' Notificaciones -> Archivos
+notificaciones "1" --> "0..*" notificacion_archivos : "adjunta"
+
+' Expedientes -> Notificaciones
+expedientes "1" --> "0..*" notificaciones : "contiene"
+
+' Expedientes -> Decisiones
+expedientes "1" --> "0..*" decisiones : "tiene"
+
+' Decisiones -> Archivos
+decisiones "1" --> "0..*" decision_archivos : "adjunta"
+
+' Árbitros -> Sorteos (3 árbitros por sorteo)
+arbitros "1" --> "0..*" sorteos : "arbitro1"
+arbitros "1" --> "0..*" sorteos : "arbitro2"
+arbitros "1" --> "0..*" sorteos : "arbitro3"
+
+' Usuarios -> Historial
+usuarios "1" --> "0..*" historial : "genera"
+
+' Usuarios -> Seguridad
+usuarios "1" --> "0..*" seguridad : "actualiza"
+
+' Usuarios -> Registros (responsable revision)
+usuarios "1" --> "0..*" registros : "revisa"
+
+' Notificacion_archivos -> Registros
+registros "1" --> "0..*" notificacion_archivos : "archivo fuente"
+
+' Decision_archivos -> Registros (archivo fuente)
+registros "1" --> "0..*" decision_archivos : "archivo fuente"
+
+@enduml

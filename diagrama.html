@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solución del Proyecto EcoMarket</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 35px 15px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+h1, h2 {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: #38bdf8;
+    font-size: 30px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 40px;
+}
+
+h2 {
+    color: #7dd3fc;
+    margin: 45px 0 25px;
+    font-size: 22px;
+}
+
+.card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    width: 100%;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin-bottom: 9px;
+    font-size: 17px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.problem {
+    border-left: 5px solid #ef4444;
+}
+
+.solution {
+    border-left: 5px solid #22c55e;
+}
+
+.process {
+    max-width: 700px;
+    margin: auto;
+}
+
+.arrow {
+    text-align: center;
+    color: #38bdf8;
+    font-size: 27px;
+    padding: 7px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.aws {
+    border: 1px solid #0ea5e9;
+    background: #172b40;
+}
+
+.aws h3 {
+    color: #fbbf24;
+}
+
+.vpc {
+    border: 2px dashed #38bdf8;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    background: #111e31;
+}
+
+.vpc-title {
+    text-align: center;
+    color: #38bdf8;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-size: 19px;
+}
+
+.subnet {
+    border: 1px solid #64748b;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.subnet h3 {
+    color: #a5b4fc;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.flow {
+    text-align: center;
+    color: #38bdf8;
+    font-size: 22px;
+    padding: 8px;
+}
+
+.external {
+    background: #253449;
+    border: 1px solid #64748b;
+}
+
+.final {
+    border: 2px solid #22c55e;
+    background: #123326;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+    margin-top: 35px;
+}
+
+.final h3 {
+    color: #4ade80;
+    margin-bottom: 12px;
+}
+
+.footer {
+    color: #64748b;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 40px;
+}
+
+@media(max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .vpc {
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>PROYECTO ECOMARKET</h1>
+<p class="subtitle">
+Optimización de la Infraestructura en la Nube mediante Amazon Web Services
+</p>
+
+<!-- PROCESO DE RESOLUCIÓN -->
+
+<h2>1. PROCESO DE RESOLUCIÓN DEL PROYECTO</h2>
+
+<div class="process">
+
+    <div class="card problem">
+        <h3>01. Identificación del problema</h3>
+        <p>
+            Servidores físicos con poca capacidad de escalabilidad,
+            lentitud durante horas de alta demanda y ausencia de
+            respaldos automatizados.
+        </p>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="card">
+        <h3>02. Análisis de requerimientos</h3>
+        <p>
+            Identificar las necesidades de procesamiento,
+            almacenamiento, seguridad, disponibilidad y
+            crecimiento de EcoMarket.
+        </p>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="card">
+        <h3>03. Planificación de la arquitectura</h3>
+        <p>
+            Definir la tecnología a utilizar:
+            Angular, Node.js, MySQL y los servicios
+            de infraestructura de AWS.
+        </p>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>04. Estimación de costos</h3>
+            <p>
+                Calcular los gastos de EC2, RDS,
+                S3 y transferencia de datos mediante
+                AWS Pricing Calculator.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>05. Diseño de red</h3>
+            <p>
+                Crear una VPC, subredes públicas
+                y privadas, grupos de seguridad
+                y distribución del tráfico.
+            </p>
+        </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="card">
+        <h3>06. Implementación de servicios AWS</h3>
+        <p>
+            Configurar EC2, RDS, S3, IAM,
+            Application Load Balancer,
+            Auto Scaling y WAF.
+        </p>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="card">
+        <h3>07. Seguridad y disponibilidad</h3>
+        <p>
+            Aplicar políticas de permisos IAM,
+            protección mediante WAF, segmentación
+            de red y distribución de solicitudes.
+        </p>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="card">
+        <h3>08. Verificación y pruebas</h3>
+        <p>
+            Ejecutar comandos, comprobar configuraciones,
+            revisar las respuestas de los servicios
+            y verificar el cumplimiento de la propuesta.
+        </p>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="card solution">
+        <h3>09. Resultado final</h3>
+        <p>
+            Infraestructura en la nube preparada
+            para mejorar el rendimiento, la seguridad,
+            la disponibilidad y la escalabilidad
+            de EcoMarket.
+        </p>
+    </div>
+
+</div>
+
+<!-- ARQUITECTURA AWS -->
+
+<h2>2. ARQUITECTURA DE LA SOLUCIÓN EN AWS</h2>
+
+<div class="card external">
+    <h3>INTERNET</h3>
+    <p>Usuarios que acceden a la plataforma EcoMarket</p>
+</div>
+
+<div class="flow">↓</div>
+
+<div class="card aws">
+    <h3>AWS WAF</h3>
+    <p>
+        Filtrado de solicitudes y protección
+        frente a tráfico malicioso.
+    </p>
+</div>
+
+<div class="flow">↓</div>
+
+<div class="card aws">
+    <h3>APPLICATION LOAD BALANCER (ALB)</h3>
+    <p>
+        Recibe las solicitudes y distribuye
+        el tráfico hacia las instancias EC2.
+    </p>
+</div>
+
+<div class="flow">↓</div>
+
+<!-- VPC -->
+
+<div class="vpc">
+
+    <div class="vpc-title">
+        AMAZON VPC - ECOMARKET
+    </div>
+
+    <div class="subnet">
+
+        <h3>SUBREDES PÚBLICAS</h3>
+
+        <div class="card aws">
+            <h3>Grupos de seguridad</h3>
+            <p>
+                Controlan el tráfico permitido
+                hacia los recursos de la infraestructura.
+            </p>
+        </div>
+
+        <div class="flow">↓</div>
+
+        <div class="card aws">
+            <h3>Auto Scaling Group</h3>
+            <p>
+                Administra la cantidad de instancias
+                EC2 según las necesidades de procesamiento.
+            </p>
+        </div>
+
+        <div class="flow">↓</div>
+
+        <div class="grid">
+
+            <div class="card aws">
+                <h3>EC2 - Instancia 1</h3>
+                <p>Frontend Angular y Backend Node.js</p>
+            </div>
+
+            <div class="card aws">
+                <h3>EC2 - Instancia 2</h3>
+                <p>Frontend Angular y Backend Node.js</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="flow">↓</div>
+
+    <div class="subnet">
+
+        <h3>SUBRED PRIVADA</h3>
+
+        <div class="card aws">
+            <h3>Amazon RDS - MySQL</h3>
+            <p>
+                Almacena información de usuarios,
+                productos y transacciones.
+                Acceso controlado desde la aplicación.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ALMACENAMIENTO Y PERMISOS -->
+
+<div class="flow">↓</div>
+
+<div class="grid">
+
+    <div class="card aws">
+        <h3>Amazon S3</h3>
+        <p>
+            Almacenamiento de imágenes
+            de productos y archivos estáticos.
+        </p>
+    </div>
+
+    <div class="card aws">
+        <h3>Amazon IAM</h3>
+        <p>
+            Administración de usuarios,
+            roles y políticas de acceso.
+            EC2 utiliza un rol para acceder a S3.
+        </p>
+    </div>
+
+</div>
+
+<div class="grid">
+
+    <div class="card aws">
+        <h3>Amazon CloudWatch</h3>
+        <p>
+            Supervisión de métricas,
+            rendimiento y alertas.
+        </p>
+    </div>
+
+    <div class="card aws">
+        <h3>Respaldos y disponibilidad</h3>
+        <p>
+            Estrategias de protección
+            y recuperación de información.
+        </p>
+    </div>
+
+</div>
+
+<!-- RESULTADO -->
+
+<div class="final">
+
+    <h3>RESULTADO DE LA PROPUESTA</h3>
+
+    <p>
+        Una infraestructura cloud escalable,
+        segura y preparada para responder
+        a las necesidades de EcoMarket.
+    </p>
+
+    <br>
+
+    <p>
+        ✓ Mayor capacidad de procesamiento<br>
+        ✓ Distribución del tráfico<br>
+        ✓ Almacenamiento centralizado<br>
+        ✓ Control de accesos<br>
+        ✓ Monitoreo de infraestructura<br>
+        ✓ Posibilidad de crecimiento
+    </p>
+
+</div>
+
+<div class="footer">
+    Trabajo Final - Optimización de la Infraestructura en la Nube
+</div>
+
+</div>
+
+</body>
+</html>

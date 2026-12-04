@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../compartido/layouts/BaseLayout.astro';
+import './decisiones.css';
+---
+
+<BaseLayout
+  title="Decisiones JPRD - CECARD"
+  description="Decisiones emitidas en procedimientos de Juntas de Prevención y Resolución de Disputas administrados por CECARD."
+  bodyClass="bg-gray-50 text-gray-800"
+>
+  <section class="mx-auto mt-6 max-w-7xl px-4">
+    <div class="relative overflow-hidden rounded-lg">
+      <img
+        alt="Documentación de una Junta de Prevención y Resolución de Disputas"
+        class="h-48 w-full rounded-lg object-cover"
+        height="150"
+        src="/img/servicios/jrd.webp"
+        width="1200"
+      />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-10">
+    <h1 class="mb-6 text-center text-3xl font-bold text-[#3B2E6D]">
+      Decisiones en Juntas de Prevención y Resolución de Disputas - JPRD
+    </h1>
+
+    <p class="mb-6 text-justify text-gray-600">
+      En cumplimiento de la <span class="font-semibold text-gray-900">Ley N° 32069</span> y el <span class="font-semibold text-gray-900">Decreto Supremo N° 009-2025</span>, se pone a disposición las decisiones emitidas en el marco de las Juntas de Prevención y Resolución de Disputas.
+    </p>
+
+    <p class="mb-10 text-justify text-gray-600">
+      Las decisiones se encuentran clasificadas según el número de expediente de cada procedimiento y vienen acompañadas del acta de inicio de funciones de cada caso.
+    </p>
+
+    <div class="mb-10 flex flex-wrap justify-center gap-3" aria-label="Años disponibles">
+      <button
+        type="button"
+        aria-current="true"
+        class="rounded-full border border-[#3B2E6D] bg-[#3B2E6D] px-5 py-2 font-medium text-white"
+      >
+        2026
+      </button>
+    </div>
+
+    <div class="rounded-xl bg-white p-6 shadow-md" aria-live="polite">
+      <p class="py-10 text-center text-gray-500">No hay expedientes disponibles para el año 2026</p>
+    </div>
+  </section>
+</BaseLayout>

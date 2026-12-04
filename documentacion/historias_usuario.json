@@ -1,0 +1,1528 @@
+{
+  "proyecto": "Sistema CECARD",
+  "version": "2.5.0",
+  "fecha": "2026-09-28",
+  "total_historias": 95,
+  "historias": [
+    {
+      "id": "HU-001",
+      "epica": "Portal público",
+      "titulo": "Explorar los servicios principales",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero visualizar el carrusel y acceder a Arbitraje, Conciliación, JPRD y Capacitaciones, para ubicar rápidamente el servicio que necesito.",
+      "criterios_aceptacion": [
+        "Se muestran los servicios disponibles",
+        "Cada opción dirige a su módulo",
+        "La navegación funciona en escritorio y móvil"
+      ],
+      "modulo": "Portal Público",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Inicio."
+    },
+    {
+      "id": "HU-002",
+      "epica": "Información institucional",
+      "titulo": "Consultar la presentación institucional",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero revisar la presentación, misión, visión, valores y organización, para conocer la identidad y propósito de CECARD.",
+      "criterios_aceptacion": [
+        "La información institucional se presenta por secciones",
+        "El contenido es legible",
+        "Se puede recorrer desde el menú"
+      ],
+      "modulo": "Portal Público",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Nosotros."
+    },
+    {
+      "id": "HU-003",
+      "epica": "Información institucional",
+      "titulo": "Consultar al equipo institucional",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero visualizar a los integrantes y cargos del equipo, para identificar a las personas que representan a la institución.",
+      "criterios_aceptacion": [
+        "Se muestran integrantes y cargos",
+        "La sección conserva el orden definido",
+        "Los datos son accesibles desde Nosotros"
+      ],
+      "modulo": "Portal Público",
+      "prioridad": "Baja",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Nosotros."
+    },
+    {
+      "id": "HU-004",
+      "epica": "Información institucional",
+      "titulo": "Ubicar la sede y canales de contacto",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero consultar dirección, mapa, teléfono y correo, para comunicarme o llegar a la sede.",
+      "criterios_aceptacion": [
+        "Se visualiza la ubicación",
+        "Teléfono y correo están disponibles",
+        "El mapa puede abrirse desde el portal"
+      ],
+      "modulo": "Portal Público",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Inicio y pie de página."
+    },
+    {
+      "id": "HU-005",
+      "epica": "Transparencia institucional",
+      "titulo": "Descargar licencias y certificaciones",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero abrir o descargar licencias, autorizaciones y certificados ISO, para verificar el respaldo institucional.",
+      "criterios_aceptacion": [
+        "Los documentos se muestran por categoría",
+        "Cada enlace abre el archivo correspondiente",
+        "Los recursos son descargables"
+      ],
+      "modulo": "Transparencia Institucional",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Inicio."
+    },
+    {
+      "id": "HU-006",
+      "epica": "Transparencia institucional",
+      "titulo": "Consultar convenios institucionales",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero visualizar los convenios publicados, para conocer las alianzas de CECARD.",
+      "criterios_aceptacion": [
+        "Los convenios aparecen en la sección institucional",
+        "Se identifican de forma individual",
+        "Pueden consultarse desde el portal"
+      ],
+      "modulo": "Transparencia Institucional",
+      "prioridad": "Baja",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Inicio."
+    },
+    {
+      "id": "HU-007",
+      "epica": "Atención al público",
+      "titulo": "Contactar mediante WhatsApp",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero abrir el canal de WhatsApp desde el acceso flotante, para realizar una consulta directa.",
+      "criterios_aceptacion": [
+        "El acceso está visible en las páginas públicas",
+        "Abre el canal configurado",
+        "No interrumpe la navegación actual"
+      ],
+      "modulo": "Atención al Público",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Componente compartido de WhatsApp."
+    },
+    {
+      "id": "HU-008",
+      "epica": "Atención al público",
+      "titulo": "Enviar un mensaje de contacto",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero registrar mi nombre, correo y mensaje, para solicitar información a CECARD.",
+      "criterios_aceptacion": [
+        "Los campos obligatorios se validan",
+        "El correo debe ser válido",
+        "Al enviarse se confirma el registro"
+      ],
+      "modulo": "Atención al Público",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Inicio / Contáctanos y acción enviarContacto."
+    },
+    {
+      "id": "HU-009",
+      "epica": "Servicios públicos",
+      "titulo": "Consultar recursos de Arbitraje",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero abrir o descargar reglamentos, código de ética, cláusula, tarifario, lista de árbitros, formatos y legislación, para informarme antes de iniciar un trámite arbitral.",
+      "criterios_aceptacion": [
+        "Los recursos se agrupan por categoría",
+        "Cada enlace abre el documento",
+        "El contenido es accesible desde Arbitraje"
+      ],
+      "modulo": "Servicios Públicos",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Arbitraje."
+    },
+    {
+      "id": "HU-010",
+      "epica": "Servicios públicos",
+      "titulo": "Usar la calculadora de honorarios",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero acceder a la calculadora externa de honorarios arbitrales, para estimar los costos del servicio.",
+      "criterios_aceptacion": [
+        "El botón está disponible en Arbitraje",
+        "Abre la calculadora configurada",
+        "El enlace se abre de forma segura"
+      ],
+      "modulo": "Servicios Públicos",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Arbitraje."
+    },
+    {
+      "id": "HU-011",
+      "epica": "Servicios públicos",
+      "titulo": "Consultar recursos de Conciliación",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero abrir o descargar reglamentos, materias, aranceles y modelo de solicitud, para conocer los requisitos del servicio de conciliación.",
+      "criterios_aceptacion": [
+        "Los documentos se muestran por categoría",
+        "Cada recurso es descargable",
+        "La navegación conserva el contexto del servicio"
+      ],
+      "modulo": "Servicios Públicos",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Conciliación."
+    },
+    {
+      "id": "HU-012",
+      "epica": "Servicios públicos",
+      "titulo": "Consultar recursos de JPRD",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero abrir o descargar reglamentos, código de ética, cláusula, tarifario, adjudicadores, formatos y legislación, para conocer el funcionamiento de la JPRD.",
+      "criterios_aceptacion": [
+        "Los recursos están agrupados",
+        "Cada enlace abre el archivo correcto",
+        "La información se consulta desde JPRD"
+      ],
+      "modulo": "Servicios Públicos",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: JPRD."
+    },
+    {
+      "id": "HU-013",
+      "epica": "Transparencia institucional",
+      "titulo": "Descargar reglamentos internos",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero acceder a los documentos de transparencia y reglamentación interna, para revisar las normas aplicables a la institución.",
+      "criterios_aceptacion": [
+        "Los documentos se muestran en Transparencia",
+        "Los enlaces son funcionales",
+        "Los archivos pueden descargarse"
+      ],
+      "modulo": "Transparencia Institucional",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Transparencia."
+    },
+    {
+      "id": "HU-014",
+      "epica": "Comunicaciones públicas",
+      "titulo": "Consultar comunicados",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero visualizar y descargar los comunicados publicados, para mantenerme informado sobre anuncios institucionales.",
+      "criterios_aceptacion": [
+        "Los comunicados se listan de forma identificable",
+        "Cada archivo se puede abrir",
+        "La descarga conserva el documento original"
+      ],
+      "modulo": "Comunicaciones Públicas",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Comunicados."
+    },
+    {
+      "id": "HU-015",
+      "epica": "Decisiones públicas",
+      "titulo": "Consultar decisiones de JPRD",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero visualizar las decisiones publicadas organizadas por año, para conocer los pronunciamientos disponibles.",
+      "criterios_aceptacion": [
+        "Las decisiones se agrupan por año",
+        "Se muestran únicamente las publicadas",
+        "Cada documento puede abrirse"
+      ],
+      "modulo": "Decisiones Públicas",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Decisiones."
+    },
+    {
+      "id": "HU-016",
+      "epica": "Decisiones públicas",
+      "titulo": "Consultar decisiones del Consejo de Ética",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero visualizar los pronunciamientos de ética disponibles, para conocer los criterios institucionales publicados.",
+      "criterios_aceptacion": [
+        "Los documentos se listan en la sección Ética",
+        "Cada recurso puede abrirse",
+        "La información es pública"
+      ],
+      "modulo": "Decisiones Públicas",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Ética."
+    },
+    {
+      "id": "HU-017",
+      "epica": "Capacitaciones públicas",
+      "titulo": "Explorar capacitaciones publicadas",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero visualizar las capacitaciones agrupadas por año y conocer su estado por fecha, para identificar eventos de mi interés.",
+      "criterios_aceptacion": [
+        "Solo se muestran eventos publicados",
+        "Se agrupan por año",
+        "El estado se determina según la fecha del evento"
+      ],
+      "modulo": "Capacitaciones Públicas",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Capacitaciones."
+    },
+    {
+      "id": "HU-018",
+      "epica": "Capacitaciones públicas",
+      "titulo": "Consultar el detalle de una capacitación",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero ver la descripción, ampliar el afiche y abrir el PDF informativo cuando exista, para obtener toda la información del evento.",
+      "criterios_aceptacion": [
+        "El detalle presenta fecha y descripción",
+        "El afiche puede ampliarse",
+        "El PDF se habilita solo cuando está disponible"
+      ],
+      "modulo": "Capacitaciones Públicas",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Capacitaciones."
+    },
+    {
+      "id": "HU-019",
+      "epica": "Laudos públicos",
+      "titulo": "Consultar y descargar laudos",
+      "actor": "Visitante",
+      "historia": "Como visitante, quiero seleccionar un año, visualizar los laudos publicados y descargar su PDF, para acceder a los laudos disponibles.",
+      "criterios_aceptacion": [
+        "Se puede cambiar de año",
+        "Solo aparecen laudos publicados",
+        "Cada registro permite abrir su PDF"
+      ],
+      "modulo": "Laudos Públicos",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Laudos."
+    },
+    {
+      "id": "HU-020",
+      "epica": "Canal de denuncias",
+      "titulo": "Presentar una denuncia como persona natural",
+      "actor": "Persona Natural",
+      "historia": "Como persona natural, quiero registrar mis datos, describir los hechos y adjuntar evidencia, para comunicar una denuncia identificada.",
+      "criterios_aceptacion": [
+        "Se solicitan los datos personales obligatorios",
+        "Se exige al menos una evidencia válida",
+        "El envío confirma la recepción"
+      ],
+      "modulo": "Canal de Denuncias",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Canal de denuncia."
+    },
+    {
+      "id": "HU-021",
+      "epica": "Canal de denuncias",
+      "titulo": "Presentar una denuncia como persona jurídica",
+      "actor": "Representante de Persona Jurídica",
+      "historia": "Como representante de una persona jurídica, quiero registrar los datos de la entidad, los hechos y la evidencia, para presentar una denuncia en nombre de la organización.",
+      "criterios_aceptacion": [
+        "Se muestran los campos de la persona jurídica",
+        "Se valida la información requerida",
+        "El envío confirma la recepción"
+      ],
+      "modulo": "Canal de Denuncias",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Canal de denuncia."
+    },
+    {
+      "id": "HU-022",
+      "epica": "Canal de denuncias",
+      "titulo": "Presentar una denuncia anónima",
+      "actor": "Denunciante",
+      "historia": "Como denunciante, quiero omitir mis datos personales y adjuntar medios probatorios, para reportar hechos sin revelar mi identidad.",
+      "criterios_aceptacion": [
+        "Los datos personales dejan de ser obligatorios",
+        "Se mantiene obligatoria la descripción y la evidencia",
+        "Se aceptan términos antes del envío"
+      ],
+      "modulo": "Canal de Denuncias",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Canal de denuncia."
+    },
+    {
+      "id": "HU-023",
+      "epica": "Presentación de solicitudes",
+      "titulo": "Seleccionar la oficina destinataria",
+      "actor": "Solicitante",
+      "historia": "Como solicitante, quiero cargar y elegir una oficina o destinatario disponible, para dirigir correctamente mi solicitud.",
+      "criterios_aceptacion": [
+        "Las oficinas se obtienen del sistema",
+        "Se muestran como opciones seleccionables",
+        "No se permite enviar sin destinatario"
+      ],
+      "modulo": "Presentación de Solicitudes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Presentación de solicitudes y getOficinas."
+    },
+    {
+      "id": "HU-024",
+      "epica": "Presentación de solicitudes",
+      "titulo": "Verificar el correo del solicitante",
+      "actor": "Solicitante",
+      "historia": "Como solicitante, quiero solicitar e ingresar un código de seis dígitos, para validar mi correo cuando la política de seguridad lo exige.",
+      "criterios_aceptacion": [
+        "El código expira en un minuto",
+        "Se limita la cantidad de intentos",
+        "La verificación válida se conserva temporalmente"
+      ],
+      "modulo": "Presentación de Solicitudes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Presentación de solicitudes y verificación de correo."
+    },
+    {
+      "id": "HU-025",
+      "epica": "Presentación de solicitudes",
+      "titulo": "Presentar una solicitud digital",
+      "actor": "Solicitante",
+      "historia": "Como solicitante, quiero registrar mis datos, asunto y documento mediante PDF o enlace en la nube, para ingresar formalmente una solicitud.",
+      "criterios_aceptacion": [
+        "Se validan datos y aceptación de términos",
+        "El PDF respeta el límite de tamaño o se acepta un enlace",
+        "Se genera un código único"
+      ],
+      "modulo": "Presentación de Solicitudes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Presentación de solicitudes y submitMesa."
+    },
+    {
+      "id": "HU-026",
+      "epica": "Presentación de solicitudes",
+      "titulo": "Recibir confirmación por correo",
+      "actor": "Solicitante",
+      "historia": "Como solicitante, quiero recibir un mensaje de confirmación después del envío, para conservar evidencia de que mi solicitud fue registrada.",
+      "criterios_aceptacion": [
+        "El correo se envía solo si la configuración lo permite",
+        "Utiliza la dirección registrada",
+        "Una falla de correo no duplica la solicitud"
+      ],
+      "modulo": "Presentación de Solicitudes",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Presentación de solicitudes y configuración de seguridad."
+    },
+    {
+      "id": "HU-027",
+      "epica": "Presentación de solicitudes",
+      "titulo": "Descargar la constancia de solicitud",
+      "actor": "Solicitante",
+      "historia": "Como solicitante, quiero descargar una constancia PDF y poder iniciar otro registro, para guardar el comprobante del trámite realizado.",
+      "criterios_aceptacion": [
+        "La constancia incluye los datos del envío y su código",
+        "Se descarga en PDF",
+        "La opción de nuevo trámite reinicia el formulario"
+      ],
+      "modulo": "Presentación de Solicitudes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Presentación de solicitudes."
+    },
+    {
+      "id": "HU-028",
+      "epica": "Mesa de partes",
+      "titulo": "Ingresar a la mesa de partes",
+      "actor": "Parte del Expediente",
+      "historia": "Como parte de un expediente, quiero autenticarme con número, año, tipo y contraseña, para presentar documentos en el expediente que me corresponde.",
+      "criterios_aceptacion": [
+        "Se validan las credenciales",
+        "Solo se permite el ingreso a expedientes activos",
+        "Se identifica a la parte por su contraseña"
+      ],
+      "modulo": "Mesa de Partes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Mesa de partes y loginExpediente."
+    },
+    {
+      "id": "HU-029",
+      "epica": "Mesa de partes",
+      "titulo": "Presentar documentos en un expediente",
+      "actor": "Parte del Expediente",
+      "historia": "Como demandante o demandado, quiero seleccionar destinatario y materia, registrar una sumilla y adjuntar PDF, Word y anexos, para incorporar un escrito al expediente.",
+      "criterios_aceptacion": [
+        "PDF y Word son obligatorios",
+        "La sumilla respeta el máximo definido",
+        "Los anexos admitidos se validan antes del envío"
+      ],
+      "modulo": "Mesa de Partes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Mesa de partes y sendForm."
+    },
+    {
+      "id": "HU-030",
+      "epica": "Mesa de partes",
+      "titulo": "Descargar la constancia de presentación",
+      "actor": "Parte del Expediente",
+      "historia": "Como parte de un expediente, quiero obtener el comprobante PDF del documento enviado, para acreditar la fecha y contenido de mi presentación.",
+      "criterios_aceptacion": [
+        "La constancia se genera después de un envío exitoso",
+        "Incluye los datos del registro",
+        "Puede descargarse desde la confirmación"
+      ],
+      "modulo": "Mesa de Partes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Mesa de partes."
+    },
+    {
+      "id": "HU-031",
+      "epica": "Mesa de partes",
+      "titulo": "Cerrar la sesión del expediente",
+      "actor": "Parte del Expediente",
+      "historia": "Como parte de un expediente, quiero finalizar de forma explícita mi sesión, para evitar que otra persona use el acceso abierto.",
+      "criterios_aceptacion": [
+        "El cierre invalida la sesión",
+        "Se limpia la información local",
+        "El usuario vuelve al acceso del expediente"
+      ],
+      "modulo": "Mesa de Partes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Mesa de partes y cerrarSesion."
+    },
+    {
+      "id": "HU-032",
+      "epica": "Seguimiento",
+      "titulo": "Ingresar al seguimiento del expediente",
+      "actor": "Parte del Expediente",
+      "historia": "Como parte de un expediente, quiero autenticarme con los datos y contraseña del expediente, para consultar las actuaciones disponibles.",
+      "criterios_aceptacion": [
+        "Las credenciales se validan",
+        "El expediente debe estar activo",
+        "La sesión conserva la parte autenticada"
+      ],
+      "modulo": "Seguimiento",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Seguimiento y loginExpediente."
+    },
+    {
+      "id": "HU-033",
+      "epica": "Seguimiento",
+      "titulo": "Consultar la información general del expediente",
+      "actor": "Parte del Expediente",
+      "historia": "Como parte de un expediente, quiero visualizar número, tipo, partes y tribunal, para confirmar que estoy revisando el caso correcto.",
+      "criterios_aceptacion": [
+        "La cabecera muestra los datos del expediente",
+        "La información corresponde a la sesión",
+        "Los datos se cargan antes del historial"
+      ],
+      "modulo": "Seguimiento",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Historial del expediente."
+    },
+    {
+      "id": "HU-034",
+      "epica": "Seguimiento",
+      "titulo": "Revisar escritos por parte procesal",
+      "actor": "Parte del Expediente",
+      "historia": "Como parte de un expediente, quiero alternar entre documentos del demandante y del demandado, para revisar las presentaciones procesadas de cada parte.",
+      "criterios_aceptacion": [
+        "Existen secciones separadas por parte",
+        "Solo se muestran registros procesados",
+        "Cada entrada identifica fecha, materia y sumilla"
+      ],
+      "modulo": "Seguimiento",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Historial del expediente."
+    },
+    {
+      "id": "HU-035",
+      "epica": "Seguimiento",
+      "titulo": "Abrir archivos y anexos del historial",
+      "actor": "Parte del Expediente",
+      "historia": "Como parte de un expediente, quiero abrir el PDF, Word y anexos visibles de una presentación, para consultar el contenido completo de los escritos.",
+      "criterios_aceptacion": [
+        "Los enlaces se muestran solo cuando son válidos",
+        "Cada tipo de archivo se identifica",
+        "Los documentos se abren en una vista nueva"
+      ],
+      "modulo": "Seguimiento",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Historial del expediente."
+    },
+    {
+      "id": "HU-036",
+      "epica": "Seguimiento",
+      "titulo": "Consultar decisiones del tribunal",
+      "actor": "Parte del Expediente",
+      "historia": "Como parte de un expediente, quiero visualizar asunto, mensaje, árbitro y archivos de las decisiones publicadas, para conocer los pronunciamientos del tribunal.",
+      "criterios_aceptacion": [
+        "La sección muestra las decisiones del expediente",
+        "Se identifica fecha y autor",
+        "Los archivos adjuntos pueden abrirse"
+      ],
+      "modulo": "Seguimiento",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Historial del expediente."
+    },
+    {
+      "id": "HU-037",
+      "epica": "Seguimiento",
+      "titulo": "Consultar notificaciones de Secretaría Arbitral",
+      "actor": "Parte del Expediente",
+      "historia": "Como parte de un expediente, quiero visualizar las notificaciones que me corresponden y sus archivos, para mantenerme informado sobre las comunicaciones del expediente.",
+      "criterios_aceptacion": [
+        "Se muestran asunto, fecha, destinatario y mensaje",
+        "Se respetan los destinatarios",
+        "Los archivos adjuntos pueden abrirse"
+      ],
+      "modulo": "Seguimiento",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Historial del expediente."
+    },
+    {
+      "id": "HU-038",
+      "epica": "Seguimiento",
+      "titulo": "Marcar una notificación como leída",
+      "actor": "Parte del Expediente",
+      "historia": "Como parte de un expediente, quiero registrar la lectura de una notificación cuando la función esté habilitada, para dejar constancia de su revisión.",
+      "criterios_aceptacion": [
+        "El control aparece solo si la configuración lo permite",
+        "Registra la lectura para la parte autenticada",
+        "La interfaz cambia a Leída"
+      ],
+      "modulo": "Seguimiento",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Historial del expediente y marcarNotificacionLeida."
+    },
+    {
+      "id": "HU-039",
+      "epica": "Seguimiento",
+      "titulo": "Cerrar la sesión de seguimiento",
+      "actor": "Parte del Expediente",
+      "historia": "Como parte de un expediente, quiero salir del historial de forma segura, para proteger la información del caso.",
+      "criterios_aceptacion": [
+        "La sesión se invalida",
+        "Se limpian los datos locales",
+        "El sistema vuelve a la pantalla de acceso"
+      ],
+      "modulo": "Seguimiento",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Seguimiento y cerrarSesion."
+    },
+    {
+      "id": "HU-040",
+      "epica": "Acceso interno",
+      "titulo": "Iniciar sesión como trabajador",
+      "actor": "Trabajador / Administrador / Árbitro",
+      "historia": "Como trabajador, administrador o árbitro, quiero autenticarme con usuario o correo y contraseña, para acceder al panel interno.",
+      "criterios_aceptacion": [
+        "Las credenciales se validan",
+        "El usuario debe estar activo",
+        "El sistema devuelve el rol autorizado"
+      ],
+      "modulo": "Acceso Interno",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel interno y loginTrabajador."
+    },
+    {
+      "id": "HU-041",
+      "epica": "Acceso interno",
+      "titulo": "Acceder a módulos según el rol",
+      "actor": "Usuario Interno",
+      "historia": "Como usuario interno, quiero visualizar únicamente las funciones permitidas para mi rol, para trabajar sin acceder a opciones restringidas.",
+      "criterios_aceptacion": [
+        "El panel aplica permisos por rol",
+        "Seguridad y Usuarios son solo de administrador",
+        "Decisiones del tribunal es solo de árbitro"
+      ],
+      "modulo": "Acceso Interno",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel interno."
+    },
+    {
+      "id": "HU-042",
+      "epica": "Acceso interno",
+      "titulo": "Cerrar la sesión del panel interno",
+      "actor": "Usuario Interno",
+      "historia": "Como usuario interno, quiero finalizar mi sesión de trabajo, para proteger los módulos administrativos.",
+      "criterios_aceptacion": [
+        "El cierre invalida la sesión",
+        "Se elimina el acceso local",
+        "El usuario regresa al inicio de sesión"
+      ],
+      "modulo": "Acceso Interno",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel interno y cerrarSesion."
+    },
+    {
+      "id": "HU-043",
+      "epica": "Gestión de contactos",
+      "titulo": "Consultar mensajes de contacto",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero listar, buscar y actualizar los mensajes recibidos, para atender las consultas del público.",
+      "criterios_aceptacion": [
+        "Se muestran remitente, correo, teléfono y mensaje",
+        "La búsqueda filtra los registros",
+        "Actualizar recarga la información"
+      ],
+      "modulo": "Gestión de Contactos",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Contactos."
+    },
+    {
+      "id": "HU-044",
+      "epica": "Gestión de contactos",
+      "titulo": "Responder por los canales del remitente",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero abrir el correo o teléfono informado por una persona, para contactarla desde el canal disponible.",
+      "criterios_aceptacion": [
+        "Los enlaces se habilitan cuando existe el dato",
+        "Correo y teléfono usan su acción correspondiente",
+        "No se altera el registro"
+      ],
+      "modulo": "Gestión de Contactos",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Contactos."
+    },
+    {
+      "id": "HU-045",
+      "epica": "Gestión de contactos",
+      "titulo": "Eliminar un mensaje de contacto",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero eliminar un mensaje después de confirmarlo, para mantener organizada la bandeja de atención.",
+      "criterios_aceptacion": [
+        "La acción solicita confirmación",
+        "Se elimina el registro seleccionado",
+        "La lista se actualiza después de la operación"
+      ],
+      "modulo": "Gestión de Contactos",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Contactos y eliminarContacto."
+    },
+    {
+      "id": "HU-046",
+      "epica": "Gestión de solicitudes",
+      "titulo": "Revisar solicitudes presentadas",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero listar las solicitudes y abrir su documento o enlace, para evaluar cada trámite recibido.",
+      "criterios_aceptacion": [
+        "La lista muestra datos del solicitante y código",
+        "El documento puede abrirse",
+        "Se conserva el estado actual"
+      ],
+      "modulo": "Gestión de Solicitudes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Solicitudes."
+    },
+    {
+      "id": "HU-047",
+      "epica": "Gestión de solicitudes",
+      "titulo": "Actualizar el estado de una solicitud",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero cambiar una solicitud entre Pendiente, En revisión, Aprobada o Rechazada, para reflejar el avance de su atención.",
+      "criterios_aceptacion": [
+        "Solo se aceptan estados permitidos",
+        "Se actualiza el registro elegido",
+        "La interfaz muestra el nuevo estado"
+      ],
+      "modulo": "Gestión de Solicitudes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Solicitudes y actualizarSolicitudAdmin."
+    },
+    {
+      "id": "HU-048",
+      "epica": "Gestión de expedientes",
+      "titulo": "Buscar y filtrar expedientes",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero listar expedientes y buscar por número, parte o tribunal, además de filtrar por estado, para ubicar rápidamente un caso.",
+      "criterios_aceptacion": [
+        "La búsqueda considera los campos definidos",
+        "El filtro aplica el estado",
+        "Los resultados muestran la información principal"
+      ],
+      "modulo": "Gestión de Expedientes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Expedientes."
+    },
+    {
+      "id": "HU-049",
+      "epica": "Gestión de expedientes",
+      "titulo": "Crear un expediente",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero registrar número, año, tipo, partes, correos, tribunal, estado y contraseña, para habilitar la gestión digital del caso.",
+      "criterios_aceptacion": [
+        "Se validan los campos obligatorios",
+        "Se evita duplicar la identificación",
+        "El expediente queda disponible según su estado"
+      ],
+      "modulo": "Gestión de Expedientes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Expedientes y guardarExpedienteAdmin."
+    },
+    {
+      "id": "HU-050",
+      "epica": "Gestión de expedientes",
+      "titulo": "Editar los datos de un expediente",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero actualizar partes, correos, tribunal y demás información del caso, para mantener vigente el expediente.",
+      "criterios_aceptacion": [
+        "Se carga el expediente seleccionado",
+        "Los cambios válidos se guardan",
+        "La contraseña se conserva si no se reemplaza"
+      ],
+      "modulo": "Gestión de Expedientes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Expedientes y guardarExpedienteAdmin."
+    },
+    {
+      "id": "HU-051",
+      "epica": "Gestión de expedientes",
+      "titulo": "Cambiar el estado de un expediente",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero establecer un expediente como Activo, Inactivo o Finalizado, para controlar si las partes pueden acceder.",
+      "criterios_aceptacion": [
+        "Solo se aceptan estados definidos",
+        "El nuevo estado se guarda",
+        "El acceso de las partes respeta la condición activa"
+      ],
+      "modulo": "Gestión de Expedientes",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Expedientes."
+    },
+    {
+      "id": "HU-052",
+      "epica": "Gestión de registros",
+      "titulo": "Consultar registros presentados",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero buscar y filtrar registros por expediente, parte, código, estado y fecha, para revisar las presentaciones recibidas.",
+      "criterios_aceptacion": [
+        "Los filtros se aplican de forma combinada",
+        "Se puede elegir el tamaño de página",
+        "La lista muestra el estado de cada registro"
+      ],
+      "modulo": "Gestión de Registros",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Registros."
+    },
+    {
+      "id": "HU-053",
+      "epica": "Gestión de registros",
+      "titulo": "Revisar archivos de un registro",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero abrir el PDF, Word y anexos de una presentación, para evaluar el contenido recibido.",
+      "criterios_aceptacion": [
+        "Los archivos se identifican por tipo",
+        "Solo se muestran enlaces válidos",
+        "Cada adjunto puede abrirse desde el registro"
+      ],
+      "modulo": "Gestión de Registros",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Registros."
+    },
+    {
+      "id": "HU-054",
+      "epica": "Gestión de registros",
+      "titulo": "Actualizar el estado de un registro",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero cambiarlo entre Pendiente, En revisión y Procesado, para reflejar su avance y definir su visibilidad en seguimiento.",
+      "criterios_aceptacion": [
+        "Solo se aceptan los estados permitidos",
+        "El cambio queda guardado",
+        "Los registros Procesados se muestran a las partes"
+      ],
+      "modulo": "Gestión de Registros",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Registros y actualizarEstadoRegistro."
+    },
+    {
+      "id": "HU-055",
+      "epica": "Notificaciones arbitrales",
+      "titulo": "Publicar una notificación del expediente",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero seleccionar archivos existentes, destinatario, asunto, mensaje y correos de envío, para comunicar una actuación al demandante, demandado o ambos.",
+      "criterios_aceptacion": [
+        "Se exige al menos un archivo",
+        "La notificación queda visible aunque falle el correo",
+        "Se registra el resultado del envío"
+      ],
+      "modulo": "Notificaciones Arbitrales",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Registros y crearNotificacionRegistro."
+    },
+    {
+      "id": "HU-056",
+      "epica": "Administración de usuarios",
+      "titulo": "Buscar y filtrar usuarios internos",
+      "actor": "Administrador",
+      "historia": "Como administrador, quiero listar usuarios y filtrarlos por texto y rol, para ubicar las cuentas que debo administrar.",
+      "criterios_aceptacion": [
+        "El acceso exige rol administrador",
+        "La búsqueda revisa los datos visibles",
+        "El filtro limita los resultados por rol"
+      ],
+      "modulo": "Administración de Usuarios",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Usuarios."
+    },
+    {
+      "id": "HU-057",
+      "epica": "Administración de usuarios",
+      "titulo": "Crear un usuario interno",
+      "actor": "Administrador",
+      "historia": "Como administrador, quiero registrar una cuenta con datos, credenciales, rol y estado, para otorgar acceso al personal autorizado.",
+      "criterios_aceptacion": [
+        "Se validan los datos obligatorios",
+        "El usuario o correo no se duplica",
+        "La cuenta se guarda con el rol elegido"
+      ],
+      "modulo": "Administración de Usuarios",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Usuarios y crearUsuarioAdmin."
+    },
+    {
+      "id": "HU-058",
+      "epica": "Administración de usuarios",
+      "titulo": "Editar el perfil de un usuario",
+      "actor": "Administrador",
+      "historia": "Como administrador, quiero actualizar nombre, oficina, usuario y datos generales, para mantener correcta la información de la cuenta.",
+      "criterios_aceptacion": [
+        "Se carga la cuenta seleccionada",
+        "Los cambios válidos se guardan",
+        "No se modifica la contraseña desde esta acción"
+      ],
+      "modulo": "Administración de Usuarios",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Usuarios y actualizarUsuarioAdmin."
+    },
+    {
+      "id": "HU-059",
+      "epica": "Administración de usuarios",
+      "titulo": "Cambiar la contraseña de un usuario",
+      "actor": "Administrador",
+      "historia": "Como administrador, quiero definir una nueva contraseña mediante una acción separada, para restablecer el acceso de la cuenta.",
+      "criterios_aceptacion": [
+        "Se selecciona un usuario existente",
+        "Se valida la nueva contraseña",
+        "El cambio no altera los demás datos"
+      ],
+      "modulo": "Administración de Usuarios",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Usuarios y cambiarPasswordUsuarioAdmin."
+    },
+    {
+      "id": "HU-060",
+      "epica": "Administración de usuarios",
+      "titulo": "Asignar el rol de un usuario",
+      "actor": "Administrador",
+      "historia": "Como administrador, quiero cambiar una cuenta entre administrador, usuario y árbitro, para ajustar sus permisos de trabajo.",
+      "criterios_aceptacion": [
+        "Solo se admiten roles definidos",
+        "El cambio se registra en la cuenta",
+        "El panel aplica los nuevos permisos"
+      ],
+      "modulo": "Administración de Usuarios",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Usuarios y cambiarRolUsuarioAdmin."
+    },
+    {
+      "id": "HU-061",
+      "epica": "Administración de usuarios",
+      "titulo": "Cambiar el estado de un usuario",
+      "actor": "Administrador",
+      "historia": "Como administrador, quiero establecer una cuenta como Activa, Bloqueada o Inactiva, para controlar su posibilidad de iniciar sesión.",
+      "criterios_aceptacion": [
+        "Solo se admiten estados definidos",
+        "La cuenta actualiza su estado",
+        "Las cuentas no activas no pueden ingresar"
+      ],
+      "modulo": "Administración de Usuarios",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Usuarios y cambiarEstadoUsuarioAdmin."
+    },
+    {
+      "id": "HU-062",
+      "epica": "Seguridad y auditoría",
+      "titulo": "Consultar la configuración de seguridad",
+      "actor": "Administrador",
+      "historia": "Como administrador, quiero visualizar el estado actual de las políticas configurables, para conocer las protecciones activas.",
+      "criterios_aceptacion": [
+        "El acceso exige rol administrador",
+        "Se muestran las cuatro opciones",
+        "Los valores reflejan la configuración guardada"
+      ],
+      "modulo": "Seguridad y Auditoría",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Seguridad."
+    },
+    {
+      "id": "HU-063",
+      "epica": "Seguridad y auditoría",
+      "titulo": "Exigir verificación de correo",
+      "actor": "Administrador",
+      "historia": "Como administrador, quiero activar o desactivar la validación por código en solicitudes, para controlar la autenticidad del correo del solicitante.",
+      "criterios_aceptacion": [
+        "El cambio queda guardado",
+        "La presentación de solicitudes lee la nueva política",
+        "La interfaz solicita código solo cuando está activa"
+      ],
+      "modulo": "Seguridad y Auditoría",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Seguridad y actualizarConfiguracionSeguridad."
+    },
+    {
+      "id": "HU-064",
+      "epica": "Seguridad y auditoría",
+      "titulo": "Configurar correos de confirmación",
+      "actor": "Administrador",
+      "historia": "Como administrador, quiero activar o desactivar la confirmación automática de solicitudes, para administrar las comunicaciones salientes.",
+      "criterios_aceptacion": [
+        "La opción queda guardada",
+        "Los nuevos envíos respetan el valor",
+        "La solicitud no se duplica si falla el correo"
+      ],
+      "modulo": "Seguridad y Auditoría",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Seguridad y actualizarConfiguracionSeguridad."
+    },
+    {
+      "id": "HU-065",
+      "epica": "Seguridad y auditoría",
+      "titulo": "Configurar el antispam de contactos",
+      "actor": "Administrador",
+      "historia": "Como administrador, quiero activar o desactivar la restricción de mensajes repetidos, para reducir envíos abusivos desde el formulario.",
+      "criterios_aceptacion": [
+        "La opción queda guardada",
+        "Al estar activa limita envíos repetidos",
+        "El formulario mantiene la validación oculta contra bots"
+      ],
+      "modulo": "Seguridad y Auditoría",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Seguridad y formulario de Contacto."
+    },
+    {
+      "id": "HU-066",
+      "epica": "Seguridad y auditoría",
+      "titulo": "Configurar la marcación de lectura",
+      "actor": "Administrador",
+      "historia": "Como administrador, quiero habilitar o deshabilitar que las partes marquen notificaciones como leídas, para definir el seguimiento de lectura del expediente.",
+      "criterios_aceptacion": [
+        "La opción queda guardada",
+        "El control aparece solo al estar activa",
+        "El historial conserva el estado por parte"
+      ],
+      "modulo": "Seguridad y Auditoría",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Seguridad e Historial."
+    },
+    {
+      "id": "HU-067",
+      "epica": "Seguridad y auditoría",
+      "titulo": "Consultar el historial de auditoría",
+      "actor": "Administrador",
+      "historia": "Como administrador, quiero listar, buscar y actualizar los eventos registrados, para rastrear acciones y resultados del sistema.",
+      "criterios_aceptacion": [
+        "Se muestran responsable, interfaz, función, acción, entidad, detalle y resultado",
+        "La búsqueda filtra eventos",
+        "Se consultan hasta 500 registros"
+      ],
+      "modulo": "Seguridad y Auditoría",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Seguridad y getHistorialAdmin."
+    },
+    {
+      "id": "HU-068",
+      "epica": "Gestión de árbitros",
+      "titulo": "Buscar y filtrar árbitros",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero listar árbitros por nombre, profesión, correo y especialidad, para encontrar perfiles disponibles.",
+      "criterios_aceptacion": [
+        "La búsqueda revisa los campos definidos",
+        "El filtro aplica la especialidad",
+        "La lista identifica el estado de cada árbitro"
+      ],
+      "modulo": "Gestión de Árbitros",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Árbitros."
+    },
+    {
+      "id": "HU-069",
+      "epica": "Gestión de árbitros",
+      "titulo": "Registrar un árbitro",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero guardar sus datos, especialidades, capacidades y estado, para incorporarlo al padrón institucional.",
+      "criterios_aceptacion": [
+        "Se validan los datos obligatorios",
+        "Se registran sus especialidades y capacidades",
+        "El estado define su disponibilidad"
+      ],
+      "modulo": "Gestión de Árbitros",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Árbitros y guardarArbitroAdmin."
+    },
+    {
+      "id": "HU-070",
+      "epica": "Gestión de árbitros",
+      "titulo": "Editar el perfil de un árbitro",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero actualizar profesión, correo, especialidades y aptitud para presidir, para mantener vigente su información.",
+      "criterios_aceptacion": [
+        "Se carga el perfil seleccionado",
+        "Los cambios se guardan",
+        "Las banderas de experiencia quedan asociadas al árbitro"
+      ],
+      "modulo": "Gestión de Árbitros",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Árbitros y guardarArbitroAdmin."
+    },
+    {
+      "id": "HU-071",
+      "epica": "Gestión de árbitros",
+      "titulo": "Activar o desactivar un árbitro",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero cambiar su disponibilidad sin eliminarlo, para controlar su participación en sorteos.",
+      "criterios_aceptacion": [
+        "La acción actualiza el estado",
+        "Los inactivos se conservan en el padrón",
+        "Solo los activos pueden ser candidatos"
+      ],
+      "modulo": "Gestión de Árbitros",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Árbitros y cambiarEstadoArbitroAdmin."
+    },
+    {
+      "id": "HU-072",
+      "epica": "Sorteo de árbitros",
+      "titulo": "Consultar candidatos para sorteo",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero listar árbitros activos y filtrarlos por especialidad, para preparar un sorteo con candidatos válidos.",
+      "criterios_aceptacion": [
+        "Solo se incluyen árbitros activos",
+        "El filtro aplica la especialidad",
+        "Se muestran datos útiles de cada candidato"
+      ],
+      "modulo": "Sorteo de Árbitros",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Sorteos y getArbitrosSorteo."
+    },
+    {
+      "id": "HU-073",
+      "epica": "Sorteo de árbitros",
+      "titulo": "Seleccionar participantes del sorteo",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero usar todos los candidatos de una especialidad o elegir un subconjunto manual, para definir el universo del sorteo.",
+      "criterios_aceptacion": [
+        "Se puede alternar el modo de selección",
+        "La selección manual exige al menos tres candidatos",
+        "No se aceptan árbitros inactivos"
+      ],
+      "modulo": "Sorteo de Árbitros",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Sorteos."
+    },
+    {
+      "id": "HU-074",
+      "epica": "Sorteo de árbitros",
+      "titulo": "Realizar un sorteo de tres árbitros",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero ejecutar la selección aleatoria y registrar una observación opcional, para obtener un resultado trazable.",
+      "criterios_aceptacion": [
+        "El sistema exige candidatos suficientes",
+        "Selecciona tres árbitros",
+        "El resultado y la observación quedan registrados"
+      ],
+      "modulo": "Sorteo de Árbitros",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Sorteos y realizarSorteo."
+    },
+    {
+      "id": "HU-075",
+      "epica": "Sorteo de árbitros",
+      "titulo": "Consultar el último sorteo",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero visualizar inmediatamente el resultado más reciente, para conocer a los árbitros seleccionados.",
+      "criterios_aceptacion": [
+        "Se muestran los tres seleccionados",
+        "Se identifica especialidad y fecha",
+        "El resultado corresponde al último sorteo ejecutado"
+      ],
+      "modulo": "Sorteo de Árbitros",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Sorteos."
+    },
+    {
+      "id": "HU-076",
+      "epica": "Sorteo de árbitros",
+      "titulo": "Buscar y filtrar el historial de sorteos",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero consultar sorteos por especialidad, texto y estado de correo, para ubicar resultados anteriores.",
+      "criterios_aceptacion": [
+        "El historial conserva los sorteos",
+        "Los filtros se aplican a los campos disponibles",
+        "Se muestra el estado del envío"
+      ],
+      "modulo": "Sorteo de Árbitros",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Sorteos y getSorteosAdmin."
+    },
+    {
+      "id": "HU-077",
+      "epica": "Sorteo de árbitros",
+      "titulo": "Enviar o reenviar un resultado por correo",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero remitir el resultado al correo institucional o a una dirección ingresada, para comunicar formalmente el sorteo.",
+      "criterios_aceptacion": [
+        "Se puede usar el correo predeterminado o uno manual",
+        "Se valida la dirección",
+        "El resultado del envío queda registrado"
+      ],
+      "modulo": "Sorteo de Árbitros",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Sorteos y enviarCorreoSorteo."
+    },
+    {
+      "id": "HU-078",
+      "epica": "Sorteo de árbitros",
+      "titulo": "Eliminar un sorteo",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero borrar un resultado después de confirmarlo, para corregir registros que no deban conservarse.",
+      "criterios_aceptacion": [
+        "Se solicita confirmación",
+        "Se elimina el sorteo elegido",
+        "El historial se actualiza después de la operación"
+      ],
+      "modulo": "Sorteo de Árbitros",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Sorteos y eliminarSorteo."
+    },
+    {
+      "id": "HU-079",
+      "epica": "Administración de capacitaciones",
+      "titulo": "Administrar el listado de capacitaciones",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero consultar estadísticas, buscar, filtrar por año y publicación, y paginar eventos, para controlar el contenido de capacitación.",
+      "criterios_aceptacion": [
+        "Se muestran totales y estados",
+        "Los filtros pueden combinarse",
+        "Se permite elegir el tamaño de página"
+      ],
+      "modulo": "Administración de Capacitaciones",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Capacitaciones."
+    },
+    {
+      "id": "HU-080",
+      "epica": "Administración de capacitaciones",
+      "titulo": "Crear una capacitación",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero registrar título, fecha, afiche, descripción, PDF y visibilidad, para publicar un nuevo evento.",
+      "criterios_aceptacion": [
+        "Título, fecha y afiche son obligatorios",
+        "El PDF es opcional",
+        "El estado de publicación se guarda"
+      ],
+      "modulo": "Administración de Capacitaciones",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Capacitaciones y crearCapacitacionAdmin."
+    },
+    {
+      "id": "HU-081",
+      "epica": "Administración de capacitaciones",
+      "titulo": "Editar una capacitación",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero actualizar sus datos y reemplazar archivos solo cuando sea necesario, para mantener correcta la información del evento.",
+      "criterios_aceptacion": [
+        "Se cargan los datos existentes",
+        "Si no se adjunta un archivo se conserva el anterior",
+        "Los cambios se reflejan en el listado"
+      ],
+      "modulo": "Administración de Capacitaciones",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Capacitaciones y actualizarCapacitacionAdmin."
+    },
+    {
+      "id": "HU-082",
+      "epica": "Administración de capacitaciones",
+      "titulo": "Publicar u ocultar una capacitación",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero cambiar la visibilidad de un evento, para controlar qué capacitaciones aparecen al público.",
+      "criterios_aceptacion": [
+        "La acción alterna el estado",
+        "El cambio queda guardado",
+        "El portal público muestra solo eventos publicados"
+      ],
+      "modulo": "Administración de Capacitaciones",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Capacitaciones y cambiarPublicacionCapacitacionAdmin."
+    },
+    {
+      "id": "HU-083",
+      "epica": "Administración de capacitaciones",
+      "titulo": "Eliminar una capacitación",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero borrar un evento después de confirmarlo, para retirar registros que ya no correspondan.",
+      "criterios_aceptacion": [
+        "Se solicita confirmación",
+        "Se elimina el registro seleccionado",
+        "El listado y sus totales se actualizan"
+      ],
+      "modulo": "Administración de Capacitaciones",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Capacitaciones y eliminarCapacitacionAdmin."
+    },
+    {
+      "id": "HU-084",
+      "epica": "Administración de laudos",
+      "titulo": "Administrar el listado de laudos",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero buscar y filtrar laudos por año y publicación, para ubicar y controlar los documentos registrados.",
+      "criterios_aceptacion": [
+        "Los filtros pueden combinarse",
+        "Se muestra el orden dentro del año",
+        "Cada laudo identifica su visibilidad"
+      ],
+      "modulo": "Administración de Laudos",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Laudos."
+    },
+    {
+      "id": "HU-085",
+      "epica": "Administración de laudos",
+      "titulo": "Crear un laudo",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero registrar año, nombre, PDF y visibilidad, para incorporar un laudo al repositorio público.",
+      "criterios_aceptacion": [
+        "Año, nombre y PDF son obligatorios",
+        "Se asigna un orden",
+        "La visibilidad queda guardada"
+      ],
+      "modulo": "Administración de Laudos",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Laudos y crearLaudoAdmin."
+    },
+    {
+      "id": "HU-086",
+      "epica": "Administración de laudos",
+      "titulo": "Editar un laudo",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero actualizar sus datos y reemplazar el PDF de forma opcional, para corregir la información sin cargar el archivo nuevamente.",
+      "criterios_aceptacion": [
+        "Se cargan los datos actuales",
+        "El PDF se conserva si no se reemplaza",
+        "Los cambios se guardan en el mismo registro"
+      ],
+      "modulo": "Administración de Laudos",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Laudos y actualizarLaudoAdmin."
+    },
+    {
+      "id": "HU-087",
+      "epica": "Administración de laudos",
+      "titulo": "Publicar u ocultar un laudo",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero cambiar la visibilidad del documento, para controlar si aparece en el portal público.",
+      "criterios_aceptacion": [
+        "La acción alterna el estado",
+        "El cambio queda guardado",
+        "El portal muestra únicamente los laudos publicados"
+      ],
+      "modulo": "Administración de Laudos",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Laudos y cambiarPublicacionLaudoAdmin."
+    },
+    {
+      "id": "HU-088",
+      "epica": "Administración de laudos",
+      "titulo": "Previsualizar un laudo",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero abrir el PDF desde el panel, para verificar el documento antes o después de publicarlo.",
+      "criterios_aceptacion": [
+        "La acción se habilita cuando existe un enlace válido",
+        "Abre el PDF correspondiente",
+        "No modifica el registro"
+      ],
+      "modulo": "Administración de Laudos",
+      "prioridad": "Media",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Laudos."
+    },
+    {
+      "id": "HU-089",
+      "epica": "Administración de laudos",
+      "titulo": "Reordenar laudos dentro de un año",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero mover documentos arriba o abajo y guardar el nuevo orden, para definir cómo se presentan al público.",
+      "criterios_aceptacion": [
+        "Los movimientos respetan el año",
+        "Se puede guardar el orden resultante",
+        "El portal público refleja la secuencia"
+      ],
+      "modulo": "Administración de Laudos",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Laudos y actualizarOrdenLaudosAdmin."
+    },
+    {
+      "id": "HU-090",
+      "epica": "Administración de laudos",
+      "titulo": "Eliminar un laudo",
+      "actor": "Trabajador",
+      "historia": "Como trabajador, quiero borrar un documento después de confirmarlo, para retirar registros incorrectos o no vigentes.",
+      "criterios_aceptacion": [
+        "Se solicita confirmación",
+        "El laudo se elimina",
+        "El orden restante se normaliza dentro del año"
+      ],
+      "modulo": "Administración de Laudos",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Laudos y eliminarLaudoAdmin."
+    },
+    {
+      "id": "HU-091",
+      "epica": "Decisiones del tribunal",
+      "titulo": "Ingresar a un expediente como árbitro",
+      "actor": "Árbitro",
+      "historia": "Como árbitro, quiero validar un expediente activo con número, año, tipo y contraseña, para publicar decisiones en el caso correcto.",
+      "criterios_aceptacion": [
+        "El usuario debe tener rol árbitro",
+        "Las credenciales del expediente se validan",
+        "Solo se permite un expediente activo"
+      ],
+      "modulo": "Decisiones del Tribunal",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Decisiones y loginExpedienteArbitro."
+    },
+    {
+      "id": "HU-092",
+      "epica": "Decisiones del tribunal",
+      "titulo": "Revisar registros procesados del expediente",
+      "actor": "Árbitro",
+      "historia": "Como árbitro, quiero visualizar las presentaciones y archivos procesados, para usar antecedentes del caso al preparar una decisión.",
+      "criterios_aceptacion": [
+        "Solo se muestran registros procesados",
+        "Se identifica la parte y la sumilla",
+        "Los archivos pueden abrirse"
+      ],
+      "modulo": "Decisiones del Tribunal",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Decisiones y getPanelDecision."
+    },
+    {
+      "id": "HU-093",
+      "epica": "Decisiones del tribunal",
+      "titulo": "Seleccionar archivos para una decisión",
+      "actor": "Árbitro",
+      "historia": "Como árbitro, quiero elegir documentos existentes o cargar archivos nuevos, para adjuntar el sustento de la decisión.",
+      "criterios_aceptacion": [
+        "Se pueden combinar archivos existentes y nuevos",
+        "Se validan los adjuntos",
+        "Debe existir al menos un archivo"
+      ],
+      "modulo": "Decisiones del Tribunal",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Decisiones."
+    },
+    {
+      "id": "HU-094",
+      "epica": "Decisiones del tribunal",
+      "titulo": "Publicar una decisión del tribunal",
+      "actor": "Árbitro",
+      "historia": "Como árbitro, quiero registrar asunto, mensaje y archivos en el expediente, para comunicar el pronunciamiento a las partes.",
+      "criterios_aceptacion": [
+        "Se exige asunto, mensaje y adjunto",
+        "La decisión queda asociada al expediente",
+        "Es visible para ambas partes"
+      ],
+      "modulo": "Decisiones del Tribunal",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Decisiones y crearDecision."
+    },
+    {
+      "id": "HU-095",
+      "epica": "Decisiones del tribunal",
+      "titulo": "Consultar decisiones ya publicadas",
+      "actor": "Árbitro",
+      "historia": "Como árbitro, quiero visualizar los pronunciamientos anteriores del expediente, para evitar duplicidades y mantener continuidad.",
+      "criterios_aceptacion": [
+        "Se listan las decisiones existentes",
+        "Se muestran fecha, asunto y archivos",
+        "La consulta no modifica los registros"
+      ],
+      "modulo": "Decisiones del Tribunal",
+      "prioridad": "Alta",
+      "estado": "Implementada",
+      "observaciones": "Evidencia revisada: Panel de Decisiones."
+    }
+  ]
+}

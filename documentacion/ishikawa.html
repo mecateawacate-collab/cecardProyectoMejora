@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagrama de Ishikawa — Sistema CECARD v2.5</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      padding: 32px 20px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background-color: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* ── Encabezado ── */
+    .page-header {
+      width: 100%;
+      max-width: 1260px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .page-header .badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .page-header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.3px;
+    }
+
+    .page-header .subtitle {
+      font-size: 13px;
+      color: #475569;
+      font-weight: 400;
+    }
+
+    /* ── Contenedor SVG ── */
+    .canvas-container {
+      width: 100%;
+      max-width: 1260px;
+      background: #ffffff;
+      padding: 28px 24px 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ── Estilos SVG (usados en el markup) ── */
+    .spine-main {
+      stroke: #0f172a;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+    }
+
+    .spine-branch {
+      stroke: #2563eb;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+
+    .spine-sub {
+      stroke: #94a3b8;
+      stroke-width: 1.5;
+    }
+
+    .title-category {
+      font-size: 12.5px;
+      font-weight: 800;
+      fill: #1d4ed8;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .text-cause {
+      font-size: 11px;
+      fill: #1e293b;
+      font-weight: 500;
+    }
+
+    .head-text {
+      fill: #ffffff;
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+
+    /* ── Leyenda inferior ── */
+    .legend {
+      width: 100%;
+      max-width: 1260px;
+      margin-top: 18px;
+      padding: 14px 20px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+      align-items: center;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .legend strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .legend .sep {
+      color: #cbd5e1;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    @media print {
+      body { background: #fff; padding: 10px; }
+      .canvas-container { box-shadow: none; }
+      .legend { box-shadow: none; border: 1px solid #e2e8f0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  ENCABEZADO                                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="page-header">
+    <span class="badge">Centro de Conciliación y Arbitraje</span>
+    <h1>Diagrama de Ishikawa — Sistema CECARD v2.5</h1>
+    <span class="subtitle">Análisis de causas · Gestión documental y notificación de expedientes</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  DIAGRAMA SVG                               -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="canvas-container">
+    <!--
+      viewBox: 0 0 1300 640
+      Eje horizontal principal: y = 320
+      Cabeza del pez (efecto): x = 1080–1290, y = 275–365
+      3 espinas superiores: x ≈ 210, 480, 750  → bajan hacia y=320
+      3 espinas inferiores: x ≈ 210, 480, 750  → suben hacia y=320
+    -->
+    <svg viewBox="0 0 1300 640" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- ─────────────────────────────────────── -->
+      <!-- DEFS: marcadores de flecha              -->
+      <!-- ─────────────────────────────────────── -->
+      <defs>
+        <marker id="arrow-main" markerWidth="9" markerHeight="9"
+                refX="7" refY="4.5" orient="auto">
+          <path d="M 1 1 L 8 4.5 L 1 8 Z" fill="#0f172a"/>
+        </marker>
+        <marker id="arrow-branch" markerWidth="7" markerHeight="7"
+                refX="5.5" refY="3.5" orient="auto">
+          <path d="M 1 1 L 6 3.5 L 1 6 Z" fill="#2563eb"/>
+        </marker>
+      </defs>
+
+      <!-- ─────────────────────────────────────── -->
+      <!-- COLUMNA VERTEBRAL (eje y = 320)         -->
+      <!-- ─────────────────────────────────────── -->
+      <line class="spine-main" x1="40" y1="320" x2="1078" y2="320"
+            marker-end="url(#arrow-main)"/>
+
+      <!-- ─────────────────────────────────────── -->
+      <!-- CABEZA DEL PEZ — EFECTO CENTRAL         -->
+      <!-- ─────────────────────────────────────── -->
+      <g transform="translate(1085, 270)">
+        <rect rx="8" ry="8" width="200" height="100"
+              fill="#dc2626"/>
+        <!-- sombra interna sutil -->
+        <rect rx="8" ry="8" width="200" height="100"
+              fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.25"/>
+        <text class="head-text" x="100" y="30" font-size="11.5">Deficiencias en la</text>
+        <text class="head-text" x="100" y="47" font-size="11.5">gestión documental y</text>
+        <text class="head-text" x="100" y="64" font-size="11.5">notificación de</text>
+        <text class="head-text" x="100" y="81" font-size="11.5">expedientes</text>
+      </g>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!--  ESPINAS SUPERIORES                      -->
+      <!-- ═══════════════════════════════════════ -->
+
+      <!-- ───────────────────────────────────────
+           CAT 1 — MÉTODO  (Superior Izquierda)
+           Espina: (210, 60) → (325, 320)
+      ─────────────────────────────────────────── -->
+      <g>
+        <!-- Título -->
+        <text class="title-category" x="210" y="36" text-anchor="middle">MÉTODO</text>
+        <!-- Espina diagonal -->
+        <line class="spine-branch" x1="210" y1="48" x2="325" y2="320"
+              marker-end="url(#arrow-branch)"/>
+
+        <!-- Causa 1.1 -->
+        <!-- línea horizontal: desde (50,120) hasta intersección en espina -->
+        <line class="spine-sub" x1="52" y1="125" x2="228" y2="125"/>
+        <circle cx="228" cy="125" r="3.5" fill="#2563eb"/>
+        <text class="text-cause" x="50" y="118" text-anchor="start">Validación manual de</text>
+        <text class="text-cause" x="50" y="132" text-anchor="start">documentos (PDF/Word)</text>
+
+        <!-- Causa 1.2 -->
+        <line class="spine-sub" x1="52" y1="215" x2="272" y2="215"/>
+        <circle cx="272" cy="215" r="3.5" fill="#2563eb"/>
+        <text class="text-cause" x="50" y="208" text-anchor="start">Sin flujo automatizado</text>
+        <text class="text-cause" x="50" y="222" text-anchor="start">de estados (Pendiente→Procesado)</text>
+      </g>
+
+      <!-- ───────────────────────────────────────
+           CAT 2 — TECNOLOGÍA  (Superior Centro)
+           Espina: (490, 60) → (590, 320)
+      ─────────────────────────────────────────── -->
+      <g>
+        <text class="title-category" x="490" y="36" text-anchor="middle">TECNOLOGÍA</text>
+        <line class="spine-branch" x1="490" y1="48" x2="590" y2="320"
+              marker-end="url(#arrow-branch)"/>
+
+        <!-- Causa 2.1 -->
+        <line class="spine-sub" x1="330" y1="125" x2="503" y2="125"/>
+        <circle cx="503" cy="125" r="3.5" fill="#2563eb"/>
+        <text class="text-cause" x="328" y="118" text-anchor="start">Latencia Apps Script</text>
+        <text class="text-cause" x="328" y="132" text-anchor="start">(máx. 6 min por solicitud)</text>
+
+        <!-- Causa 2.2 -->
+        <line class="spine-sub" x1="330" y1="215" x2="543" y2="215"/>
+        <circle cx="543" cy="215" r="3.5" fill="#2563eb"/>
+        <text class="text-cause" x="328" y="208" text-anchor="start">Límite de 25 MB por</text>
+        <text class="text-cause" x="328" y="222" text-anchor="start">archivo en Google Drive</text>
+      </g>
+
+      <!-- ───────────────────────────────────────
+           CAT 3 — PERSONAL  (Superior Derecha)
+           Espina: (770, 60) → (855, 320)
+      ─────────────────────────────────────────── -->
+      <g>
+        <text class="title-category" x="770" y="36" text-anchor="middle">PERSONAL</text>
+        <line class="spine-branch" x1="770" y1="48" x2="855" y2="320"
+              marker-end="url(#arrow-branch)"/>
+
+        <!-- Causa 3.1 -->
+        <line class="spine-sub" x1="610" y1="125" x2="778" y2="125"/>
+        <circle cx="778" cy="125" r="3.5" fill="#2563eb"/>
+        <text class="text-cause" x="608" y="118" text-anchor="start">Rol 'usuario' sin acceso</text>
+        <text class="text-cause" x="608" y="132" text-anchor="start">completo al sistema</text>
+
+        <!-- Causa 3.2 -->
+        <line class="spine-sub" x1="610" y1="215" x2="820" y2="215"/>
+        <circle cx="820" cy="215" r="3.5" fill="#2563eb"/>
+        <text class="text-cause" x="608" y="208" text-anchor="start">Árbitros acceden por token</text>
+        <text class="text-cause" x="608" y="222" text-anchor="start">separado (no integrado al panel)</text>
+      </g>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!--  ESPINAS INFERIORES                      -->
+      <!-- ═══════════════════════════════════════ -->
+
+      <!-- ───────────────────────────────────────
+           CAT 4 — DATOS  (Inferior Izquierda)
+           Espina: (210, 580) → (325, 320)
+      ─────────────────────────────────────────── -->
+      <g>
+        <text class="title-category" x="210" y="615" text-anchor="middle">DATOS</text>
+        <line class="spine-branch" x1="210" y1="602" x2="325" y2="320"
+              marker-end="url(#arrow-branch)"/>
+
+        <!-- Causa 4.1 -->
+        <line class="spine-sub" x1="52" y1="430" x2="228" y2="430"/>
+        <circle cx="228" cy="430" r="3.5" fill="#2563eb"/>
+        <text class="text-cause" x="50" y="422" text-anchor="start">Google Sheets no relacional</text>
+        <text class="text-cause" x="50" y="436" text-anchor="start">(cabeceras por nombre)</text>
+
+        <!-- Causa 4.2 -->
+        <line class="spine-sub" x1="52" y1="520" x2="272" y2="520"/>
+        <circle cx="272" cy="520" r="3.5" fill="#2563eb"/>
+        <text class="text-cause" x="50" y="512" text-anchor="start">Riesgo de pérdida si se borran</text>
+        <text class="text-cause" x="50" y="526" text-anchor="start">hojas _api_solicitudes activas</text>
+      </g>
+
+      <!-- ───────────────────────────────────────
+           CAT 5 — COMUNICACIÓN  (Inferior Centro)
+           Espina: (490, 580) → (590, 320)
+      ─────────────────────────────────────────── -->
+      <g>
+        <text class="title-category" x="490" y="615" text-anchor="middle">COMUNICACIÓN</text>
+        <line class="spine-branch" x1="490" y1="602" x2="590" y2="320"
+              marker-end="url(#arrow-branch)"/>
+
+        <!-- Causa 5.1 -->
+        <line class="spine-sub" x1="330" y1="430" x2="503" y2="430"/>
+        <circle cx="503" cy="430" r="3.5" fill="#2563eb"/>
+        <text class="text-cause" x="328" y="422" text-anchor="start">Fallos de correo registrados</text>
+        <text class="text-cause" x="328" y="436" text-anchor="start">en historial sin alerta activa</text>
+
+        <!-- Causa 5.2 -->
+        <line class="spine-sub" x1="330" y1="520" x2="543" y2="520"/>
+        <circle cx="543" cy="520" r="3.5" fill="#2563eb"/>
+        <text class="text-cause" x="328" y="512" text-anchor="start">Notificaciones sin leer si el</text>
+        <text class="text-cause" x="328" y="526" text-anchor="start">interruptor está desactivado</text>
+      </g>
+
+      <!-- ───────────────────────────────────────
+           CAT 6 — SEGURIDAD  (Inferior Derecha)
+           Espina: (770, 580) → (855, 320)
+      ─────────────────────────────────────────── -->
+      <g>
+        <text class="title-category" x="770" y="615" text-anchor="middle">SEGURIDAD</text>
+        <line class="spine-branch" x1="770" y1="602" x2="855" y2="320"
+              marker-end="url(#arrow-branch)"/>
+
+        <!-- Causa 6.1 -->
+        <line class="spine-sub" x1="610" y1="430" x2="778" y2="430"/>
+        <circle cx="778" cy="430" r="3.5" fill="#2563eb"/>
+        <text class="text-cause" x="608" y="422" text-anchor="start">Sesiones de 6 h gestionadas</text>
+        <text class="text-cause" x="608" y="436" text-anchor="start">en PropertiesService (Apps Script)</text>
+
+        <!-- Causa 6.2 -->
+        <line class="spine-sub" x1="610" y1="520" x2="820" y2="520"/>
+        <circle cx="820" cy="520" r="3.5" fill="#2563eb"/>
+        <text class="text-cause" x="608" y="512" text-anchor="start">Expedientes protegidos solo</text>
+        <text class="text-cause" x="608" y="526" text-anchor="start">con contraseña numérica</text>
+      </g>
+
+    </svg>
+  </div><!-- /canvas-container -->
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  LEYENDA INFERIOR                           -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="legend">
+    <span>
+      <strong>Sistema:</strong> CECARD v2.5 — Centro de Conciliación y Arbitraje
+    </span>
+    <span class="sep">|</span>
+    <span>
+      <strong>Efecto analizado:</strong>
+      Deficiencias en la gestión documental y notificación de expedientes
+    </span>
+    <span class="sep">|</span>
+    <span>
+      <strong>Tecnología:</strong> Astro JS · Google Apps Script · Google Sheets · Google Drive
+    </span>
+    <span class="sep">|</span>
+    <span>
+      <strong>Fecha:</strong> 28 de septiembre de 2026
+    </span>
+  </div>
+
+</body>
+</html>

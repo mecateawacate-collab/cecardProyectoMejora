@@ -1,0 +1,37 @@
+const trabajadorDecision = proteger();
+let expedienteDecision = null, registrosDecision = [], decisionesPublicadas = [];
+
+function archivoLinksRegistro(r) {
+  const out=[];
+  if(/^https?:\/\//i.test(r.pdf||''))out.push({idRegistro:r.idRegistro,tipoArchivo:'PDF',nombre:`${r.codigo||r.idRegistro} - PDF`,url:r.pdf});
+  if(/^https?:\/\//i.test(r.word||''))out.push({idRegistro:r.idRegistro,tipoArchivo:'Word',nombre:`${r.codigo||r.idRegistro} - Word`,url:r.word});
+  String(r.anexo||'').split(/\s*\|\s*/).filter(x=>/^https?:\/\//i.test(x)).forEach((url,i)=>out.push({idRegistro:r.idRegistro,tipoArchivo:'Anexo',nombre:`${r.codigo||r.idRegistro} - Anexo ${i+1}`,url}));
+  return out;
+}
+
+function pintarAcceso() {
+  $('#contenidoDecision').innerHTML=`<div class="card decision-login"><h2 class="text-2xl font-black text-[#3B2E6D]">Ingresar al expediente</h2><p class="mt-2 text-sm text-gray-500">Valide el expediente antes de revisar documentos o publicar una decision.</p><form id="formAccesoDecision" class="decision-grid mt-5"><input id="decNro" class="campo" placeholder="Numero de expediente" required><input id="decAnio" class="campo" placeholder="Año" required><select id="decTipo" class="campo" required><option value="">Cargando tipos...</option></select><input id="decPassword" type="password" class="campo" placeholder="Contraseña del expediente" required><button class="btn btn-pink">Ingresar al expediente</button></form></div>`;
+  $('#formAccesoDecision').onsubmit=loginDecision; cargarTipos();
+}
+
+async function cargarTipos(){try{const r=await cargarTiposDecisionBackend();const tipos=r.tipos||r.data||[];$('#decTipo').innerHTML='<option value="">Seleccione un tipo</option>'+tipos.map(x=>`<option>${safe(x)}</option>`).join('');}catch{$('#decTipo').innerHTML='<option>ARB - CECARD</option><option>JPRD - CECARD</option>';}}
+
+async function loginDecision(e){e.preventDefault();msg('Validando expediente...');try{const r=await loginExpedienteDecisionBackend({expediente:$('#decNro').value.trim(),anio:$('#decAnio').value.trim(),tipo:$('#decTipo').value,password:$('#decPassword').value});if(r.success===false)throw new Error(r.message);expedienteDecision=r.data;sessionStorage.setItem('expedienteDecisionCecard',JSON.stringify(expedienteDecision));await cargarPanel();msg('');}catch(error){msg(error.message,'error');}}
+
+function archivosSeleccionados(){return $$('.archivo-decision:checked').map(x=>({idRegistro:x.dataset.registro,tipoArchivo:x.dataset.tipo,nombre:x.dataset.nombre,url:x.dataset.url}));}
+async function archivosNuevos(){const files=Array.from($('#archivosDecision').files||[]);return Promise.all(files.map(async f=>{const x=await fileBase64(f);return {nombre:x.nombre,mimeType:x.mimeType,base64:x.base64};}));}
+
+function renderPanelDecision(){
+  const registrosHtml=registrosDecision.map(r=>{const archivos=archivoLinksRegistro(r);if(!archivos.length)return'';return `<article class="decision-registro"><strong>${safe(r.codigo||r.idRegistro)}</strong><small>${safe(r.fechaEnvio)} · ${safe(r.emisor)}</small><p>${safe(r.sumilla)}</p><div class="decision-archivos">${archivos.map(a=>`<label><input type="checkbox" class="archivo-decision" data-registro="${safe(a.idRegistro)}" data-tipo="${safe(a.tipoArchivo)}" data-nombre="${safe(a.nombre)}" data-url="${safe(a.url)}"> ${safe(a.tipoArchivo)}: ${safe(a.nombre)}</label>`).join('')}</div></article>`;}).join('');
+  const decisionesHtml=decisionesPublicadas.map(d=>`<article class="decision-publicada"><strong>${safe(d.asunto)}</strong><small>${safe(d.fecha)} · ${safe(d.arbitro)}</small><p>${safe(d.mensaje)}</p><div class="decision-links">${(d.archivos||[]).map(a=>`<a href="${safe(a.url)}" target="_blank" rel="noopener">${safe(a.tipoArchivo)}: ${safe(a.nombre)}</a>`).join('')}</div></article>`).join('');
+  $('#contenidoDecision').innerHTML=`<div class="card mb-5"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-2xl font-black text-[#3B2E6D]">Expediente ${safe(expedienteDecision.nroExpediente)}-${safe(expedienteDecision.anio)}</h2><p class="text-sm text-gray-500">${safe(expedienteDecision.tipo)} · ${safe(expedienteDecision.demandante)} vs. ${safe(expedienteDecision.demandado)}</p></div><button id="cambiarExpDecision" class="btn btn-soft">Cambiar expediente</button></div></div><form id="formDecision" class="card"><h2 class="text-xl font-black text-[#3B2E6D]">Publicar decision</h2><p class="mt-2 text-sm text-gray-500">Puede seleccionar documentos existentes y adjuntar archivos nuevos en la misma decision.</p><h3 class="mt-5 font-black">Documentos procesados del expediente</h3><div class="decision-registros mt-3">${registrosHtml||'<p class="text-sm text-gray-500">No hay documentos procesados disponibles.</p>'}</div><div class="decision-grid mt-5"><label><span class="text-sm font-bold">Adjuntar archivos nuevos</span><input id="archivosDecision" type="file" multiple class="campo mt-2" accept=".pdf,.doc,.docx,image/*"></label><input id="asuntoDecision" class="campo" placeholder="Asunto de la decision" required><textarea id="mensajeDecision" class="campo" rows="4" placeholder="Descripcion o mensaje" required></textarea></div><button id="publicarDecision" class="btn btn-pink mt-4">Publicar decision</button></form><section class="mt-8"><h2 class="mb-3 text-xl font-black text-[#3B2E6D]">Decisiones publicadas</h2><div class="decision-lista">${decisionesHtml||'<div class="card text-sm text-gray-500">Todavia no hay decisiones publicadas.</div>'}</div></section>`;
+  $('#cambiarExpDecision').onclick=()=>{sessionStorage.removeItem('expedienteDecisionCecard');expedienteDecision=null;pintarAcceso();}; $('#formDecision').onsubmit=publicarDecision;
+}
+
+async function publicarDecision(e){e.preventDefault();const existentes=archivosSeleccionados(),nuevosFiles=Array.from($('#archivosDecision').files||[]);if(!existentes.length&&!nuevosFiles.length){msg('Seleccione o adjunte al menos un archivo.','error');return;}const btn=$('#publicarDecision');btn.disabled=true;btn.textContent='Publicando...';try{const nuevos=await archivosNuevos();const requestId=crypto.randomUUID?.()||`DEC-${Date.now()}`;const r=await crearDecisionBackend(expedienteDecision.tokenDecision,{asunto:$('#asuntoDecision').value.trim(),mensaje:$('#mensajeDecision').value.trim(),archivos:existentes,archivosNuevos:nuevos,requestId});if(r.success===false)throw new Error(r.message);msg(r.message||'Decision publicada.');await cargarPanel();}catch(error){msg(error.message,'error');}finally{btn.disabled=false;btn.textContent='Publicar decision';}}
+
+async function cargarPanel(){try{const r=await cargarPanelDecisionBackend(expedienteDecision.tokenDecision);if(r.success===false)throw new Error(r.message);registrosDecision=r.data?.registros||[];decisionesPublicadas=r.data?.decisiones||[];renderPanelDecision();}catch(error){sessionStorage.removeItem('expedienteDecisionCecard');expedienteDecision=null;pintarAcceso();msg(error.message,'error');}}
+
+if(trabajadorDecision){
+  layout('Decisiones del tribunal - CECARD',`<section class="min-h-screen px-4 py-8"><div class="decision-shell">${topBar('Decisiones del tribunal','Revision de documentos y publicacion de decisiones')}<div id="contenidoDecision"></div></div></section>`);bindSalir();try{expedienteDecision=JSON.parse(sessionStorage.getItem('expedienteDecisionCecard')||'null');}catch{expedienteDecision=null;}if(expedienteDecision)cargarPanel();else pintarAcceso();
+}

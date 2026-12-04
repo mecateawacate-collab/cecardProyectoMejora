@@ -1,0 +1,59 @@
+.form-input:focus {
+  outline: none;
+  border-color: #5e4ca9;
+  box-shadow: 0 0 0 3px rgba(94, 76, 169, 0.1);
+}
+
+.tab-button-denuncia.active {
+  border-color: #3b2e6d;
+  background-color: #3b2e6d;
+  color: #ffffff;
+}
+
+.fade-in {
+  animation: denunciaFadeIn 0.5s ease-in-out;
+}
+
+.file-upload-area.dragover {
+  border-color: #5e4ca9;
+  background-color: rgba(94, 76, 169, 0.05);
+}
+
+.btn-denuncia {
+  background-color: #3b2e6d;
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-denuncia:hover:not(:disabled) {
+  background-color: #5e4ca9;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.text-denuncia-primary {
+  color: #3b2e6d;
+}
+
+.text-denuncia-secondary {
+  color: #5e4ca9;
+}
+
+.bg-denuncia-primary {
+  background-color: #3b2e6d;
+}
+
+.hover-bg-denuncia-secondary:hover {
+  background-color: #5e4ca9;
+}
+
+@keyframes denunciaFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

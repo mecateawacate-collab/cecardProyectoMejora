@@ -1,0 +1,12 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1E1B3A;
+  --color-secondary: #A52A5A;
+  --color-accent: #EC4899;
+  --color-dark: #1e293b;
+  --color-light: #f8fafc;
+}

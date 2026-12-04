@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOP CECARD v2.5 - Diagrama de Operaciones del Proceso</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 p-5 font-sans">
+
+    <div class="max-w-7xl mx-auto bg-white p-8 border border-gray-300 shadow-md">
+
+        <!-- ENCABEZADO GENERAL -->
+        <div class="text-center mb-8 border-b-2 border-gray-800 pb-4">
+            <h1 class="text-2xl font-bold uppercase tracking-wide">DOP - Diagrama de Operaciones del Proceso</h1>
+            <p class="text-lg font-semibold text-gray-600 mt-1">Sistema CECARD v2.5 — Centro de Conciliación y Arbitraje</p>
+            <p class="text-sm text-gray-500 mt-1">Empresa: CECARD &nbsp;|&nbsp; Área: Unidad Informática &nbsp;|&nbsp; Sección: Gestión Documental &nbsp;|&nbsp; Fecha: 28/09/2026</p>
+        </div>
+
+        <!-- LEYENDA -->
+        <div class="flex flex-wrap gap-6 justify-center mb-8 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex w-7 h-7 border-2 border-gray-800 rounded-full bg-white justify-center items-center font-bold text-xs">O</span>
+                <span>Operación</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="inline-flex w-7 h-7 border-2 border-gray-800 bg-white justify-center items-center font-bold text-xs">I</span>
+                <span>Inspección / Validación</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="inline-flex w-7 h-7 border-2 border-gray-800 bg-blue-100 justify-center items-center font-bold text-xs">T</span>
+                <span>Transporte de datos</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="inline-flex w-7 h-7 border-2 border-gray-800 bg-yellow-100 justify-center items-center font-bold text-xs">D</span>
+                <span>Demora / Espera</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="inline-flex w-7 h-7 border-2 border-gray-800 bg-green-100 justify-center items-center font-bold text-xs">A</span>
+                <span>Almacenamiento</span>
+            </div>
+        </div>
+
+        <!-- CONTENEDOR DE LOS 3 PROCESOS -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- ============================== -->
+            <!-- PROCESO 1: SOLICITUDES         -->
+            <!-- ============================== -->
+            <div class="border-2 border-gray-800">
+                <div class="bg-gray-200 text-center font-bold p-2 border-b border-gray-800 text-sm uppercase">
+                    1. Presentación y Revisión de Solicitudes
+                </div>
+                <!-- Resumen -->
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-800 bg-gray-50 font-bold">
+                    <div class="p-1 border-r border-gray-800">Tipo</div>
+                    <div class="p-1 border-r border-gray-800">Cant.</div>
+                    <div class="p-1">Tiempo aprox.</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-600">
+                    <div class="p-1 border-r border-gray-600 text-left pl-2">Operación</div>
+                    <div class="p-1 border-r border-gray-600">5</div>
+                    <div class="p-1">8 m 45 s</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-600">
+                    <div class="p-1 border-r border-gray-600 text-left pl-2">Inspección</div>
+                    <div class="p-1 border-r border-gray-600">4</div>
+                    <div class="p-1">5 m 25 s</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-600">
+                    <div class="p-1 border-r border-gray-600 text-left pl-2">Transporte</div>
+                    <div class="p-1 border-r border-gray-600">2</div>
+                    <div class="p-1">0 m 30 s</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-600">
+                    <div class="p-1 border-r border-gray-600 text-left pl-2">Demora</div>
+                    <div class="p-1 border-r border-gray-600">1</div>
+                    <div class="p-1">1 d (revisión)</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b-2 border-gray-800 font-bold bg-gray-100">
+                    <div class="p-1 border-r border-gray-800 text-left pl-2">Total</div>
+                    <div class="p-1 border-r border-gray-800">12</div>
+                    <div class="p-1">~1 d 14 m</div>
+                </div>
+                <!-- Pasos -->
+                <ul class="relative m-0 p-4 pl-2 list-none before:content-[''] before:absolute before:left-[22px] before:top-[10px] before:bottom-[10px] before:w-[2px] before:bg-gray-800 before:z-10">
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 1</span>
+                        <span class="text-[0.82em] leading-tight">Completar datos personales, oficina destinataria y asunto</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-none flex justify-center items-center font-bold text-[0.7em]">I 1</span>
+                        <span class="text-[0.82em] leading-tight">Solicitar y verificar código de 6 dígitos enviado al correo</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-none flex justify-center items-center font-bold text-[0.7em]">I 2</span>
+                        <span class="text-[0.82em] leading-tight">Comprobar campos obligatorios y adjunto PDF</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-none flex justify-center items-center font-bold text-[0.7em]">I 3</span>
+                        <span class="text-[0.82em] leading-tight">Validar destinatario permitido y código no duplicado</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 bg-blue-100 flex justify-center items-center font-bold text-[0.7em]">T 1</span>
+                        <span class="text-[0.82em] leading-tight">Subir PDF a Google Drive y guardar URL</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 2</span>
+                        <span class="text-[0.82em] leading-tight">Registrar solicitud con código único y estado Pendiente</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 3</span>
+                        <span class="text-[0.82em] leading-tight">Mostrar confirmación y código de la solicitud al usuario</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-yellow-100 border-2 border-gray-800 flex justify-center items-center font-bold text-[0.7em]">D 1</span>
+                        <span class="text-[0.82em] leading-tight">Esperar revisión por trabajador (≤ 1 día hábil)</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-none flex justify-center items-center font-bold text-[0.7em]">I 4</span>
+                        <span class="text-[0.82em] leading-tight">Revisar datos del formulario y PDF adjunto</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 4</span>
+                        <span class="text-[0.82em] leading-tight">Cambiar estado a En revisión (trabajador)</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 5</span>
+                        <span class="text-[0.82em] leading-tight">Registrar Aprobada o Rechazada con observaciones</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-green-100 border-2 border-gray-800 flex justify-center items-center font-bold text-[0.7em]">A 1</span>
+                        <span class="text-[0.82em] leading-tight">Guardar historial de la acción de revisión</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ============================== -->
+            <!-- PROCESO 2: MESA DE PARTES      -->
+            <!-- ============================== -->
+            <div class="border-2 border-gray-800">
+                <div class="bg-gray-200 text-center font-bold p-2 border-b border-gray-800 text-sm uppercase">
+                    2. Mesa de Partes, Registros y Notificaciones
+                </div>
+                <!-- Resumen -->
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-800 bg-gray-50 font-bold">
+                    <div class="p-1 border-r border-gray-800">Tipo</div>
+                    <div class="p-1 border-r border-gray-800">Cant.</div>
+                    <div class="p-1">Tiempo aprox.</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-600">
+                    <div class="p-1 border-r border-gray-600 text-left pl-2">Operación</div>
+                    <div class="p-1 border-r border-gray-600">9</div>
+                    <div class="p-1">15 m 00 s</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-600">
+                    <div class="p-1 border-r border-gray-600 text-left pl-2">Inspección</div>
+                    <div class="p-1 border-r border-gray-600">5</div>
+                    <div class="p-1">8 m 00 s</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-600">
+                    <div class="p-1 border-r border-gray-600 text-left pl-2">Transporte</div>
+                    <div class="p-1 border-r border-gray-600">3</div>
+                    <div class="p-1">1 m 00 s</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-600">
+                    <div class="p-1 border-r border-gray-600 text-left pl-2">Demora</div>
+                    <div class="p-1 border-r border-gray-600">1</div>
+                    <div class="p-1">Variable</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b-2 border-gray-800 font-bold bg-gray-100">
+                    <div class="p-1 border-r border-gray-800 text-left pl-2">Total</div>
+                    <div class="p-1 border-r border-gray-800">18</div>
+                    <div class="p-1">~24 m</div>
+                </div>
+                <!-- Pasos -->
+                <ul class="relative m-0 p-4 pl-2 list-none before:content-[''] before:absolute before:left-[22px] before:top-[10px] before:bottom-[10px] before:w-[2px] before:bg-gray-800 before:z-10">
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 1</span>
+                        <span class="text-[0.82em] leading-tight">Ingresar número, año, tipo y contraseña del expediente</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-none flex justify-center items-center font-bold text-[0.7em]">I 1</span>
+                        <span class="text-[0.82em] leading-tight">Verificar credenciales y estado activo del expediente</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 2</span>
+                        <span class="text-[0.82em] leading-tight">Completar materia, sumilla, PDF, Word y anexos</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-none flex justify-center items-center font-bold text-[0.7em]">I 2</span>
+                        <span class="text-[0.82em] leading-tight">Comprobar campos y documentos obligatorios</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-none flex justify-center items-center font-bold text-[0.7em]">I 3</span>
+                        <span class="text-[0.82em] leading-tight">Validar sesión activa y código de registro no duplicado</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-blue-100 border-2 border-gray-800 flex justify-center items-center font-bold text-[0.7em]">T 1</span>
+                        <span class="text-[0.82em] leading-tight">Subir archivos PDF/Word/anexo a Google Drive</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 3</span>
+                        <span class="text-[0.82em] leading-tight">Registrar documento con código único y estado Pendiente</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 4</span>
+                        <span class="text-[0.82em] leading-tight">Mostrar código y habilitar comprobante PDF</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-yellow-100 border-2 border-gray-800 flex justify-center items-center font-bold text-[0.7em]">D 1</span>
+                        <span class="text-[0.82em] leading-tight">Esperar revisión del escrito por el trabajador</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-none flex justify-center items-center font-bold text-[0.7em]">I 4</span>
+                        <span class="text-[0.82em] leading-tight">Revisar el escrito, sus archivos y datos del registro</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 5</span>
+                        <span class="text-[0.82em] leading-tight">Cambiar estado del registro a En revisión → Procesado</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 6</span>
+                        <span class="text-[0.82em] leading-tight">Preparar destinatarios, mensaje y archivos a notificar</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-none flex justify-center items-center font-bold text-[0.7em]">I 5</span>
+                        <span class="text-[0.82em] leading-tight">Validar expediente, archivos y correos de las partes</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-blue-100 border-2 border-gray-800 flex justify-center items-center font-bold text-[0.7em]">T 2</span>
+                        <span class="text-[0.82em] leading-tight">Enviar correo a demandante y/o demandado</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 7</span>
+                        <span class="text-[0.82em] leading-tight">Publicar notificación y registrar resultado del envío</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-blue-100 border-2 border-gray-800 flex justify-center items-center font-bold text-[0.7em]">T 3</span>
+                        <span class="text-[0.82em] leading-tight">Parte consulta documentos y notificaciones en seguimiento</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 8</span>
+                        <span class="text-[0.82em] leading-tight">Marcar notificación como leída (si está habilitado)</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-green-100 border-2 border-gray-800 flex justify-center items-center font-bold text-[0.7em]">A 1</span>
+                        <span class="text-[0.82em] leading-tight">Registrar en historial de acciones del sistema</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ============================== -->
+            <!-- PROCESO 3: ARBITRAJE           -->
+            <!-- ============================== -->
+            <div class="border-2 border-gray-800">
+                <div class="bg-gray-200 text-center font-bold p-2 border-b border-gray-800 text-sm uppercase">
+                    3. Sorteo de Árbitros y Registro de Decisiones
+                </div>
+                <!-- Resumen -->
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-800 bg-gray-50 font-bold">
+                    <div class="p-1 border-r border-gray-800">Tipo</div>
+                    <div class="p-1 border-r border-gray-800">Cant.</div>
+                    <div class="p-1">Tiempo aprox.</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-600">
+                    <div class="p-1 border-r border-gray-600 text-left pl-2">Operación</div>
+                    <div class="p-1 border-r border-gray-600">7</div>
+                    <div class="p-1">12 m 00 s</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-600">
+                    <div class="p-1 border-r border-gray-600 text-left pl-2">Inspección</div>
+                    <div class="p-1 border-r border-gray-600">4</div>
+                    <div class="p-1">6 m 00 s</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-600">
+                    <div class="p-1 border-r border-gray-600 text-left pl-2">Transporte</div>
+                    <div class="p-1 border-r border-gray-600">2</div>
+                    <div class="p-1">1 m 00 s</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b border-gray-600">
+                    <div class="p-1 border-r border-gray-600 text-left pl-2">Demora</div>
+                    <div class="p-1 border-r border-gray-600">1</div>
+                    <div class="p-1">Variable</div>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs border-b-2 border-gray-800 font-bold bg-gray-100">
+                    <div class="p-1 border-r border-gray-800 text-left pl-2">Total</div>
+                    <div class="p-1 border-r border-gray-800">14</div>
+                    <div class="p-1">~19 m</div>
+                </div>
+                <!-- Pasos -->
+                <ul class="relative m-0 p-4 pl-2 list-none before:content-[''] before:absolute before:left-[22px] before:top-[10px] before:bottom-[10px] before:w-[2px] before:bg-gray-800 before:z-10">
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 1</span>
+                        <span class="text-[0.82em] leading-tight">Seleccionar especialidad y parámetros del sorteo</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-none flex justify-center items-center font-bold text-[0.7em]">I 1</span>
+                        <span class="text-[0.82em] leading-tight">Verificar árbitros activos disponibles por especialidad</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 2</span>
+                        <span class="text-[0.82em] leading-tight">Ejecutar sorteo aleatorio de 3 árbitros</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 3</span>
+                        <span class="text-[0.82em] leading-tight">Registrar resultado del sorteo con fecha y creador</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-blue-100 border-2 border-gray-800 flex justify-center items-center font-bold text-[0.7em]">T 1</span>
+                        <span class="text-[0.82em] leading-tight">Enviar correo con resultado del sorteo al destino</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 4</span>
+                        <span class="text-[0.82em] leading-tight">Árbitro accede con token al panel de decisiones</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-none flex justify-center items-center font-bold text-[0.7em]">I 2</span>
+                        <span class="text-[0.82em] leading-tight">Validar token y permisos del árbitro en el sistema</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-yellow-100 border-2 border-gray-800 flex justify-center items-center font-bold text-[0.7em]">D 1</span>
+                        <span class="text-[0.82em] leading-tight">Deliberar y preparar contenido de la decisión</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 5</span>
+                        <span class="text-[0.82em] leading-tight">Registrar decisión: asunto, mensaje y archivos adjuntos</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-none flex justify-center items-center font-bold text-[0.7em]">I 3</span>
+                        <span class="text-[0.82em] leading-tight">Validar expediente activo y datos de la decisión</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-blue-100 border-2 border-gray-800 flex justify-center items-center font-bold text-[0.7em]">T 2</span>
+                        <span class="text-[0.82em] leading-tight">Subir archivos de la decisión a Google Drive</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-full flex justify-center items-center font-bold text-[0.7em]">O 6</span>
+                        <span class="text-[0.82em] leading-tight">Guardar decisión y archivos con estado publicado</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-white border-2 border-gray-800 rounded-none flex justify-center items-center font-bold text-[0.7em]">I 4</span>
+                        <span class="text-[0.82em] leading-tight">Verificar visibilidad en panel de control de decisiones</span>
+                    </li>
+                    <li class="relative pl-[50px] mb-3 z-20 min-h-[28px] flex items-center">
+                        <span class="absolute left-[8px] w-[28px] h-[28px] bg-green-100 border-2 border-gray-800 flex justify-center items-center font-bold text-[0.7em]">A 1</span>
+                        <span class="text-[0.82em] leading-tight">Registrar acción en el historial de auditoría del sistema</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- PIE DE PÁGINA -->
+        <div class="text-center mt-8 text-xs text-gray-500 border-t pt-4">
+            Sistema CECARD v2.5.0-estabilidad-crud &nbsp;|&nbsp; Elaborado: 28/09/2026 &nbsp;|&nbsp; Observador: Yemm &nbsp;|&nbsp; Área: Unidad Informática
+        </div>
+
+    </div>
+
+</body>
+</html>

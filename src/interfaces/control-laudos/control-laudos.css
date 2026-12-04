@@ -1,0 +1,111 @@
+/* Estilos propios del panel de laudos HTML/JS */
+:root {
+  --cecard-morado: #3B2E6D;
+  --cecard-morado-2: #5B4B97;
+  --cecard-rosa: #B02A63;
+  --cecard-fondo: #F8F6FC;
+}
+
+body.sistema-sin-whatsapp {
+  font-family: 'Open Sans', Arial, sans-serif;
+}
+
+#app .campo {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  padding: .85rem 1rem;
+  font-size: .875rem;
+  color: #1f2937;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+#app .campo:focus {
+  border-color: var(--cecard-morado-2);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(91, 75, 151, .10);
+}
+
+#app .grid-form {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  #app .grid-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+#app .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem;
+}
+
+#app .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  border-radius: 9999px;
+  padding: .75rem 1.25rem;
+  font-size: .875rem;
+  font-weight: 900;
+  line-height: 1;
+  transition: all .2s ease;
+}
+
+#app .btn-pink {
+  background: #db2777;
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(219, 39, 119, .18);
+}
+
+#app .btn-pink:hover {
+  background: #be185d;
+}
+
+#app .btn-soft {
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #374151;
+}
+
+#app .btn-soft:hover {
+  background: #f3f4f6;
+}
+
+#app .modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, .42);
+}
+
+#app .modal[hidden] {
+  display: none !important;
+}
+
+#app .modal-box {
+  width: 100%;
+  max-width: 42rem;
+  border-radius: 1.5rem;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  padding: 1.5rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, .20);
+}
+
+#app table button:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+}

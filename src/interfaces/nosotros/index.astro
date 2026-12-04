@@ -1,0 +1,365 @@
+---
+import BaseLayout from '../../compartido/layouts/BaseLayout.astro';
+import './nosotros.css';
+import modelosInterfaz from './modelos_nosotros.js?raw';
+import backendInterfaz from './backend_nosotros.js?raw';
+import mecanicasInterfaz from './mecanicas_nosotros.js?raw';
+const codigoInterfaz = `${modelosInterfaz}\n${backendInterfaz}\n${mecanicasInterfaz}`;
+---
+
+<BaseLayout title="Nosotros - CECARD">
+  <main class="nosotros-page">
+    <!-- Presentación -->
+    <section class="mx-auto max-w-7xl px-5 py-12 md:px-10 lg:px-16" id="presentacion">
+    <div class="grid items-start gap-10 md:grid-cols-2">
+    <div class="flex justify-center md:justify-start">
+    <img alt="Equipo CECARD" class="w-full max-w-md rounded-2xl object-cover shadow-lg md:mt-2" src="/img/local/8.jpg"/>
+    </div>
+    <div class="space-y-5">
+    <h1 class="text-3xl font-bold text-[#3f2f6f]">
+              Presentación
+            </h1>
+    <p class="text-justify text-base md:text-lg leading-relaxed text-gray-700">
+              El Centro de Conciliación, Arbitraje y Resolución de Disputas – CECARD es una 
+              institución dedicada a la administración de mecanismos alternativos de solución 
+              de controversias, comprometidos con su institucionalización y difusición a nivel
+              nacional e internacional. 
+            </p>
+    <p class="text-justify text-base md:text-lg leading-relaxed text-gray-700">
+              Tenemos como finalidad coadyuvar en la resolucion de conflictos a través de la
+              conciliación, arbitraje y Juntas de prevención y Resolución de conflictos, 
+              de manera eficiente e imparcial.
+            </p>
+    <p class="text-justify text-base md:text-lg leading-relaxed text-gray-700">
+              Contamos con la capacidad y experiencia para brindar un servicio de calidad, 
+              garantizando transparencia, equidad e integridad en cada proceso.
+            </p>
+    </div>
+    </div>
+    </section>
+    <!-- Misión y visión -->
+    <section class="mx-auto max-w-7xl px-5 py-8 md:px-10 lg:px-16" id="mision-vision">
+    <div class="grid gap-6 md:grid-cols-2">
+    <article class="rounded-2xl bg-[#f3eef9] p-6 shadow-lg">
+    <div class="mb-3 text-3xl text-purple-500">
+    <i class="fas fa-bullseye"></i>
+    </div>
+    <h2 class="mb-2 text-2xl font-bold text-[#3f2f6f]">Misión</h2>
+    <p class="text-justify text-base md:text-lg leading-relaxed text-gray-700">
+              Fomentar el uso de medios alternativos de solución de controversias, 
+              garantizando la eficiencia, transparencia y etica en su administración.
+              Promover un entorno imparcial para la resolución de conflictos, 
+              complementado con programas de formación académica continúa.
+            </p>
+    </article>
+    <article class="rounded-2xl bg-[#f9eef1] p-6 shadow-lg">
+    <div class="mb-3 text-3xl text-pink-500">
+    <i class="fas fa-eye"></i>
+    </div>
+    <h2 class="mb-2 text-2xl font-bold text-[#3f2f6f]">Visión</h2>
+    <p class="text-justify text-base md:text-lg leading-relaxed text-gray-700">
+              Ser una institución líder y referente en la administración y organización
+              de mecanismos de la solución de controversias, destacando por su eficiencia, 
+              ética,  compromiso y profesionalismo, que contribuyan de manera positiva en
+              el fortalecimiento del sistema legal y promoción de la justicia.
+            </p>
+    </article>
+    </div>
+    </section>
+    <!-- Valores -->
+    <section class="mx-auto max-w-7xl px-5 py-12 md:px-10 lg:px-16" id="nuestros-valores">
+    <h2 class="mb-12 text-center text-3xl font-bold text-[#3f2f6f]">
+          Nuestros valores
+        </h2>
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+    <article class="rounded-2xl bg-white p-6 shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+    <div class="mb-4 text-center text-4xl text-green-500">
+    <i class="fas fa-eye"></i>
+    </div>
+    <h3 class="mb-2 text-center text-xl font-bold text-[#3f2f6f]">
+              Transparencia
+            </h3>
+    <p class="text-center text-base leading-relaxed text-gray-700">
+              Garantizamos procesos claros, independientes e imparciales.
+            </p>
+    </article>
+    <article class="rounded-2xl bg-white p-6 shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+    <div class="mb-4 text-center text-4xl text-pink-500">
+    <i class="fas fa-handshake"></i>
+    </div>
+    <h3 class="mb-2 text-center text-xl font-bold text-[#3f2f6f]">
+              Confianza
+            </h3>
+    <p class="text-center text-base leading-relaxed text-gray-700">
+              Nuestros años de experiencia nos han permitido construir relaciones sólidas.
+            </p>
+    </article>
+    <article class="rounded-2xl bg-white p-6 shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+    <div class="mb-4 text-center text-4xl text-blue-500">
+    <i class="fas fa-tachometer-alt"></i>
+    </div>
+    <h3 class="mb-2 text-center text-xl font-bold text-[#3f2f6f]">
+              Eficiencia
+            </h3>
+    <p class="text-center text-base leading-relaxed text-gray-700">
+              Optimizamos cada proceso para una resolución rápida y efectiva.
+            </p>
+    </article>
+    <article class="rounded-2xl bg-white p-6 shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+    <div class="mb-4 text-center text-4xl text-yellow-500">
+    <i class="fas fa-user-tie"></i>
+    </div>
+    <h3 class="mb-2 text-center text-xl font-bold text-[#3f2f6f]">
+              Experiencia
+            </h3>
+    <p class="text-center text-base leading-relaxed text-gray-700">
+              Nuestro equipo tiene trayectoria comprobada en administración de casos.
+            </p>
+    </article>
+    <article class="rounded-2xl bg-white p-6 shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+    <div class="mb-4 text-center text-4xl text-purple-500">
+    <i class="fas fa-graduation-cap"></i>
+    </div>
+    <h3 class="mb-2 text-center text-xl font-bold text-[#3f2f6f]">
+              Profesionalismo
+            </h3>
+    <p class="text-center text-base leading-relaxed text-gray-700">
+              Contamos con especialistas altamente capacitados dedicados a su labor.
+            </p>
+    </article>
+    <article class="rounded-2xl bg-white p-6 shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+    <div class="mb-4 text-center text-4xl text-indigo-500">
+    <i class="fas fa-laptop-code"></i>
+    </div>
+    <h3 class="mb-2 text-center text-xl font-bold text-[#3f2f6f]">
+              Tecnología
+            </h3>
+    <p class="text-center text-base leading-relaxed text-gray-700">
+              Infraestructura moderna para asegurar procesos ágiles y confidenciales.
+            </p>
+    </article>
+    </div>
+    </section>
+    <!-- Organización -->
+    <section class="mb-20 scroll-mt-20 px-4 text-center" id="organizacion">
+    <h2 class="mb-4 text-3xl font-bold text-[#3f2f6f]">Organización</h2>
+    <h3 class="mb-10 text-3xl font-bold text-[#3f2f6f]">Órgano Directivo</h3>
+    <div class="space-y-10">
+    <article class="profile-card mx-auto max-w-6xl rounded-2xl bg-white p-6 shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl md:p-10">
+    <div class="profile-card-grid grid items-center gap-8 md:grid-cols-2">
+    <div class="flex justify-center">
+    <div class="profile-photo-frame h-[400px] w-full max-w-sm overflow-hidden rounded-xl bg-white shadow-md">
+    <img alt="Abg. Mario Misael Aquino Barco" class="profile-photo profile-photo--mario" src="/img/personal administrativo/Mario Misael Aquino Barco.png"/>
+    </div>
+    </div>
+    <div class="space-y-4 text-left">
+    <h4 class="text-2xl font-bold text-[#3f2f6f]">Abg. Mario Misael Aquino Barco</h4>
+    <p class="text-base font-semibold text-red-700 md:text-lg">Director</p>
+    </div>
+    </div>
+    </article>
+    </div>
+    </section>
+    <!-- Consejo de arbitraje -->
+    <section class="mb-20 scroll-mt-20 rounded-2xl bg-[#f9f9fb] px-6 py-12 shadow-inner md:px-10" id="consejo-arbitraje">
+    <h2 class="mb-3 text-center text-3xl font-bold text-[#3f2f6f]">
+          Órgano Decisorio
+        </h2>
+    <h3 class="mb-6 text-center text-3xl font-bold text-[#3f2f6f]">
+          Consejo Superior de Arbitraje y JPRD
+        </h3>
+    <p class="mx-auto mb-12 max-w-4xl text-center text-base md:text-lg leading-relaxed text-gray-700">
+          Contamos con un equipo multidisciplinario de expertos, con integridad moral y
+          prestigio académico y profesional, cuya misión es salvaguardar el adecuado
+          desarrollo de los procesos arbitrales y la administración de juntas de
+          prevención y resolución de conflictos.
+        </p>
+    <div class="space-y-10">
+    <article class="profile-card mx-auto max-w-6xl rounded-2xl bg-white p-6 shadow-lg md:p-10">
+    <div class="profile-card-grid grid items-center gap-8 md:grid-cols-2">
+    <div class="flex justify-center">
+    <div class="profile-photo-frame h-[400px] w-full max-w-sm overflow-hidden rounded-xl bg-white shadow-md">
+    <img alt="Abg. Andoni Luis Torres Villegas" class="profile-photo" src="/img/cosejo arbitraje/Andoni-Luis-Torres-Villegas-Cecard-2025.png"/>
+    </div>
+    </div>
+    <div class="space-y-4 text-left">
+    <h4 class="text-2xl font-bold text-[#3f2f6f]">Abg. Andoni Luis Torres Villegas</h4>
+    <p class="text-base md:text-lg font-semibold text-red-700">Presidente</p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                  Abogado por la Universidad de San Martín de Porres. Con especialidad en contrataciones del Estado por la Escuela de Administración de Negocios para Graduados (ESAN); en arbitraje en contrataciones del Estado, derecho administrativo para árbitros y Junta de Resolución de Disputas en el sector construcción por la Pontificia Universidad Católica del Perú (PUCP); en contratos NEC por el Colegio de Ingenieros del Perú; en gestión y administración de contratos FIDIC por la FIDIC Academy; y en procedimiento y ejecución de obras públicas por la Universidad de Lima. Asimismo, cuenta con especialización en derecho de la construcción. Es miembro de la Dispute Resolution Board Foundation y de la Asociación Latinoamericana de Derecho de la Construcción.
+                </p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                  Se desempeña como árbitro y adjudicador. Ha sido asesor externo en arbitrajes y en procesos judiciales de anulación de laudo del Ministerio de Transportes y Comunicaciones y de sus proyectos especiales. Actualmente, ejerce como asesor externo en arbitrajes y Juntas de Resolución de Disputas, enfocado en controversias derivadas de contrataciones con el Estado y en Dispute Adjudication Boards instaurados en contratos de ejecución de obras financiadas por el Banco Interamericano de Desarrollo.
+                </p>
+    </div>
+    </div>
+    </article>
+    <article class="profile-card mx-auto max-w-6xl rounded-2xl bg-white p-6 shadow-lg md:p-10">
+    <div class="profile-card-grid grid items-center gap-8 md:grid-cols-2">
+    <div class="flex justify-center">
+    <div class="profile-photo-frame h-[400px] w-full max-w-sm overflow-hidden rounded-xl bg-white shadow-md">
+    <img alt="Abg. Marco Paz Polo" class="profile-photo" src="/img/cosejo arbitraje/Marco-Antonio-Paz-Cecard-2025.webp"/>
+    </div>
+    </div>
+    <div class="space-y-4 text-left">
+    <h4 class="text-2xl font-bold text-[#3f2f6f]">Abg. Marco Paz Polo</h4>
+    <p class="text-base md:text-lg font-semibold text-red-700">Vicepresidente</p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                  Abogado por la Pontificia Universidad Católica del Perú (PUCP). Es experto en contrataciones públicas por la Universidad de La Coruña; magíster en servicios públicos y políticas sociales por la Universidad de Salamanca; y experto en Ciberseguridad y Criminología por la misma casa de estudios. Asimismo, cuenta con certificación en Project Management emitida por IBM y Coursera.
+                </p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                  Cuenta con experiencia especializada en infraestructura, derecho civil, derecho procesal civil, contratación pública y privada (bajo la normativa peruana y española), gestión de subvenciones y fondos europeos, métodos alternativos de solución de controversias, contratos estándar internacionales de construcción (NEC y FIDIC), así como en licitaciones públicas y privadas.
+                </p>
+    </div>
+    </div>
+    </article>
+    <article class="profile-card mx-auto max-w-6xl rounded-2xl bg-white p-6 shadow-lg md:p-10">
+    <div class="profile-card-grid grid items-center gap-8 md:grid-cols-2">
+    <div class="flex justify-center">
+    <div class="profile-photo-frame h-[400px] w-full max-w-sm overflow-hidden rounded-xl bg-white shadow-md">
+    <img alt="Abg. Ellie Huamaní Huamaní" class="profile-photo" src="/img/cosejo arbitraje/Ellie Humani.webp"/>
+    </div>
+    </div>
+    <div class="space-y-4 text-left">
+    <h4 class="text-2xl font-bold text-[#3f2f6f]">Abg. Ellie Huamaní Huamaní</h4>
+    <p class="text-base md:text-lg font-semibold text-red-700">Consejera</p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                  Abogada por la Universidad Nacional de San Cristóbal de Huamanga (UNSCH). Es especialista en contrataciones con el Estado, derecho administrativo y arbitraje por la Escuela de Administración de Negocios para Graduados (ESAN), en convenio con el OSCE. Cuenta con especialización práctica en contrataciones del Estado, así como con especialización en Junta de Resolución de Disputas en el sector construcción por la Pontificia Universidad Católica del Perú. Posee especialización en arbitraje y defensa jurídica de los intereses del Estado por el Centro de Formación y Capacitación de la Procuraduría General del Estado, en gestión pública y gobernanza por la Universidad Mayor de San Marcos, y en conciliación extrajudicial por el Ministerio de Justicia y Derechos Humanos.
+                </p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                  Se ha desempeñado como abogada de arbitrajes de la Procuraduría Pública Regional de Ayacucho, participando en la defensa de los intereses del Estado en procesos arbitrales y Juntas de Resolución de Disputas del Gobierno Regional de Ayacucho. Asimismo, fue consultora FAG para la evaluación y proyección de resultados de los procesos arbitrales del Gobierno Regional de Ayacucho. De igual manera, ha ejercido como asesora legal y empresarial en procesos arbitrales, ejecución de laudos arbitrales, procedimientos conciliatorios y ejecución judicial de actas de conciliación extrajudicial de diversos consorcios y empresas. Actualmente, se desempeña como abogada de arbitraje de la Procuraduría Pública del Ministerio de Defensa.
+                </p>
+    </div>
+    </div>
+    </article>
+    <article class="profile-card mx-auto max-w-6xl rounded-2xl bg-white p-6 shadow-lg md:p-10">
+    <div class="profile-card-grid grid items-center gap-8 md:grid-cols-2">
+    <div class="flex justify-center">
+    <div class="profile-photo-frame h-[400px] w-full max-w-sm overflow-hidden rounded-xl bg-white shadow-md">
+    <img alt="Ing. Ciro Luis Tovar Poma" class="profile-photo profile-photo--ciro" src="/img/cosejo arbitraje/Ciro-tovar.webp"/>
+    </div>
+    </div>
+    <div class="space-y-4 text-left">
+    <h4 class="text-2xl font-bold text-[#3f2f6f]">Ing. Ciro Luis Tovar Poma</h4>
+    <p class="text-base md:text-lg font-semibold text-red-700">Consejero</p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                  Ingeniero Civil por la Universidad Nacional de San Cristóbal de Huamanga (UNSCH). Es especialista en elaboración de expedientes técnicos, valorizaciones y liquidaciones de obra por el Colegio de Ingenieros del Perú; experto en Gestión de Obras Públicas por la Escuela de Gobierno y Políticas Públicas de la Pontificia Universidad Católica del Perú; especialista en Junta de Resolución de Disputas en el sector construcción por el Centro de Análisis y Resolución de Conflictos de la Pontificia Universidad Católica del Perú; especialista en obras públicas y aplicación de la Ley de Contrataciones del Estado; especialista en Gestión BIM para el Sector Público por la Escuela de Postgrado de la Universidad Peruana de Ciencias Aplicadas (UPC); y especialista en el Sistema Nacional de Programación Multianual y Gestión de Inversiones por el Ministerio de Economía y Finanzas.
+                </p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                  En el ámbito profesional, se ha desempeñado como coordinador en contrataciones con el Estado y proyectos, gerente de proyectos, gerente de obra, especialista en contrataciones con el Estado y proyectos públicos, supervisor de obra, especialista en obras por contrata, especialista en gestión de inversiones, asesor en contrataciones con el Estado y coordinador de proyectos para la elaboración de expedientes, tanto en el sector privado (consorcios y empresas) como en el sector público.
+                </p>
+    </div>
+    </div>
+    </article>
+    <article class="profile-card mx-auto max-w-6xl rounded-2xl bg-white p-6 shadow-lg md:p-10">
+    <div class="profile-card-grid grid items-center gap-8 md:grid-cols-2">
+    <div class="flex justify-center">
+    <div class="profile-photo-frame h-[400px] w-full max-w-sm overflow-hidden rounded-xl bg-white shadow-md">
+    <img alt="Ing. Eddie Enzo Aronés Barbarán" class="profile-photo" src="/img/cosejo arbitraje/Eddy Arones.webp"/>
+    </div>
+    </div>
+    <div class="space-y-4 text-left">
+    <h4 class="text-2xl font-bold text-[#3f2f6f]">Ing. Eddie Enzo Aronés Barbarán</h4>
+    <p class="text-base md:text-lg font-semibold text-red-700">Consejero</p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                  Ingeniero Civil por la Universidad Nacional de San Cristóbal de Huamanga (UNSCH); máster en ingeniería civil con mención en ingeniería vial por la Universidad de Piura (UDEP); y doctor en ingeniería civil por la Universidad Nacional Federico Villarreal. Asimismo, es especialista en Gestión de Proyectos de Desarrollo por la BID-PM4R-INDES; especialista en derecho administrativo, arbitraje y contrataciones del Estado en el marco del derecho administrativo y arbitraje por la Escuela de Administración de Negocios para Graduados (ESAN); experto en contrataciones públicas por la Universidad Privada de San Martín de Porres; y especialista en Ingeniería y Gestión Vial por la Universidad de Piura.
+                </p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                  Se ha desempeñado como docente universitario y técnico en la ESAN, Universidad Técnica de Oruro y la Universidad Nacional de San Cristóbal de Huamanga. Asimismo, ha sido docente en programas de especialización a nivel de diplomados en temas de gestión de obras, supervisión y administración de contratos en diversas instituciones, tales como CAD, CEPEG, CIACEP, ICGE, INSUR, TQI, ENCAP, CAEM, CESAP, CIPAY, IAGP e IDEC. En el ejercicio profesional, se ha desempeñado como especialista en proyectos, especialista de estudios, coordinador de obras, asesor de gerencia, residente de obra, ingeniero consultor, proyectista y evaluador de proyectos, así como supervisor de obra, tanto en el sector privado (empresas y consorcios) como en el sector público.
+                </p>
+    </div>
+    </div>
+    </article>
+    </div>
+    </section>
+    <!-- Personal administrativo -->
+    <section class="mb-20 scroll-mt-20 px-4 text-center" id="personal-administrativo">
+    <h2 class="mb-10 text-3xl font-bold text-[#3f2f6f]">Órgano de Gestión</h2>
+    <div class="space-y-10">
+    <article class="profile-card mx-auto max-w-6xl rounded-2xl bg-white p-6 shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl md:p-10">
+    <div class="profile-card-grid grid items-center gap-8 md:grid-cols-2">
+    <div class="flex justify-center">
+    <div class="profile-photo-frame h-[400px] w-full max-w-sm overflow-hidden rounded-xl bg-white shadow-md">
+    <img alt="Abg. César Adolfo Toledo Asenjo" class="profile-photo profile-photo--cesar" src="/img/gestion/Cesar Adolfo Toledo Asenjo.png"/>
+    </div>
+    </div>
+    <div class="space-y-4 text-left">
+    <h3 class="text-sm font-bold uppercase tracking-widest text-gray-500">Secretario General</h3>
+    <h4 class="text-2xl font-bold text-[#3f2f6f]">Abg. César Adolfo Toledo Asenjo</h4>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                  Abogado por la Pontificia Universidad Católica del Perú (PUCP), con Segunda Especialidad en Derecho Administrativo por la misma casa de estudios; y, formación especializada en arbitraje, contrataciones con el Estado y procedimientos tributarios.
+                </p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                  Se ha desempeñado en asesorías en Área Procesal, Arbitraje, Tributario y Contrataciones con el Estado; asimismo, ha ejercido el cargo de Secretario Arbitral en controversias de contratación pública, derecho laboral, derecho civil y arbitraje privado. Como Secretario General, orienta su labor a garantizar una administración eficiente, transparente y oportuna de los procesos arbitrales, promoviendo el cumplimiento de los principios de independencia, imparcialidad y celeridad.
+                </p>
+    </div>
+    </div>
+    </article>
+    <h3 class="pt-6 text-center text-2xl font-bold text-[#3f2f6f]">
+            Secretarios Arbitrales y Secretarios Técnicos
+          </h3>
+    <div class="space-y-10">
+    <article class="profile-card mx-auto max-w-6xl rounded-2xl bg-white p-6 text-left shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl md:p-10">
+    <div class="profile-card-grid grid items-center gap-8 md:grid-cols-2">
+    <div class="flex justify-center">
+    <div class="profile-photo-frame h-[400px] w-full max-w-sm overflow-hidden rounded-xl bg-white shadow-md">
+    <img alt="Abg. Raida Yovana Flores Cayllahui" class="profile-photo profile-photo--yovana" src="/img/personal administrativo/Yovana.webp"/>
+    </div>
+    </div>
+    <div class="space-y-4 text-left">
+    <h4 class="text-2xl font-bold text-[#3f2f6f]">Abg. Raida Yovana Flores Cayllahui</h4>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                    Abogada por la Universidad Nacional de San Cristóbal de Huamanga, con especialización en Derecho Administrativo, Contrataciones del Estado y Arbitraje por la Universidad ESAN. Es Conciliadora Extrajudicial y Familia, acreditada por el Ministerio de Justicia y Derechos Humanos.
+                  </p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                    Cuenta con experiencia en la asesoría a entidades públicas y privadas en materia de contrataciones públicas, arbitraje y juntas de prevención y resolución de disputas.
+                  </p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                    Se desempeñó como Secretaria General y Secretaria Arbitral de la Corte Superior de Arbitraje de la Cámara de Comercio de Ayacucho durante el período 2015–2020, participando en la administración de procedimientos arbitrales y en la gestión administrativa de dicho Centro. Posteriormente, ejerció el cargo de Especialista en Ejecución Contractual en la Oficina de Abastecimiento del Gobierno Regional de Ayacucho durante el año 2022, desarrollando funciones vinculadas a la gestión de las contrataciones públicas y la ejecución contractual.
+                  </p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                    Participa como panelista y expositora en diversos eventos académicos y de capacitación a nivel nacional, vinculados a la contratación pública, el arbitraje y los mecanismos alternativos de solución de controversias
+                  </p>
+    </div>
+    </div>
+    </article>
+    <article class="profile-card mx-auto max-w-6xl rounded-2xl bg-white p-6 text-left shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl md:p-10">
+    <div class="profile-card-grid grid items-center gap-8 md:grid-cols-2">
+    <div class="flex justify-center">
+    <div class="profile-photo-frame h-[400px] w-full max-w-sm overflow-hidden rounded-xl bg-white shadow-md">
+    <img alt="Bach. Brando Huayllasco" class="profile-photo profile-photo--brando" src="/img/personal administrativo/Brandom.webp"/>
+    </div>
+    </div>
+    <div class="space-y-4 text-left">
+    <h4 class="text-2xl font-bold text-[#3f2f6f]">Bach. Brando Huayllasco</h4>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                    Bachiller en Derecho por la Universidad Nacional de San Cristóbal de Huamanga y Conciliador Extrajudicial con especialización en materia de familia, con formación y experiencia orientadas al arbitraje, la conciliación extrajudicial, las contrataciones con el Estado y otros mecanismos alternativos de solución de controversias. Cuenta con experiencia en análisis jurídico y elaboración de escritos, informes, decisiones arbitrales y documentos técnico-legales, especialmente en materia de contratación pública y gestión de controversias. Asimismo, posee competencias en argumentación jurídica, análisis crítico, negociación, comunicación efectiva, escucha activa, manejo de conflictos y construcción de consensos, orientadas a la búsqueda de soluciones eficientes y jurídicamente sustentadas.
+                  </p>
+    </div>
+    </div>
+    </article>
+    <article class="profile-card mx-auto max-w-6xl rounded-2xl bg-white p-6 text-left shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl md:p-10">
+    <div class="profile-card-grid grid items-center gap-8 md:grid-cols-2">
+    <div class="flex justify-center">
+    <div class="profile-photo-frame h-[400px] w-full max-w-sm overflow-hidden rounded-xl bg-white shadow-md">
+    <img alt="Bach. Gabriela Taipe" class="profile-photo profile-photo--gabriela" src="/img/personal administrativo/Gabriela taipe.webp"/>
+    </div>
+    </div>
+    <div class="space-y-4 text-left">
+    <h4 class="text-2xl font-bold text-[#3f2f6f]">Bach. Gabriela Taipe</h4>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                    Bachiller en Derecho por la Universidad Nacional de San Cristóbal de Huamanga, con especialización en Conciliación Extrajudicial y Derecho de Familia, acreditada por el Ministerio de Justicia y Derechos Humanos. Posee formación en arbitraje y contrataciones públicas.
+                  </p>
+    <p class="text-base md:text-lg leading-relaxed text-gray-700">
+                    Cuenta con experiencia en análisis jurídico, elaboración de proyectos de decisiones arbitrales y gestión de mecanismos alternativos de solución de controversias. Su experiencia comprende la administración de procedimientos arbitrales y de Juntas de Prevención y Resolución de Disputas, destacando por su capacidad de análisis, negociación y resolución eficiente de conflictos.
+                  </p>
+    </div>
+    </div>
+    </article>
+    </div>
+    </div>
+    </section>
+  </main>
+
+  <script is:inline set:html={codigoInterfaz}></script>
+</BaseLayout>

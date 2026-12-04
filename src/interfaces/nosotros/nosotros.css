@@ -1,0 +1,173 @@
+/* =========================================================
+   NOSOTROS
+   Estilos exclusivos de src/pages/nosotros.astro
+   ========================================================= */
+
+.nosotros-page {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.nosotros-page img,
+.nosotros-page video {
+  max-width: 100%;
+}
+
+/* =========================================================
+   TARJETAS DE PERSONAS
+   Todas usan el mismo ancho y estructura.
+   ========================================================= */
+
+#organizacion .profile-card,
+#consejo-arbitraje .profile-card,
+#personal-administrativo .profile-card {
+  width: min(100%, 72rem);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.profile-card-grid {
+  width: 100%;
+}
+
+.profile-photo-frame {
+  width: 100%;
+  max-width: 24rem;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.profile-photo--mario {
+  object-position: center 42%;
+  transform: scale(1.28);
+  transform-origin: center 42%;
+}
+
+.profile-photo--ciro {
+  object-position: center 1%;
+}
+
+.profile-photo--cesar {
+  object-position: center top;
+}
+
+/* Estas fotos traen bastante espacio vacío en el archivo original.
+   El zoom recorta ese espacio para que llenen la misma tarjeta. */
+.profile-photo--yovana {
+  object-position: center top;
+  transform: scale(1.20);
+  transform-origin: center 30%;
+}
+
+.profile-photo--brando {
+  object-position: center top;
+  transform: scale(1.18);
+  transform-origin: center 32%;
+}
+
+.profile-photo--gabriela {
+  object-position: center 25%;
+  transform: scale(1.18);
+  transform-origin: center 32%;
+}
+
+/* =========================================================
+   BIOGRAFÍAS PLEGABLES
+   ========================================================= */
+
+.profile-bio-collapse {
+  position: relative;
+  overflow: hidden;
+  max-height: 10.5rem;
+  transition: max-height 0.45s ease;
+}
+
+.profile-bio-collapse:not(.is-expanded)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5rem;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 1)
+  );
+}
+
+.profile-bio-collapse.is-expanded {
+  max-height: 3000px;
+}
+
+.profile-read-more {
+  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #3f2f6f;
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  color: #3f2f6f;
+  background: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.profile-read-more:hover {
+  background: #3f2f6f;
+  color: #fff;
+}
+
+.profile-read-more i {
+  font-size: 0.7rem;
+  transition: transform 0.3s ease;
+}
+
+.profile-read-more.is-open i {
+  transform: rotate(180deg);
+}
+
+#personal-administrativo article .profile-read-more {
+  align-self: flex-start;
+}
+
+@media (max-width: 767px) {
+  .profile-photo-frame {
+    height: 340px;
+    max-width: 22rem;
+  }
+
+  .profile-photo--mario,
+  .profile-photo--yovana,
+  .profile-photo--brando,
+  .profile-photo--gabriela {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-bio-collapse,
+  .profile-read-more,
+  .profile-read-more i,
+  .profile-photo {
+    transition: none;
+  }
+}
